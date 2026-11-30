@@ -1,41 +1,51 @@
-# Ladder to Legend
+# Efsaneye Tırmanış
 
-A quiz-show trivia game about **League of Legends**, **Valorant**, **The Witcher 3**, the **Crysis** series and **Rainbow Six Siege**.
+**League of Legends**, **Valorant**, **The Witcher 3**, **Crysis** serisi ve **Rainbow Six Siege** hakkında bir bilgi yarışması oyunu.
 
-Answer 15 questions of rising difficulty to climb a prize ladder from $100 to $1,000,000.
+Zorlaşan 15 soruyu cevaplayarak 100 TL'den 1.000.000 TL'ye uzanan ödül merdivenini tırman.
 
-## How to play
+## Nasıl oynanır
 
-Open `index.html` in any modern browser. No build step or server is needed.
+`index.html` dosyasını herhangi bir modern tarayıcıda aç. Kurulum veya sunucu gerekmez.
 
-- **Pick a category:** all five games mixed together, or a single game.
-- **Lock in:** click an answer, then click it again or press **Lock in**. Keys **A–D** (or **1–4**) pick an answer and **Enter** locks it in.
-- **Checkpoints:** clearing Q5 ($1,000) and Q10 ($32,000) keeps that money safe even if you miss a later question.
-- **Walk away:** before you lock in, you can leave with what you have banked.
-- **Shot clock (optional):** 30 seconds for Q1–5, 45 seconds for Q6–10, no limit on Q11–15.
+- **Kategori:** beş oyun birden ya da tek bir oyun.
+- **Zorluk:**
+  - **Normal:** 5 kolay, 5 orta, 5 zor soru.
+  - **Zor:** 5 orta soruyla başlar, son 10 soru zor.
+- **Son karar:** bir şıkka tıkla, sonra tekrar tıkla ya da **Son kararım** düğmesine bas. Klavyede **A–D** (veya **1–4**) şık seçer, **Enter** kilitler.
+- **Baraj soruları:** 5. soruyu (1.000 TL) ve 10. soruyu (32.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.
+- **Çekilme:** cevabını kilitlemeden önce kazandığın parayla yarışmadan çekilebilirsin.
+- **Süre sınırı (isteğe bağlı):** 1–5. sorular 30 sn, 6–10. sorular 45 sn, 11–15. sorularda süre yok. Beyin fırtınası sorularına 15 sn ek süre verilir.
 
-### Lifelines (one use each)
+### Jokerler (her biri bir kez)
 
-| Lifeline | What it does |
+| Joker | Ne yapar |
 | --- | --- |
-| 50:50 | Removes two wrong answers. |
-| Ask the Chat | Polls the stream audience. The chat is reliable on easy questions and shakier on hard ones. |
-| Call a Teammate | Ring Nova (League/Valorant), Moss (Witcher) or Kilo (Crysis/Siege). They are most reliable on their own games. |
+| Yarı Yarıya | İki yanlış şıkkı siler. |
+| Sohbete Sor | Yayındaki izleyicileri oylatır. Kolay sorularda güvenilir, zor sorularda yanılabilir. |
+| Takım Arkadaşını Ara | Nova (League/Valorant), Moss (Witcher) veya Kilo (Crysis/Siege). Herkes en iyi kendi oyununu bilir. |
 
-## Question bank
+### Beyin fırtınası soruları
 
-122 questions across three tiers (Warm-up, Ranked, Finals), with at least 7 per game per tier. Each question shows a short fact after it's answered. Questions you've seen recently are deprioritized in later runs.
+Ampul simgeli sorular bilgiyle mantığı birleştirir: olayları sıraya koymak, oyun kurallarından hesap yapmak, "hangisi değildir" soruları gibi. Her orta ve zor aşamada en az bir beyin fırtınası sorusu çıkar.
 
-To add questions, append rows to the `RAW` array in `index.html`:
+## Soru bankası
+
+189 soru: 87 zor ve 36 beyin fırtınası sorusu. Her sorudan sonra kısa bir bilgi notu gösterilir. Yakın zamanda gördüğün sorular sonraki oyunlarda daha az çıkar.
+
+Soru eklemek için `index.html` içindeki `RAW` dizisine satır ekle:
 
 ```js
-['val', 2, 'Question text?', 'Correct answer', 'Wrong 1', 'Wrong 2', 'Wrong 3', 'Fact shown after answering.'],
+["val", 3, "Soru metni?", "Doğru cevap", "Yanlış 1", "Yanlış 2", "Yanlış 3", "Cevaptan sonra gösterilecek bilgi.", 1],
 ```
 
-The game ids are `lol`, `val`, `witcher`, `crysis` and `siege`. The tier is `1`, `2` or `3`. Answers are shuffled at runtime.
+- Oyun kimlikleri: `lol`, `val`, `witcher`, `crysis`, `siege`.
+- Zorluk: `1` (kolay), `2` (orta) veya `3` (zor).
+- Sondaki `1` soruyu beyin fırtınası olarak işaretler; normal sorularda bu değeri yazma.
+- Şıklar oyun sırasında karıştırılır.
 
-Your best score per category and your settings are saved in the browser's local storage.
+Kategori ve zorluk başına rekorların ve ayarların tarayıcının yerel depolamasında saklanır.
 
 ---
 
-Fan-made trivia. Not affiliated with Riot Games, CD Projekt Red, Crytek, Electronic Arts or Ubisoft.
+Hayran yapımı bir bilgi yarışmasıdır. Riot Games, CD Projekt Red, Crytek, Electronic Arts veya Ubisoft ile bağlantısı yoktur.

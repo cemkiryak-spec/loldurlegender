@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ladder to Legend</title>
+<title>Efsaneye Tırmanış</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
   --on-good: #04210f;
   --bad: #ff5468;
   --on-bad: #2a0008;
+  --brain: #d79bff;
   --glow: rgba(124, 112, 255, 0.34);
   --glow-gold: rgba(244, 200, 79, 0.10);
   --grid: rgba(120, 110, 255, 0.13);
@@ -84,8 +85,6 @@ button { font: inherit; color: inherit; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
-.cham { clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-
 .eyebrow {
   margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 13px;
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
@@ -127,19 +126,18 @@ button { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--c) 10%, transparent);
   white-space: nowrap;
 }
+.chip svg { width: 13px; height: 13px; flex: none; }
+.chip-b { --c: var(--brain); }
 
 /* ---------- Start screen ---------- */
 .hero { display: grid; gap: 14px; padding-block: 28px 30px; }
 .logo {
   margin: 0; font-family: var(--f-display); font-weight: 700;
-  font-size: clamp(44px, 8vw, 88px); line-height: .92; letter-spacing: -0.01em;
+  font-size: clamp(42px, 7.6vw, 86px); line-height: .95; letter-spacing: -0.01em;
   text-transform: uppercase; text-wrap: balance;
 }
-.logo em {
-  font-style: normal; font-weight: 500; font-size: .42em; color: var(--gold);
-  vertical-align: .55em; letter-spacing: .12em; margin-inline: .15em;
-}
-.lede { margin: 0; font-size: 19px; color: var(--ink-2); max-width: 46ch; }
+.logo span { color: var(--gold); }
+.lede { margin: 0; font-size: 19px; color: var(--ink-2); max-width: 50ch; }
 .lede b { color: var(--gold); font-weight: 600; }
 .climb { display: flex; align-items: flex-end; gap: 4px; height: 58px; max-width: 440px; margin-top: 6px; }
 .climb i { flex: 1; background: var(--line); display: block; }
@@ -153,7 +151,7 @@ button { font: inherit; color: inherit; }
   --c: var(--gold);
   appearance: none; border: 0; padding: 1.5px; cursor: pointer; text-align: left;
   background: var(--line); display: grid;
-  transition: background .15s, transform .15s;
+  transition: background .15s;
 }
 .cat-in {
   display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 2px 14px; align-content: start;
@@ -173,8 +171,20 @@ button { font: inherit; color: inherit; }
 .cat-blurb { font-size: 14px; color: var(--ink-2); }
 .cat-meta { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .cat-meta b { color: var(--gold); font-weight: 600; }
+.cat-meta i { font-style: normal; color: var(--brain); }
 
-.setup { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
+.setup { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
+.seg-wrap { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: start; gap: 4px 12px; }
+.seg-lbl { font-weight: 600; }
+.seg { display: inline-flex; border: 1.5px solid var(--line-hi); }
+.seg button {
+  appearance: none; border: 0; background: transparent; cursor: pointer; padding: 7px 18px;
+  font-family: var(--f-display); font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.seg button:hover { color: var(--ink); background: var(--plate-2); }
+.seg button[aria-checked="true"] { background: var(--gold); color: var(--on-gold); }
+.seg-wrap small { grid-column: 1 / -1; color: var(--ink-3); font-size: 13px; }
 .toggle { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
 .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .toggle .sw { width: 42px; height: 24px; background: var(--plate-2); border: 1.5px solid var(--line-hi); position: relative; flex: none; transition: background .15s; }
@@ -187,15 +197,16 @@ button { font: inherit; color: inherit; }
 .toggle-txt small { color: var(--ink-3); font-size: 13px; }
 .setup .btn-gold { margin-left: auto; font-size: 17px; padding: 16px 30px; }
 
-.rules { list-style: none; margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rules { list-style: none; margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 22px; }
 .rules li { font-size: 15px; color: var(--ink-2); min-width: 0; }
-.rules b { display: block; color: var(--ink); font-family: var(--f-display); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.rules b { display: flex; align-items: center; gap: 6px; color: var(--ink); font-family: var(--f-display); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.rules b svg { width: 15px; height: 15px; color: var(--brain); }
 
 /* ---------- Game HUD ---------- */
 .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
 .hud-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 18px; white-space: nowrap; }
-.brand em { font-style: normal; color: var(--gold); font-size: .7em; vertical-align: .2em; margin-inline: .15em; }
+.brand em { font-style: normal; color: var(--gold); }
 .lifelines { display: flex; gap: 8px; margin-inline: auto; }
 .life {
   appearance: none; cursor: pointer; border: 1.5px solid var(--line-hi); background: var(--plate);
@@ -229,10 +240,11 @@ button { font: inherit; color: inherit; }
 .clock.low { --clk: var(--bad); }
 
 .qplate { padding: 1.5px; background: linear-gradient(135deg, var(--line-hi), var(--line) 40%, var(--line) 60%, var(--line-hi)); }
+.qplate.brain { background: linear-gradient(135deg, var(--brain), var(--line) 40%, var(--line) 60%, var(--brain)); }
 .qplate-in { background: var(--plate); padding: 24px 26px; min-height: 120px; display: grid; align-items: center; }
 .qplate, .qplate-in { clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
-.qtext:focus, .result-title:focus { outline: none; }
 .qtext { margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.qtext:focus, .result-title:focus { outline: none; }
 
 .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .ans {
@@ -317,7 +329,7 @@ button { font: inherit; color: inherit; }
 .rung .n { color: var(--ink-3); font-size: 13px; }
 .rung .v { text-align: right; font-weight: 600; }
 .rung.cp { color: var(--ink); }
-.rung.cp .v::after { content: "SAFE"; font-size: 10px; letter-spacing: .12em; color: var(--ink-3); margin-left: 8px; vertical-align: 2px; }
+.rung.cp .v::after { content: "BARAJ"; font-size: 10px; letter-spacing: .1em; color: var(--ink-3); margin-left: 8px; vertical-align: 2px; }
 .rung.top .v { color: var(--gold); }
 .rung.done { color: var(--ink-3); }
 .rung.done .n::after { content: " ✓"; color: var(--good); }
@@ -329,7 +341,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Results ---------- */
 .result-hero { display: grid; gap: 10px; padding-block: 26px 26px; justify-items: start; }
 .result-title { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(28px, 5vw, 46px); line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
-.prize { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(54px, 11vw, 112px); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.prize { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(50px, 10vw, 104px); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .result-sub { margin: 0; color: var(--ink-2); font-size: 17px; }
 .result-sub b { color: var(--good); font-weight: 600; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
@@ -355,7 +367,6 @@ button { font: inherit; color: inherit; }
   .rung.done .n::after { content: ""; }
   .rung.done { background: color-mix(in srgb, var(--good) 22%, transparent); }
   .rung.cp { box-shadow: inset 0 -2px 0 var(--line-hi); }
-  .rules { grid-template-columns: 1fr; gap: 12px; }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
@@ -387,41 +398,50 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
-<div class="app">
+<div class="app" lang="tr">
 
   <!-- START -->
   <section id="start" class="screen">
     <header class="hero">
-      <p class="eyebrow">A gaming trivia quiz show</p>
-      <h1 class="logo">Ladder<em>to</em>Legend</h1>
-      <p class="lede">Fifteen questions, three lifelines, one shot at <b>$1,000,000</b>. League, Valorant, The Witcher 3, Crysis and Siege.</p>
+      <p class="eyebrow">Oyun bilgi yarışması</p>
+      <h1 class="logo">Efsaneye <span>Tırmanış</span></h1>
+      <p class="lede">On beş soru, üç joker ve <b>1.000.000 TL</b> büyük ödül. League of Legends, Valorant, The Witcher 3, Crysis ve Rainbow Six Siege soruları seni bekliyor.</p>
       <div>
         <div class="climb" id="climb" aria-hidden="true"></div>
-        <div class="climb-labels" aria-hidden="true"><span>$100</span><span>$1,000</span><span>$32,000</span><span>$1M</span></div>
+        <div class="climb-labels" aria-hidden="true"><span>100 TL</span><span>1.000 TL</span><span>32.000 TL</span><span>1 Milyon</span></div>
       </div>
     </header>
 
-    <p class="section-label" id="cat-label">Choose your category</p>
+    <p class="section-label" id="cat-label">Kategorini seç</p>
     <div class="cats" id="cats" role="radiogroup" aria-labelledby="cat-label"></div>
 
     <div class="setup">
+      <div class="seg-wrap">
+        <span class="seg-lbl" id="diff-label">Zorluk</span>
+        <div class="seg" id="diff" role="radiogroup" aria-labelledby="diff-label">
+          <button type="button" role="radio" data-diff="normal" id="diff-normal">Normal</button>
+          <button type="button" role="radio" data-diff="hard" id="diff-hard">Zor</button>
+        </div>
+        <small id="diff-note"></small>
+      </div>
       <label class="toggle" for="opt-timer">
         <input type="checkbox" id="opt-timer">
         <span class="sw" aria-hidden="true"></span>
-        <span class="toggle-txt"><b>Shot clock</b><small>30s for Q1–5, 45s for Q6–10</small></span>
+        <span class="toggle-txt"><b>Süre sınırı</b><small>1–5: 30 sn · 6–10: 45 sn</small></span>
       </label>
       <label class="toggle" for="opt-sound">
         <input type="checkbox" id="opt-sound">
         <span class="sw" aria-hidden="true"></span>
-        <span class="toggle-txt"><b>Sound</b><small>Stings and buzzers</small></span>
+        <span class="toggle-txt"><b>Ses</b><small>Efektler ve zil sesleri</small></span>
       </label>
-      <button class="btn btn-gold" id="btn-start" type="button">Start the climb</button>
+      <button class="btn btn-gold" id="btn-start" type="button">Tırmanışa başla</button>
     </div>
 
     <ul class="rules">
-      <li><b>Lifelines</b>50:50 removes two wrong answers. Ask the Chat polls the stream. Call a Teammate rings a friend who mains one of the games.</li>
-      <li><b>Checkpoints</b>Clear Q5 ($1,000) and Q10 ($32,000) and that money is safe, even if you miss a later question.</li>
-      <li><b>Walk away</b>Any time before you lock in, you can leave with what you have banked.</li>
+      <li><b>Jokerler</b>Yarı Yarıya iki yanlış şıkkı siler. Sohbete Sor, yayındaki izleyicileri oylatır. Takım Arkadaşını Ara ile oyunlardan birinde usta bir arkadaşını ararsın.</li>
+      <li><b>Baraj soruları</b>5. soruyu (1.000 TL) ve 10. soruyu (32.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.</li>
+      <li><b>Çekilme</b>Cevabını kilitlemeden önce istediğin an, kazandığın parayla yarışmadan çekilebilirsin.</li>
+      <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Beyin fırtınası</b>Ampullü sorular bilgiyle mantığı birleştirir: sıralama, hesaplama, “hangisi değildir”. Süre sınırı açıksa 15 saniye ek süre verir.</li>
     </ul>
   </section>
 
@@ -429,35 +449,36 @@ button { font: inherit; color: inherit; }
   <section id="game" class="screen" hidden>
     <div class="hud">
       <div class="hud-left">
-        <span class="brand">Ladder<em>to</em>Legend</span>
+        <span class="brand">Efsaneye <em>Tırmanış</em></span>
         <span class="chip" id="cat-chip"></span>
       </div>
-      <div class="lifelines" role="group" aria-label="Lifelines">
-        <button class="life" id="ll-fifty" type="button"><span class="life-ico" aria-hidden="true">50:50</span><span class="life-lbl">Fifty-fifty</span></button>
-        <button class="life" id="ll-chat" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="life-lbl">Ask the Chat</span></button>
-        <button class="life" id="ll-call" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="life-lbl">Call a Teammate</span></button>
+      <div class="lifelines" role="group" aria-label="Jokerler">
+        <button class="life" id="ll-fifty" type="button"><span class="life-ico" aria-hidden="true">%50</span><span class="life-lbl">Yarı Yarıya</span></button>
+        <button class="life" id="ll-chat" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="life-lbl">Sohbete Sor</span></button>
+        <button class="life" id="ll-call" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="life-lbl">Takım Arkadaşını Ara</span></button>
       </div>
       <div class="hud-right">
-        <button class="btn btn-ghost" id="btn-walk" type="button">Walk away</button>
-        <button class="icon-btn" id="btn-mute" type="button" aria-label="Mute sound"></button>
+        <button class="btn btn-ghost" id="btn-walk" type="button">Çekil</button>
+        <button class="icon-btn" id="btn-mute" type="button" aria-label="Sesi kapat"></button>
       </div>
     </div>
 
     <div class="board">
       <main class="stage">
         <div class="qmeta">
-          <span class="qnum" id="q-num">Question 1</span>
-          <span class="qfor" id="q-for">$100</span>
+          <span class="qnum" id="q-num">Soru 1</span>
+          <span class="qfor" id="q-for">100 TL</span>
           <span class="chip" id="q-game"></span>
+          <span class="chip chip-b" id="q-brain" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Beyin fırtınası</span>
           <span class="qtier" id="q-tier"></span>
           <div class="clock" id="clock" hidden><span id="clock-n">30</span></div>
         </div>
         <div id="ll-panel" hidden></div>
-        <div class="qplate"><div class="qplate-in"><p class="qtext" id="q-text" tabindex="-1"></p></div></div>
+        <div class="qplate" id="q-plate"><div class="qplate-in"><p class="qtext" id="q-text" tabindex="-1"></p></div></div>
         <div class="answers" id="answers"></div>
         <div class="dock" id="dock" role="status" aria-live="polite"></div>
       </main>
-      <aside class="ladder" id="ladder" aria-label="Prize ladder"></aside>
+      <aside class="ladder" id="ladder" aria-label="Ödül merdiveni"></aside>
     </div>
   </section>
 
@@ -469,11 +490,11 @@ button { font: inherit; color: inherit; }
       <p class="prize" id="r-prize"></p>
       <p class="result-sub" id="r-sub"></p>
       <div class="row">
-        <button class="btn btn-gold" id="btn-again" type="button">Play again</button>
-        <button class="btn btn-ghost" id="btn-menu" type="button">Change category</button>
+        <button class="btn btn-gold" id="btn-again" type="button">Tekrar oyna</button>
+        <button class="btn btn-ghost" id="btn-menu" type="button">Kategori değiştir</button>
       </div>
     </div>
-    <p class="section-label">Your run</p>
+    <p class="section-label">Yarışmanın özeti</p>
     <ol class="recap" id="recap"></ol>
   </section>
 </div>
@@ -486,313 +507,452 @@ button { font: inherit; color: inherit; }
 const PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
 const CHECKPOINTS = [4, 9];
 const LETTERS = ['A', 'B', 'C', 'D'];
-const TIERS = { 1: 'Warm-up', 2: 'Ranked', 3: 'Finals' };
+const TIERS = { 1: 'Kolay soru', 2: 'Orta soru', 3: 'Zor soru' };
+const DIFFS = {
+  normal: { name: 'Normal', note: 'Kolaydan zora 15 soru', blocks: [1, 2, 3] },
+  hard: { name: 'Zor', note: 'Orta sorularla başlar, son 10 soru zor', blocks: [2, 3, 3] }
+};
+const BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>';
 
 const GAMES = [
-  { id: 'lol', name: 'League of Legends', mono: 'LoL', blurb: 'Champions, Worlds and Arcane' },
-  { id: 'val', name: 'Valorant', mono: 'VAL', blurb: 'Agents, maps and Champions' },
-  { id: 'witcher', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri and the Wild Hunt' },
-  { id: 'crysis', name: 'Crysis series', mono: 'CRY', blurb: 'Nanosuits, the Ceph and CryEngine' },
-  { id: 'siege', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Operators, gadgets and maps' }
+  { id: 'lol', name: 'League of Legends', mono: 'LoL', blurb: 'Şampiyonlar, Worlds ve Arcane' },
+  { id: 'val', name: 'Valorant', mono: 'VAL', blurb: 'Ajanlar, haritalar ve Champions' },
+  { id: 'witcher', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri ve Vahşi Av' },
+  { id: 'crysis', name: 'Crysis serisi', mono: 'CRY', blurb: "Nanosuit, Ceph'ler ve CryEngine" },
+  { id: 'siege', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Operatörler, aygıtlar ve haritalar' }
 ];
-const CATS = [{ id: 'mixed', name: 'All five games', mono: 'ALL', blurb: 'One question per game in every tier' }].concat(GAMES);
+const CATS = [{ id: 'mixed', name: 'Beş oyun birden', mono: '×5', blurb: 'Her aşamada her oyundan bir soru' }].concat(GAMES);
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 
 const MATES = [
-  { id: 'nova', name: 'Nova', tag: 'Riot games grinder', knows: ['lol', 'val'] },
-  { id: 'moss', name: 'Moss', tag: 'RPG lore nerd', knows: ['witcher'] },
-  { id: 'kilo', name: 'Kilo', tag: 'Tactical shooter vet', knows: ['crysis', 'siege'] }
+  { id: 'nova', name: 'Nova', tag: 'Riot oyunları müdavimi', knows: ['lol', 'val'] },
+  { id: 'moss', name: 'Moss', tag: 'RPG hikâye kurdu', knows: ['witcher'] },
+  { id: 'kilo', name: 'Kilo', tag: 'Taktik FPS gazisi', knows: ['crysis', 'siege'] }
 ];
 
-const CHAT_USERS = ['baronstealer', 'spike_planted', 'roach_rider', 'nanosuit_nick', 'doc_heals_u', 'gromp_enjoyer',
-  'silver4monsters', 'max_armor', 'ace_on_eco', 'gwent_addict', 'thermite_this', 'teemo_on_duty'];
-const CHAT_LINES = ['{L} for sure', "it's {L}, trust me", '{L}. easy', 'going {L} on this one', '{L}?? has to be',
-  "chat it's obviously {L}", 'no clue... {L}?', '{L} or I uninstall', 'my gut says {L}'];
+const CHAT_USERS = ['baron_hirsizi', 'spike_kurdum', 'roach_binicisi', 'nanosuit_naci', 'doktor_doc', 'gromp_sever',
+  'gumus_kilic', 'maximum_armor', 'eco_ace', 'gwent_bagimlisi', 'thermite_atan', 'teemo_gorevde'];
+const CHAT_LINES = ['{L} kesin', '{L} bence, güven bana', '{L} ez', 'ben {L} diyorum', '{L} olmak zorunda',
+  'chat bariz {L}', 'hiç fikrim yok... {L}?', '{L} değilse oyunu silerim', 'içimden bir ses {L} diyor'];
 
-// [game, tier, question, correct, wrong, wrong, wrong, fact]
+// [oyun, zorluk (1 kolay, 2 orta, 3 zor), soru, doğru, yanlış, yanlış, yanlış, bilgi, beyin fırtınası (1)]
 const RAW = [
   /* ---------- League of Legends ---------- */
-  ['lol', 1, 'Which company developed League of Legends?', 'Riot Games', 'Valve', 'Blizzard Entertainment', 'Epic Games',
-    'Riot Games was founded in 2006 by Brandon Beck and Marc Merrill, and League was its first game.'],
-  ['lol', 1, "What is the name of League's classic 5v5 map?", "Summoner's Rift", 'Howling Abyss', 'Twisted Treeline', 'Crystal Scar',
-    'Howling Abyss is the single-lane ARAM map. Twisted Treeline, the 3v3 map, was retired in 2019.'],
-  ['lol', 1, "What must you destroy to win a game on Summoner's Rift?", 'The enemy Nexus', 'The enemy Fountain', 'Baron Nashor', 'Every enemy turret',
-    "You don't need every turret, just enough of them to open a path to the Nexus."],
-  ['lol', 1, 'Which champion is known as the Nine-Tailed Fox?', 'Ahri', 'Lux', 'Kindred', 'Neeko',
-    'Ahri is a vastaya from Ionia.'],
-  ['lol', 1, 'The Netflix series Arcane is set mainly in which two cities?', 'Piltover and Zaun', 'Demacia and Noxus', 'Ionia and Shurima', 'Bilgewater and Ixtal',
-    'Arcane premiered on Netflix in November 2021.'],
-  ['lol', 1, 'What does the role name "ADC" stand for?', 'Attack Damage Carry', 'Ability Damage Champion', 'Advanced Defense Carrier', 'All-round Damage Core',
-    'ADCs usually play bot lane alongside a support, and the role is also called marksman.'],
-  ['lol', 1, "What is the highest level a champion can reach in a normal Summoner's Rift game?", '18', '16', '20', '25',
-    'Most champions unlock their ultimate at level 6 and can rank it up at 11 and 16.'],
-  ['lol', 1, 'Slaying which epic monster grants the "Hand of Baron" buff?', 'Baron Nashor', 'Elder Dragon', 'Rift Herald', 'Ocean Drake',
-    'Hand of Baron empowers nearby minions, which makes it a strong tool for sieging.'],
+  ["lol", 1, "League of Legends'ı hangi şirket geliştirdi?", "Riot Games", "Valve", "Blizzard Entertainment", "Epic Games",
+    "Riot Games 2006'da Brandon Beck ve Marc Merrill tarafından kuruldu; League şirketin ilk oyunuydu."],
+  ["lol", 1, "League'in klasik 5v5 haritasının adı nedir?", "Summoner's Rift", "Howling Abyss", "Twisted Treeline", "Crystal Scar",
+    "Howling Abyss tek koridorlu ARAM haritasıdır. 3v3 haritası Twisted Treeline ise 2019'da oyundan kaldırıldı."],
+  ["lol", 1, "Summoner's Rift'te maçı kazanmak için neyi yok etmen gerekir?", "Rakip Nexus'u", "Rakibin üssündeki havuzu", "Baron Nashor'u", "Rakibin bütün kulelerini",
+    "Bütün kuleleri yıkman gerekmez; Nexus'a giden yolu açacak kadarı yeterlidir."],
+  ["lol", 1, "Dokuz Kuyruklu Tilki olarak bilinen şampiyon hangisidir?", "Ahri", "Lux", "Kindred", "Neeko",
+    "Ahri, Ionia'dan bir vastaya'dır."],
+  ["lol", 1, "Netflix dizisi Arcane büyük ölçüde hangi iki şehirde geçer?", "Piltover ve Zaun", "Demacia ve Noxus", "Ionia ve Shurima", "Bilgewater ve Ixtal",
+    "Arcane, Kasım 2021'de Netflix'te yayınlandı."],
+  ["lol", 1, "“ADC” rol adı neyin kısaltmasıdır?", "Attack Damage Carry", "Ability Damage Champion", "Advanced Defense Carrier", "All-round Damage Core",
+    "ADC'ler genelde alt koridorda bir destekle oynar; bu role nişancı (marksman) da denir."],
+  ["lol", 1, "Normal bir Summoner's Rift maçında bir şampiyonun ulaşabileceği en yüksek seviye kaçtır?", "18", "16", "20", "25",
+    "Çoğu şampiyon ultisini 6. seviyede açar, 11 ve 16. seviyelerde geliştirir."],
+  ["lol", 1, "“Hand of Baron” güçlendirmesini hangi destansı canavarı keserek alırsın?", "Baron Nashor", "Elder Dragon", "Rift Herald", "Ocean Drake",
+    "Hand of Baron yakındaki minyonları güçlendirir; kule kuşatmak için çok etkilidir."],
 
-  ['lol', 2, 'In what year was League of Legends officially released?', '2009', '2007', '2011', '2012',
-    'League launched on October 27, 2009.'],
-  ['lol', 2, 'Which champion\'s ultimate is called "Demacian Justice"?', 'Garen', 'Lux', 'Jarvan IV', 'Xin Zhao',
-    'Garen and Lux are siblings from the Crownguard family.'],
-  ['lol', 2, 'Which team won the very first League of Legends World Championship in 2011?', 'Fnatic', 'Taipei Assassins', 'SK Telecom T1', 'Against All Authority',
-    'Season 1 Worlds was held at DreamHack in Jönköping, Sweden.'],
-  ['lol', 2, 'What is the name of the World Championship trophy?', "The Summoner's Cup", 'The Nexus Crown', 'The Rift Trophy', "The Champion's Chalice",
-    "Worlds has been held every year since 2011, and the Summoner's Cup goes to the winning team."],
-  ['lol', 2, 'Which yordle is known as "the Swift Scout"?', 'Teemo', 'Tristana', 'Corki', 'Veigar',
-    'Tristana is the Yordle Gunner, Corki the Daring Bombardier, and Veigar the Tiny Master of Evil.'],
-  ['lol', 2, 'Which item has an active that puts its owner into Stasis?', "Zhonya's Hourglass", "Rabadon's Deathcap", 'Infinity Edge', "Banshee's Veil",
-    "Stasis makes you invulnerable and untargetable for 2.5 seconds, but you can't act either."],
-  ['lol', 2, 'League of Legends was heavily inspired by which Warcraft III custom map?', 'Defense of the Ancients (DotA)', 'Footman Frenzy', 'Island Defense', 'Aeon of Strife',
-    "Steve 'Guinsoo' Feak, a key DotA Allstars designer, joined Riot to work on League."],
-  ['lol', 2, 'Which champion is known as "the Darkin Blade"?', 'Aatrox', 'Varus', 'Kayn', 'Pantheon',
-    'The Darkin were ancient Ascended warriors who became trapped inside their weapons.'],
-  ['lol', 2, 'What is the name of the jungle monster that gives the blue buff?', 'Blue Sentinel', 'Red Brambleback', 'Crimson Raptor', 'Gromp',
-    'Red Brambleback gives the red buff, which slows and burns enemies you hit.'],
+  ["lol", 2, "League of Legends resmi olarak hangi yıl çıktı?", "2009", "2007", "2011", "2012",
+    "League, 27 Ekim 2009'da çıktı."],
+  ["lol", 2, "Ultisinin adı “Demacian Justice” olan şampiyon hangisidir?", "Garen", "Lux", "Jarvan IV", "Xin Zhao",
+    "Demacian Justice, hedefin eksik canına göre artan gerçek hasar verir."],
+  ["lol", 2, "2011'deki ilk League of Legends Dünya Şampiyonası'nı hangi takım kazandı?", "Fnatic", "Taipei Assassins", "SK Telecom T1", "Against All Authority",
+    "Season 1 Worlds, İsveç'in Jönköping şehrinde DreamHack'te düzenlendi."],
+  ["lol", 2, "Dünya Şampiyonası kupasının adı nedir?", "Summoner's Cup", "Nexus Crown", "Rift Trophy", "Champion's Chalice",
+    "Worlds 2011'den beri her yıl düzenleniyor ve Summoner's Cup şampiyon takıma veriliyor."],
+  ["lol", 2, "“The Swift Scout” unvanlı yordle hangisidir?", "Teemo", "Tristana", "Corki", "Veigar",
+    "Tristana “Yordle Gunner”, Corki “Daring Bombardier”, Veigar ise “Tiny Master of Evil” unvanını taşır."],
+  ["lol", 2, "Aktif yeteneği sahibini Stasis (durağanlık) durumuna sokan eşya hangisidir?", "Zhonya's Hourglass", "Rabadon's Deathcap", "Infinity Edge", "Banshee's Veil",
+    "Stasis seni 2,5 saniye boyunca hasar almaz ve hedeflenemez yapar; ama sen de hiçbir şey yapamazsın."],
+  ["lol", 2, "League of Legends büyük ölçüde hangi Warcraft III özel haritasından ilham aldı?", "Defense of the Ancients (DotA)", "Footman Frenzy", "Island Defense", "Aeon of Strife",
+    "DotA Allstars'ın önemli tasarımcılarından Steve “Guinsoo” Feak, League üzerinde çalışmak için Riot'a katıldı."],
+  ["lol", 2, "“The Darkin Blade” olarak bilinen şampiyon hangisidir?", "Aatrox", "Varus", "Kayn", "Pantheon",
+    "Darkinler, kendi silahlarının içine hapsolmuş kadim Yüceltilmiş (Ascended) savaşçılardır."],
+  ["lol", 2, "Mavi güçlendirmeyi (blue buff) veren orman canavarının adı nedir?", "Blue Sentinel", "Red Brambleback", "Crimson Raptor", "Gromp",
+    "Red Brambleback ise vurduğun rakipleri yavaşlatıp yakan kırmızı güçlendirmeyi verir."],
+  ["lol", 2, "Hangisi bir yordle DEĞİLDİR?", "Ahri", "Teemo", "Tristana", "Veigar",
+    "Ahri bir vastaya'dır; Teemo, Tristana ve Veigar ise Bandle City'nin yordle'larıdır.", 1],
+  ["lol", 2, "Her takımda 5 oyuncu, haritada ise 3 koridor var. Standart dizilimde bir koridorda durmayıp koridorlar arasında dolaşan rol hangisidir?", "Orman (Jungle)", "Destek (Support)", "Orta koridor (Mid)", "Üst koridor (Top)",
+    "Ormancı, koridorlar arasındaki canavarları keser ve koridorlara baskın (gank) kurar. Destek ise ADC ile alt koridordadır.", 1],
+  ["lol", 2, "Summoner's Rift'te bir takımın toplam kaç kulesi (turret) vardır?", "11", "9", "10", "12",
+    "Her koridorda 3 kule ve Nexus'un önünde 2 kule bulunur: 3 × 3 + 2 = 11.", 1],
+  ["lol", 2, "League Ekim 2009'da çıktı, Arcane ise Kasım 2021'de yayınlandı. Arcane çıktığında League kaç yaşındaydı?", "12", "10", "11", "13",
+    "Ekim 2009'dan Ekim 2021'e 12 yıl eder; Arcane bir ay sonra geldi.", 1],
 
-  ['lol', 3, "Which of these champions was part of League's original lineup of 17?", 'Annie', 'Ahri', 'Lux', 'Jinx',
-    'The original 17 also included Ashe, Ryze, Sivir, Teemo and Master Yi.'],
-  ['lol', 3, 'Who co-founded Riot Games with Brandon Beck?', 'Marc Merrill', 'Steve Feak', 'Mike Morhaime', 'Gabe Newell',
-    'Beck and Merrill met as roommates at the University of Southern California.'],
-  ['lol', 3, "Which champion was celebrated as League's 100th champion?", 'Jayce', 'Zed', 'Draven', 'Lucian',
-    'Jayce, the Defender of Tomorrow, was released in 2012.'],
-  ['lol', 3, 'Which team won the first-ever Mid-Season Invitational in 2015?', 'EDward Gaming', 'SK Telecom T1', 'Fnatic', 'Team SoloMid',
-    'EDG beat SKT 3–2 in the final in Tallahassee, Florida.'],
-  ['lol', 3, 'In what year did Faker win his first World Championship?', '2013', '2011', '2015', '2016',
-    'He won it with SK Telecom T1 in his debut season, and has added several more titles since.'],
-  ['lol', 3, 'Which studio animated the Netflix series Arcane?', 'Fortiche', 'Blur Studio', 'Studio Trigger', 'Sony Pictures Animation',
-    "Fortiche is a Paris-based studio that also made League music videos such as 'Get Jinxed'."],
-  ['lol', 3, 'Which band performed "Warriors", the anthem for the 2014 World Championship?', 'Imagine Dragons', 'Linkin Park', 'Thirty Seconds to Mars', 'Fall Out Boy',
-    "Worlds anthems became a tradition afterwards, including 'Legends Never Die' in 2017."],
-  ['lol', 3, 'Which ranked tier was added between Platinum and Diamond in 2023?', 'Emerald', 'Sapphire', 'Ruby', 'Onyx',
-    'Emerald arrived partway through the 2023 ranked season.'],
+  ["lol", 3, "League'in ilk 17 şampiyonluk kadrosunda hangisi vardı?", "Annie", "Ahri", "Lux", "Jinx",
+    "İlk 17 şampiyon arasında Ashe, Ryze, Sivir, Teemo ve Master Yi de vardı."],
+  ["lol", 3, "Riot Games'i Brandon Beck ile birlikte kim kurdu?", "Marc Merrill", "Steve Feak", "Mike Morhaime", "Gabe Newell",
+    "Beck ve Merrill, Güney Kaliforniya Üniversitesi'nde (USC) oda arkadaşı olarak tanıştı."],
+  ["lol", 3, "League'in 100. şampiyonu olarak kutlanan şampiyon hangisidir?", "Jayce", "Zed", "Draven", "Lucian",
+    "“The Defender of Tomorrow” Jayce, 2012'de çıktı."],
+  ["lol", 3, "2015'teki ilk Mid-Season Invitational'ı hangi takım kazandı?", "EDward Gaming", "SK Telecom T1", "Fnatic", "Team SoloMid",
+    "EDG, finalde SKT'yi Florida'nın Tallahassee şehrinde 3–2 yendi."],
+  ["lol", 3, "Faker ilk Dünya Şampiyonluğunu hangi yıl kazandı?", "2013", "2011", "2015", "2016",
+    "SK Telecom T1 ile ilk sezonunda kazandı ve o günden beri birçok şampiyonluk daha ekledi."],
+  ["lol", 3, "Arcane dizisinin animasyonunu hangi stüdyo yaptı?", "Fortiche", "Blur Studio", "Studio Trigger", "Sony Pictures Animation",
+    "Paris merkezli Fortiche, “Get Jinxed” gibi League müzik videolarını da yaptı."],
+  ["lol", 3, "2014 Dünya Şampiyonası marşı “Warriors”ı hangi grup seslendirdi?", "Imagine Dragons", "Linkin Park", "Thirty Seconds to Mars", "Fall Out Boy",
+    "Worlds marşları sonrasında gelenek oldu; 2017'deki “Legends Never Die” de bunlardan biridir."],
+  ["lol", 3, "2023'te Platinum ile Diamond arasına eklenen dereceli kademe hangisidir?", "Emerald (Zümrüt)", "Sapphire (Safir)", "Ruby (Yakut)", "Onyx (Oniks)",
+    "Emerald, 2023 dereceli sezonunun ortasında geldi."],
+  ["lol", 3, "Garen ve Lux hangi soylu Demacia ailesindendir?", "Crownguard", "Lightshield", "Buvelle", "Laurent",
+    "Jarvan IV Lightshield ailesinden, Fiora ise Laurent ailesindendir."],
+  ["lol", 3, "2012'deki Season 2 Dünya Şampiyonası'nı hangi takım kazandı?", "Taipei Assassins", "Azubu Frost", "Moscow Five", "CLG.EU",
+    "Taipei Assassins finalde Azubu Frost'u yenerek büyük bir sürpriz yaptı."],
+  ["lol", 3, "2018 Dünya Şampiyonası'nı hangi takım kazandı?", "Invictus Gaming", "Fnatic", "FunPlus Phoenix", "Samsung Galaxy",
+    "IG, Incheon'daki finalde Fnatic'i 3–0 yenerek Çin'e ilk Worlds kupasını getirdi."],
+  ["lol", 3, "Arcane'de Jinx'in çocukluktaki adı nedir?", "Powder", "Sevika", "Mel", "Caitlyn",
+    "Dizinin başında Powder ile ablası Vi'yi Vander büyütür."],
+  ["lol", 3, "Arcane'in ilk sezonunda Zaun'un yeraltını yöneten ve Shimmer'ı yayan suç patronu kimdir?", "Silco", "Vander", "Singed", "Marcus",
+    "Shimmer'ı geliştiren ise kimyager Singed'dir."],
+  ["lol", 3, "Bu Dünya Şampiyonlarını kronolojik sıraya dizersek EN SON şampiyon olan hangisidir?", "DRX", "Invictus Gaming", "FunPlus Phoenix", "DAMWON Gaming",
+    "Sıralama: IG (2018), FPX (2019), DAMWON (2020), DRX (2022).", 1],
+  ["lol", 3, "Standart bir şampiyon 18. seviyede ve ultisi en üst kademede. Q, W ve E yeteneklerine toplam kaç puan vermiştir?", "15", "18", "12", "13",
+    "Her seviye 1 puan verir: 18 puanın 3'ü ultiye gider, kalan 15 puan Q, W ve E'nin 5'er kademesini doldurur.", 1],
+  ["lol", 3, "Bu olaylardan hangisi EN SON gerçekleşti?", "İlk Mid-Season Invitational", "“Warriors” marşlı Worlds 2014", "Jayce'in çıkışı", "Fnatic'in Season 1 zaferi",
+    "Sıralama: Fnatic (2011), Jayce (2012), Warriors (2014), ilk MSI (2015).", 1],
+  ["lol", 3, "Faker ilk Dünya Şampiyonluğunu 2013'te, art arda iki şampiyonluğunu da 2023 ve 2024'te kazandı. İlk kupasıyla 2024 kupası arasında kaç yıl var?", "11", "10", "12", "9",
+    "Faker bu 11 yılın tamamını aynı kulüpte, SKT T1'de (bugünkü adıyla T1) geçirdi.", 1],
 
   /* ---------- Valorant ---------- */
-  ['val', 1, 'Which company makes Valorant?', 'Riot Games', 'Ubisoft', 'Blizzard Entertainment', 'Valve',
-    "Valorant was Riot's first shooter."],
-  ['val', 1, 'What is the device attackers plant called?', 'The Spike', 'The Bomb', 'The Core', 'The Charge',
-    'A full defuse takes 7 seconds, with a checkpoint at the halfway mark.'],
-  ['val', 1, 'Which agent can bring a fallen teammate back to life?', 'Sage', 'Skye', 'Phoenix', 'Killjoy',
-    "Sage's ultimate, Resurrection, revives an ally at full health."],
-  ['val', 1, 'How many rounds does a team need to win a competitive match without overtime?', '13', '12', '15', '16',
-    'At 12–12 the match goes to overtime, where a team has to win by two.'],
-  ['val', 1, 'What is the highest competitive rank in Valorant?', 'Radiant', 'Immortal', 'Ascendant', 'Champion',
-    'Radiant is reserved for the top 500 players in each region.'],
-  ['val', 1, 'In what year did Valorant launch?', '2020', '2018', '2019', '2021',
-    'It launched on June 2, 2020, after a closed beta that April.'],
-  ['val', 1, 'Which agent uses abilities called Snake Bite and Poison Cloud?', 'Viper', 'Omen', 'Brimstone', 'Astra',
-    "Viper's ultimate, Viper's Pit, fills an area with a thick toxic cloud."],
+  ["val", 1, "Valorant'ı hangi şirket geliştiriyor?", "Riot Games", "Ubisoft", "Blizzard Entertainment", "Valve",
+    "Valorant, Riot'un ilk nişancı oyunudur."],
+  ["val", 1, "Saldırganların kurduğu cihazın adı nedir?", "Spike", "Bomba", "Çekirdek", "Fünye",
+    "Spike'ı tamamen imha etmek 7 saniye sürer ve tam yarısında bir kontrol noktası vardır."],
+  ["val", 1, "Ölen bir takım arkadaşını hayata döndürebilen ajan hangisidir?", "Sage", "Skye", "Phoenix", "Killjoy",
+    "Sage'in ultisi Resurrection (Diriliş), bir müttefiki tam canla geri getirir."],
+  ["val", 1, "Uzatmaya gitmeyen bir rekabetçi maçı kazanmak için kaç raunt gerekir?", "13", "12", "15", "16",
+    "12–12'de maç uzatmaya gider ve iki farkla kazanmak gerekir."],
+  ["val", 1, "Valorant'taki en yüksek rekabetçi rütbe hangisidir?", "Radiant", "Immortal", "Ascendant", "Champion",
+    "Radiant, her bölgedeki en iyi 500 oyuncuya ayrılmıştır."],
+  ["val", 1, "Valorant hangi yıl çıktı?", "2020", "2018", "2019", "2021",
+    "2 Haziran 2020'de, Nisan'daki kapalı betanın ardından çıktı."],
+  ["val", 1, "Snake Bite ve Poison Cloud yeteneklerini kullanan ajan hangisidir?", "Viper", "Omen", "Brimstone", "Astra",
+    "Viper'ın ultisi Viper's Pit, bir alanı yoğun zehirli bir bulutla doldurur."],
 
-  ['val', 2, "What is Jett's ultimate ability called?", 'Blade Storm', 'Showstopper', "Hunter's Fury", 'Run It Back',
-    "Showstopper belongs to Raze, Hunter's Fury to Sova, and Run It Back to Phoenix."],
-  ['val', 2, 'What was Valorant\'s codename before its official reveal?', 'Project A', 'Project V', 'Project L', 'Project R',
-    "Riot showed Project A during League's 10th anniversary stream in October 2019."],
-  ['val', 2, 'Which of these maps was NOT in the game at launch?', 'Icebox', 'Bind', 'Haven', 'Split',
-    'Icebox arrived in October 2020, in Act III of Episode 1.'],
-  ['val', 2, 'Which of these maps has three Spike sites?', 'Haven', 'Bind', 'Ascent', 'Icebox',
-    'Haven was the first map with three sites. Lotus later joined it.'],
-  ['val', 2, 'Which agent comes from Turkey?', 'Fade', 'Reyna', 'Neon', 'Yoru',
-    'Fade is a Turkish bounty hunter who uses nightmares to track her targets.'],
-  ['val', 2, 'What is the in-match currency you spend on weapons and abilities?', 'Creds', 'Gold', 'Radianite Points', 'Valorant Points',
-    'Valorant Points are the premium store currency, and Radianite Points upgrade skins.'],
-  ['val', 2, 'Which rank was added between Diamond and Immortal in 2022?', 'Ascendant', 'Mythic', 'Master', 'Elite',
-    'Ascendant arrived with Episode 5 in June 2022.'],
-  ['val', 2, 'Which Russian agent fights with a recon bow?', 'Sova', 'Fade', 'Breach', 'Skye',
-    "Sova's Recon Bolt reveals enemies in its line of sight."],
+  ["val", 2, "Jett'in ultisinin adı nedir?", "Blade Storm", "Showstopper", "Hunter's Fury", "Run It Back",
+    "Showstopper Raze'in, Hunter's Fury Sova'nın, Run It Back ise Phoenix'in ultisidir."],
+  ["val", 2, "Valorant resmi adını almadan önce hangi kod adla biliniyordu?", "Project A", "Project V", "Project L", "Project R",
+    "Riot, Project A'yı Ekim 2019'da League'in 10. yıl dönümü yayınında gösterdi."],
+  ["val", 2, "Bu haritalardan hangisi oyunun çıkışında YOKTU?", "Icebox", "Bind", "Haven", "Split",
+    "Icebox, Ekim 2020'de 1. Bölüm 3. Perde ile geldi."],
+  ["val", 2, "Bu haritalardan hangisinde üç Spike bölgesi vardır?", "Haven", "Bind", "Ascent", "Icebox",
+    "Üç bölgeli ilk harita Haven'dı; daha sonra Lotus da ona katıldı."],
+  ["val", 2, "Hangi ajan Türkiye'den gelir?", "Fade", "Reyna", "Neon", "Yoru",
+    "Fade, hedeflerinin izini kâbuslarla süren Türk bir ödül avcısıdır."],
+  ["val", 2, "Maç içinde silah ve yetenek almak için harcanan para birimi hangisidir?", "Kredi (Creds)", "Altın", "Radianite Puanı", "Valorant Puanı (VP)",
+    "Valorant Puanı mağaza parasıdır; Radianite Puanı ise kaplama geliştirmek için kullanılır."],
+  ["val", 2, "2022'de Diamond ile Immortal arasına eklenen rütbe hangisidir?", "Ascendant", "Mythic", "Master", "Elite",
+    "Ascendant, Haziran 2022'de 5. Bölüm ile geldi."],
+  ["val", 2, "Keşif yayıyla savaşan Rus ajan hangisidir?", "Sova", "Fade", "Breach", "Skye",
+    "Sova'nın Recon Bolt'u görüş alanındaki rakipleri ortaya çıkarır."],
+  ["val", 2, "Ascent haritası hangi şehirde geçer?", "Venedik", "Roma", "Floransa", "Milano",
+    "Ascent'te A ve B bölgelerindeki dev kapılar kapatılabilir."],
+  ["val", 2, "Hangisi bir Öncü (Initiator) DEĞİLDİR?", "Jett", "Sova", "Breach", "Skye",
+    "Jett bir Düellocu'dur; Sova, Breach ve Skye ise bilgi toplayıp yolu açan Öncülerdir.", 1],
+  ["val", 2, "Hangisi bir Kontrol Uzmanı (Controller) DEĞİLDİR?", "Killjoy", "Omen", "Brimstone", "Viper",
+    "Killjoy bir Gözcü'dür (Sentinel); Omen, Brimstone ve Viper ise görüş kapatan Kontrol Uzmanlarıdır.", 1],
+  ["val", 2, "Ultisiyle bir müttefikini dirilten ajanın rolü nedir?", "Gözcü (Sentinel)", "Düellocu (Duelist)", "Öncü (Initiator)", "Kontrol Uzmanı (Controller)",
+    "Diriltme ultisi Sage'e aittir ve Sage, savunmada bölge tutan bir Gözcü'dür.", 1],
+  ["val", 2, "Spike'ı imha etmek 7 saniye sürer ve tam yarısında bir kontrol noktası vardır. Kontrol noktasına ulaştıktan sonra kaç saniye daha gerekir?", "3,5", "3", "4", "2,5",
+    "Yarıyı geçtikten sonra imhayı bıraksan bile ilerlemen kontrol noktasında kalır.", 1],
+  ["val", 2, "Valorant Haziran 2020'de çıktı; ilk Champions turnuvası Aralık 2021'de oynandı. Arada yaklaşık kaç ay var?", "18", "12", "15", "24",
+    "İlk Champions, Aralık 2021'de Berlin'de düzenlendi.", 1],
 
-  ['val', 3, 'Which team won the first Valorant Champions in 2021?', 'Acend', 'Gambit Esports', 'Sentinels', 'Team Liquid',
-    'Acend beat Gambit 3–2 in the final in Berlin.'],
-  ['val', 3, 'Which team won VCT Masters Reykjavík in 2021?', 'Sentinels', 'Fnatic', 'Gambit Esports', 'Team Liquid',
-    'Sentinels swept Fnatic 3–0 in the final, and TenZ became a breakout star.'],
-  ['val', 3, 'Which team won Valorant Champions 2022 in Istanbul?', 'LOUD', 'OpTic Gaming', 'DRX', 'FunPlus Phoenix',
-    "LOUD beat OpTic Gaming in the final, giving Brazil its first Valorant world title."],
-  ['val', 3, 'Which team won Valorant Champions 2023 in Los Angeles?', 'Evil Geniuses', 'Paper Rex', 'Fnatic', 'LOUD',
-    'EG beat Paper Rex 3–1 in the final.'],
-  ['val', 3, 'Which team won Valorant Champions 2024 in Seoul?', 'EDward Gaming', 'Team Heretics', 'Sentinels', 'Gen.G',
-    'EDG beat Team Heretics 3–2, the first Champions title for a Chinese team.'],
-  ['val', 3, 'Which agent was the first to be added after launch?', 'Killjoy', 'Skye', 'Yoru', 'Astra',
-    'Killjoy arrived in August 2020 with Act II of Episode 1.'],
-  ['val', 3, "What is Viper's real name?", 'Sabine Callas', 'Klara Böhringer', 'Elena Volkov', 'Mara Delacroix',
-    'Viper, a chemist, was part of the original launch roster.'],
-  ['val', 3, "In Valorant's lore, what was the event that created the Radiants?", 'First Light', 'The Omega Event', 'Radiant Dawn', 'The Fracture',
-    'First Light also brought Radianite, the energy source at the heart of the story.'],
-  ['val', 3, "In Valorant's lore, what is the mirror version of Earth called?", 'Omega Earth', 'Alpha Earth', 'Earth Prime', 'Shadow Earth',
-    'Alpha Earth is the home of the Valorant Protocol, and many agents have mirror counterparts.'],
+  ["val", 3, "2021'deki ilk Valorant Champions'ı hangi takım kazandı?", "Acend", "Gambit Esports", "Sentinels", "Team Liquid",
+    "Acend, Berlin'deki finalde Gambit'i 3–2 yendi."],
+  ["val", 3, "2021'deki VCT Masters Reykjavík'i hangi takım kazandı?", "Sentinels", "Fnatic", "Gambit Esports", "Team Liquid",
+    "Sentinels finalde Fnatic'i 3–0 yendi ve TenZ bir yıldız olarak parladı."],
+  ["val", 3, "İstanbul'da oynanan Valorant Champions 2022'yi hangi takım kazandı?", "LOUD", "OpTic Gaming", "DRX", "FunPlus Phoenix",
+    "LOUD finalde OpTic Gaming'i yenerek Brezilya'ya ilk Valorant dünya şampiyonluğunu getirdi."],
+  ["val", 3, "Los Angeles'ta oynanan Valorant Champions 2023'ü hangi takım kazandı?", "Evil Geniuses", "Paper Rex", "Fnatic", "LOUD",
+    "EG finalde Paper Rex'i 3–1 yendi."],
+  ["val", 3, "Seul'de oynanan Valorant Champions 2024'ü hangi takım kazandı?", "EDward Gaming", "Team Heretics", "Sentinels", "Gen.G",
+    "EDG, Team Heretics'i 3–2 yenerek bir Çin takımına ilk Champions kupasını kazandırdı."],
+  ["val", 3, "Oyunun çıkışından sonra eklenen İLK ajan hangisidir?", "Killjoy", "Skye", "Yoru", "Astra",
+    "Killjoy, Ağustos 2020'de 1. Bölüm 2. Perde ile geldi."],
+  ["val", 3, "Viper'ın gerçek adı nedir?", "Sabine Callas", "Klara Böhringer", "Elena Volkov", "Mara Delacroix",
+    "Bir kimyager olan Viper, oyunun ilk kadrosunda yer alıyordu."],
+  ["val", 3, "Valorant hikâyesinde Radiant'ları ortaya çıkaran olayın adı nedir?", "First Light", "Omega Event", "Radiant Dawn", "The Fracture",
+    "First Light, hikâyenin kalbindeki enerji kaynağı Radianite'ı da beraberinde getirdi."],
+  ["val", 3, "Valorant hikâyesinde Dünya'nın ayna versiyonuna ne ad verilir?", "Omega Dünya", "Alfa Dünya", "Prime Dünya", "Gölge Dünya",
+    "Valorant Protokolü Alfa Dünya'dadır ve birçok ajanın Omega'da bir ayna ikizi vardır."],
+  ["val", 3, "Pearl haritası hangi şehirde geçer?", "Lizbon", "Porto", "Barselona", "Atina",
+    "Pearl, Omega Dünya'daki su altında kalmış bir Lizbon'da geçer."],
+  ["val", 3, "Haven haritası hangi ülkede geçer?", "Bhutan", "Nepal", "Hindistan", "Moğolistan",
+    "Haven, Bhutan'ın başkenti Thimphu'daki bir manastırda geçer."],
+  ["val", 3, "Hangi ajan İsveçlidir?", "Breach", "Killjoy", "Sova", "Deadlock",
+    "Killjoy Alman, Sova Rus, Deadlock ise Norveçlidir."],
+  ["val", 3, "Hangi ajan Hindistanlıdır?", "Harbor", "Yoru", "Iso", "Gekko",
+    "Yoru Japon, Iso Çinli, Gekko ise Los Angeles'tandır."],
+  ["val", 3, "KAY/O'nun ultisinin adı nedir?", "NULL/cmd", "ZERO/point", "FRAG/ment", "FLASH/drive",
+    "NULL/cmd, KAY/O'nun çevresindeki rakiplerin yeteneklerini bastıran darbeler yayar."],
+  ["val", 3, "VCT Masters Tokyo 2023'ü hangi takım kazandı?", "Fnatic", "Evil Geniuses", "Paper Rex", "LOUD",
+    "Fnatic finalde Evil Geniuses'ı 3–0 yendi."],
+  ["val", 3, "VCT Masters Madrid 2024'ü hangi takım kazandı?", "Sentinels", "Gen.G", "Paper Rex", "Team Heretics",
+    "Sentinels finalde Gen.G'yi yenerek ilk Masters kupasından üç yıl sonra yeniden zirveye çıktı."],
+  ["val", 3, "Bu Valorant Champions şampiyonlarını kronolojik sıraya dizersek ÜÇÜNCÜ sırada hangisi olur?", "Evil Geniuses", "Acend", "LOUD", "EDward Gaming",
+    "Sıralama: Acend (2021), LOUD (2022), EG (2023), EDG (2024).", 1],
+  ["val", 3, "Bir takım ilk yarıyı 9–3 önde bitirdi. Geride olan takımın maçı uzatmaya taşıyabilmesi için ikinci yarıda en az kaç raunt kazanması gerekir?", "9", "10", "6", "12",
+    "12–12'ye ulaşmak için 3 + 9 = 12 gerekir; bu sırada önde olan takım en fazla 3 raunt alabilir.", 1],
+  ["val", 3, "Uzatmaya gitmeden biten bir rekabetçi maçta oynanabilecek en fazla raunt sayısı kaçtır?", "24", "25", "23", "26",
+    "13–11 biten bir maç 24 raunt sürer; skor 12–12 olursa maç uzatmaya gider.", 1],
 
   /* ---------- The Witcher 3 ---------- */
-  ['witcher', 1, 'Which studio developed The Witcher 3: Wild Hunt?', 'CD Projekt Red', 'BioWare', 'Bethesda Game Studios', 'FromSoftware',
-    'CD Projekt Red is based in Warsaw, Poland.'],
-  ['witcher', 1, 'Who is the main character of The Witcher 3?', 'Geralt of Rivia', 'Vesemir', 'Eskel', 'Lambert',
-    "Geralt isn't actually from Rivia. He adopted the name to sound more trustworthy to clients."],
-  ['witcher', 1, "What is the name of Geralt's horse?", 'Roach', 'Shadowfax', 'Epona', 'Agro',
-    'Geralt names every horse he owns Roach.'],
-  ['witcher', 1, 'What is the card game you can play throughout The Witcher 3?', 'Gwent', 'Triple Triad', 'Pazaak', 'Caravan',
-    'Gwent became popular enough to get its own standalone game in 2018.'],
-  ['witcher', 1, "What is the name of Geralt's adopted daughter?", 'Ciri', 'Triss', 'Yennefer', 'Keira',
-    "Ciri's full name is Cirilla Fiona Elen Riannon."],
-  ['witcher', 1, 'Which of his two swords does a witcher use against monsters?', 'Silver', 'Steel', 'Bronze', 'Obsidian',
-    'Steel is for humans. Silver is for monsters.'],
-  ['witcher', 1, 'In what year was The Witcher 3 released?', '2015', '2013', '2017', '2019',
-    'It released on May 19, 2015.'],
+  ["witcher", 1, "The Witcher 3: Wild Hunt'ı hangi stüdyo geliştirdi?", "CD Projekt Red", "BioWare", "Bethesda Game Studios", "FromSoftware",
+    "CD Projekt Red, Polonya'nın başkenti Varşova'da bulunuyor."],
+  ["witcher", 1, "The Witcher 3'ün ana karakteri kimdir?", "Rivyalı Geralt", "Vesemir", "Eskel", "Lambert",
+    "Geralt aslında Rivya'lı değildir; müşterilere daha güvenilir görünmek için bu ismi kendisi seçmiştir."],
+  ["witcher", 1, "Geralt'ın atının adı nedir?", "Roach", "Shadowfax", "Epona", "Agro",
+    "Geralt sahip olduğu her ata Roach adını verir."],
+  ["witcher", 1, "The Witcher 3 boyunca oynayabildiğin kart oyunu hangisidir?", "Gwent", "Triple Triad", "Pazaak", "Caravan",
+    "Gwent o kadar sevildi ki 2018'de kendi başına ayrı bir oyun oldu."],
+  ["witcher", 1, "Geralt'ın evlatlık kızının adı nedir?", "Ciri", "Triss", "Yennefer", "Keira",
+    "Ciri'nin tam adı Cirilla Fiona Elen Riannon'dur."],
+  ["witcher", 1, "Bir witcher canavarlara karşı hangi kılıcını kullanır?", "Gümüş kılıç", "Çelik kılıç", "Bronz kılıç", "Obsidyen kılıç",
+    "Çelik insanlar için, gümüş canavarlar içindir."],
+  ["witcher", 1, "The Witcher 3 hangi yıl çıktı?", "2015", "2013", "2017", "2019",
+    "Oyun 19 Mayıs 2015'te çıktı."],
 
-  ['witcher', 2, 'Who wrote the books The Witcher series is based on?', 'Andrzej Sapkowski', 'Stanisław Lem', 'Dmitry Glukhovsky', 'George R. R. Martin',
-    "Sapkowski's first Witcher short story was published in 1986."],
-  ['witcher', 2, 'The Blood and Wine expansion takes place in which region?', 'Toussaint', 'Skellige', 'Velen', 'Temeria',
-    'Sunny, wine-soaked Toussaint is a deliberate contrast to war-torn Velen.'],
-  ['witcher', 2, 'Who leads the Wild Hunt?', 'Eredin', 'Imlerith', 'Caranthir', "Avallac'h",
-    'Eredin Bréacc Glas is the king of the Wild Hunt.'],
-  ['witcher', 2, 'Which witcher school does Geralt belong to?', 'School of the Wolf', 'School of the Cat', 'School of the Griffin', 'School of the Bear',
-    'Wolf School witchers trained at the keep of Kaer Morhen.'],
-  ['witcher', 2, 'Which witcher Sign creates a protective shield around Geralt?', 'Quen', 'Igni', 'Aard', 'Axii',
-    'Igni is fire, Aard is a telekinetic blast, and Axii influences minds.'],
-  ['witcher', 2, 'Who is the main villain of the Hearts of Stone expansion?', "Gaunter O'Dimm", 'Olgierd von Everec', 'Dettlaff', 'Eredin',
-    "Gaunter O'Dimm is also known as the Man of Glass and Master Mirror."],
-  ['witcher', 2, 'Yennefer is "of" which town?', 'Vengerberg', 'Cintra', 'Oxenfurt', 'Maribor',
-    'Vengerberg is the capital of the kingdom of Aedirn.'],
-  ['witcher', 2, 'Who is the oldest witcher at Kaer Morhen and Geralt\'s mentor?', 'Vesemir', 'Eskel', 'Lambert', 'Letho',
-    'Vesemir acts as a father figure to Geralt and the other Wolf School witchers.'],
-  ['witcher', 2, 'Which was the first story expansion for The Witcher 3?', 'Hearts of Stone', 'Blood and Wine', 'Season of Storms', 'The Last Wish',
-    'Hearts of Stone came out in October 2015, and Blood and Wine followed in May 2016.'],
+  ["witcher", 2, "The Witcher serisinin dayandığı kitapları kim yazdı?", "Andrzej Sapkowski", "Stanisław Lem", "Dmitry Glukhovsky", "George R. R. Martin",
+    "Sapkowski'nin ilk Witcher öyküsü 1986'da yayımlandı."],
+  ["witcher", 2, "Blood and Wine genişleme paketi hangi bölgede geçer?", "Toussaint", "Skellige", "Velen", "Temeria",
+    "Güneşli, şarap kokan Toussaint, savaşın yıktığı Velen'in bilinçli bir zıttıdır."],
+  ["witcher", 2, "Vahşi Av'ın (Wild Hunt) lideri kimdir?", "Eredin", "Imlerith", "Caranthir", "Avallac'h",
+    "Eredin Bréacc Glas, Vahşi Av'ın kralıdır."],
+  ["witcher", 2, "Geralt hangi witcher okuluna mensuptur?", "Kurt Okulu", "Kedi Okulu", "Grifon Okulu", "Ayı Okulu",
+    "Kurt Okulu witcher'ları Kaer Morhen kalesinde eğitildi."],
+  ["witcher", 2, "Geralt'ın etrafında koruyucu bir kalkan oluşturan İşaret (Sign) hangisidir?", "Quen", "Igni", "Aard", "Axii",
+    "Igni ateş, Aard telekinetik bir darbe, Axii ise zihinleri etkileyen İşarettir."],
+  ["witcher", 2, "Hearts of Stone genişleme paketinin ana kötüsü kimdir?", "Gaunter O'Dimm", "Olgierd von Everec", "Dettlaff", "Eredin",
+    "Gaunter O'Dimm, Cam Adam (Man of Glass) ve Ayna Usta (Master Mirror) olarak da bilinir."],
+  ["witcher", 2, "Yennefer'in tam adı “Yennefer of …”. Boşluğa hangi şehir gelir?", "Vengerberg", "Cintra", "Oxenfurt", "Maribor",
+    "Vengerberg, Aedirn krallığının başkentidir."],
+  ["witcher", 2, "Kaer Morhen'deki en yaşlı witcher ve Geralt'ın akıl hocası kimdir?", "Vesemir", "Eskel", "Lambert", "Letho",
+    "Vesemir, Geralt ve diğer Kurt Okulu witcher'ları için bir baba figürüdür."],
+  ["witcher", 2, "The Witcher 3'ün ilk hikâye genişlemesi hangisidir?", "Hearts of Stone", "Blood and Wine", "Season of Storms", "The Last Wish",
+    "Hearts of Stone Ekim 2015'te çıktı; Blood and Wine Mayıs 2016'da geldi."],
+  ["witcher", 2, "Hangisi bir Witcher İşareti (Sign) DEĞİLDİR?", "Aerondight", "Aard", "Igni", "Yrden",
+    "Aerondight, Blood and Wine'da kazanılabilen efsanevi bir gümüş kılıçtır. Beş İşaret: Aard, Igni, Yrden, Quen ve Axii.", 1],
+  ["witcher", 2, "Ciri, Kraliçe Calanthe'nin kızı Pavetta'nın kızıdır. Calanthe, Ciri'nin nesi olur?", "Anneannesi", "Babaannesi", "Teyzesi", "Halası",
+    "Annenin annesine anneanne, babanın annesine babaanne denir. Calanthe “Cintra Dişi Aslanı” olarak bilinir.", 1],
+  ["witcher", 2, "Witcher oyunlarını çıkış sırasına dizersek İKİNCİ sırada hangisi olur?", "The Witcher 2: Assassins of Kings", "The Witcher", "The Witcher 3: Wild Hunt", "Thronebreaker: The Witcher Tales",
+    "Sıralama: The Witcher (2007), The Witcher 2 (2011), The Witcher 3 (2015), Thronebreaker (2018).", 1],
+  ["witcher", 2, "Sapkowski'nin ilk Witcher öyküsü 1986'da yayımlandı. The Witcher 3 bundan kaç yıl sonra çıktı?", "29", "27", "31", "25",
+    "1986 + 29 = 2015. Oyun 19 Mayıs 2015'te çıktı.", 1],
 
-  ['witcher', 3, "What is the Bloody Baron's real name?", 'Phillip Strenger', 'Olgierd von Everec', 'Vernon Roche', 'Sigismund Dijkstra',
-    "The Baron's questline in Velen is often called one of the best in RPG history."],
-  ['witcher', 3, "What is Ciri's Elder Speech name, meaning 'Swallow'?", 'Zireael', 'Gwynbleidd', 'Aen Elle', "Vatt'ghern",
-    "Gwynbleidd, meaning 'White Wolf', is the elves' name for Geralt."],
-  ['witcher', 3, "Ciri's Elder Blood comes from which legendary elf?", 'Lara Dorren', 'Ithlinne', 'Francesca Findabair', 'Ida Emean',
-    'Lara Dorren aep Shiadhal was an elven sorceress of legendary power.'],
-  ['witcher', 3, 'Who voices Geralt in the English version of the games?', 'Doug Cockle', 'Troy Baker', 'Henry Cavill', 'Nolan North',
-    'Henry Cavill played Geralt in the Netflix series, not in the games.'],
-  ['witcher', 3, 'The Witcher 3 won Game of the Year at The Game Awards 2015. Which of these was also nominated?', 'Fallout 4', 'The Last of Us', 'Overwatch', 'Dark Souls III',
-    'The other nominees were Bloodborne, Metal Gear Solid V and Super Mario Maker.'],
-  ['witcher', 3, 'Which higher vampire is the old friend Geralt reunites with in Blood and Wine?', 'Emiel Regis', 'Dettlaff', 'Orianna', 'Syanna',
-    'Regis first traveled with Geralt in the novels, and the game reveals how he survived.'],
-  ['witcher', 3, "Who was Ciri's grandmother, known as the Lioness of Cintra?", 'Queen Calanthe', 'Queen Meve', 'Pavetta', 'Adda',
-    "Pavetta was Calanthe's daughter and Ciri's mother."],
-  ['witcher', 3, 'What is the mutation ritual that turns boys into witchers called?', 'The Trial of the Grasses', 'The Rite of Blood', 'The Path of Silver', 'The Trial of Stone',
-    'The ritual was so brutal that many children did not survive it.'],
+  ["witcher", 3, "Kanlı Baron'un (Bloody Baron) gerçek adı nedir?", "Phillip Strenger", "Olgierd von Everec", "Vernon Roche", "Sigismund Dijkstra",
+    "Baron'un Velen'deki görev zinciri, RPG tarihinin en iyilerinden biri olarak anılır."],
+  ["witcher", 3, "Ciri'nin Kadim Dil'deki (Elder Speech) “Kırlangıç” anlamına gelen adı nedir?", "Zireael", "Gwynbleidd", "Aen Elle", "Vatt'ghern",
+    "Zireael, Ciri'nin kılıcının da adıdır."],
+  ["witcher", 3, "Ciri'nin taşıdığı Kadim Kan (Elder Blood) hangi efsanevi elften gelir?", "Lara Dorren", "Ithlinne", "Francesca Findabair", "Ida Emean",
+    "Lara Dorren aep Shiadhal, efsanevi güçte bir elf büyücüsüydü."],
+  ["witcher", 3, "Oyunların İngilizce versiyonunda Geralt'ı kim seslendiriyor?", "Doug Cockle", "Troy Baker", "Henry Cavill", "Nolan North",
+    "Henry Cavill, Geralt'ı oyunlarda değil Netflix dizisinde canlandırdı."],
+  ["witcher", 3, "The Witcher 3, The Game Awards 2015'te Yılın Oyunu seçildi. Hangisi de aday gösterilmişti?", "Fallout 4", "The Last of Us", "Overwatch", "Dark Souls III",
+    "Diğer adaylar Bloodborne, Metal Gear Solid V ve Super Mario Maker'dı."],
+  ["witcher", 3, "Geralt'ın Blood and Wine'da yeniden karşılaştığı eski dostu olan yüksek vampir kimdir?", "Emiel Regis", "Dettlaff", "Orianna", "Syanna",
+    "Regis, Geralt'la ilk kez romanlarda yol arkadaşlığı yapmıştı; oyun onun nasıl hayatta kaldığını anlatır."],
+  ["witcher", 3, "Çocukları witcher'a dönüştüren mutasyon ritüelinin adı nedir?", "Otlar Sınavı (Trial of the Grasses)", "Kan Ayini", "Gümüş Yolu", "Taş Sınavı",
+    "Ritüel o kadar acımasızdı ki birçok çocuk hayatta kalamadı."],
+  ["witcher", 3, "Ciri'nin biyolojik babası olan Nilfgaard imparatoru kimdir?", "Emhyr var Emreis", "Radovid V", "Foltest", "Henselt",
+    "Emhyr, gençliğinde lanetli “Kirpi Adam” Duny olarak Pavetta ile evlenmişti."],
+  ["witcher", 3, "Blood and Wine'da Toussaint'i yöneten düşes kimdir?", "Anna Henrietta", "Syanna", "Philippa Eilhart", "Meve",
+    "Syanna, Anna Henrietta'nın ablasıdır ve hikâyenin tam merkezindedir."],
+  ["witcher", 3, "Toussaint düklüğü hangi devletin vasalıdır?", "Nilfgaard İmparatorluğu", "Redania Krallığı", "Kaedwen Krallığı", "Temeria Krallığı",
+    "Toussaint kendi düşesine sahip olsa da Nilfgaard İmparatorluğu'na bağlıdır."],
+  ["witcher", 3, "Kaer Morhen Savaşı'nda hayatını kaybeden yaşlı witcher kimdir?", "Vesemir", "Eskel", "Lambert", "Letho",
+    "Ciri'nin bu kayıp karşısındaki öfkesi, gücünün kontrolden çıktığı bir ana dönüşür."],
+  ["witcher", 3, "Novigrad'da büyücülere karşı cadı avı yürüten kilise hangi inanca bağlıdır?", "Ebedi Ateş (Eternal Fire)", "Melitele", "Freya", "Kreve",
+    "Melitele bir bereket ve annelik tanrıçasıdır; Freya ise Skellige'de tapınılan tanrıçadır."],
+  ["witcher", 3, "Roach'ın orijinal Lehçe adı “Płotka” aslında neyi ifade eder?", "Bir balık türünü (kızılgöz)", "Hamamböceğini", "Bir kuş türünü", "Rüzgârı",
+    "İngilizcedeki “roach” kelimesi hem bu balığa hem de hamamböceğine karşılık gelebilir."],
+  ["witcher", 3, "Hearts of Stone'da Gaunter O'Dimm'in anlaşması gereği Geralt, Olgierd'in kaç dileğini yerine getirmeye çalışır?", "3", "2", "4", "5",
+    "Dileklerden biri, Olgierd'in ölü kardeşi Vlodimir'e bir düğünde unutulmaz bir gün yaşatmaktı.", 1],
+  ["witcher", 3, "Geralt'ın okulunun simgesi olan hayvan, onun elf dilindeki lakabında da geçer. Bu lakap hangisidir?", "Gwynbleidd", "Zireael", "Aen Seidhe", "Vatt'ghern",
+    "Gwynbleidd “Beyaz Kurt” demektir: Kurt Okulu'nun kurdu ve Geralt'ın beyaz saçları.", 1],
 
-  /* ---------- Crysis series ---------- */
-  ['crysis', 1, 'Which studio developed the Crysis games?', 'Crytek', 'Ubisoft Montreal', 'Bungie', 'id Software',
-    'Crytek is headquartered in Frankfurt, Germany.'],
-  ['crysis', 1, "What is the hero's high-tech combat armor called?", 'The Nanosuit', 'The Exo-Frame', 'Mjolnir armor', 'Power Armor',
-    'The Nanosuit lets its wearer harden their armor, turn invisible, run faster and hit harder.'],
-  ['crysis', 1, 'Which PC hardware meme did the original Crysis inspire?', '“But can it run Crysis?”', '“The cake is a lie”', '“Do a barrel roll”', '“Press F to pay respects”',
-    'Crysis pushed 2007 hardware so hard that it stayed a benchmark for years.'],
-  ['crysis', 1, 'Crysis 2 is set mostly in which city?', 'New York City', 'London', 'Tokyo', 'Los Angeles',
-    'Crysis 2 takes place in 2023, during an alien outbreak in Manhattan.'],
-  ['crysis', 1, 'What are the aliens in Crysis called?', 'The Ceph', 'The Covenant', 'The Combine', 'The Chimera',
-    'The Ceph are ancient, squid-like aliens that lay dormant on Earth for millions of years.'],
-  ['crysis', 1, 'In what year was the original Crysis released?', '2007', '2004', '2009', '2011',
-    'It launched on PC in November 2007.'],
-  ['crysis', 1, "Which shooter was Crytek's big hit before Crysis?", 'Far Cry', 'Doom 3', 'Half-Life 2', 'Battlefield 2',
-    'Far Cry (2004) was published by Ubisoft, which kept the series after Crytek moved on.'],
+  /* ---------- Crysis serisi ---------- */
+  ["crysis", 1, "Crysis oyunlarını hangi stüdyo geliştirdi?", "Crytek", "Ubisoft Montreal", "Bungie", "id Software",
+    "Crytek'in merkezi Almanya'nın Frankfurt şehrindedir."],
+  ["crysis", 1, "Kahramanın yüksek teknolojili savaş zırhının adı nedir?", "Nanosuit", "Exo-Frame", "Mjolnir zırhı", "Power Armor",
+    "Nanosuit, giyenin zırhını güçlendirmesini, görünmez olmasını, daha hızlı koşmasını ve daha sert vurmasını sağlar."],
+  ["crysis", 1, "Orijinal Crysis hangi PC donanım esprisinin doğmasına yol açtı?", "“But can it run Crysis?”", "“The cake is a lie”", "“Do a barrel roll”", "“Press F to pay respects”",
+    "Crysis, 2007 donanımını öyle zorladı ki yıllarca bir performans ölçütü olarak kaldı."],
+  ["crysis", 1, "Crysis 2 çoğunlukla hangi şehirde geçer?", "New York", "Londra", "Tokyo", "Los Angeles",
+    "Crysis 2, 2023'te Manhattan'daki bir uzaylı salgını sırasında geçer."],
+  ["crysis", 1, "Crysis'teki uzaylıların adı nedir?", "Ceph", "Covenant", "Combine", "Chimera",
+    "Ceph'ler, Dünya'da milyonlarca yıl uykuda kalmış, kalamarı andıran kadim uzaylılardır."],
+  ["crysis", 1, "Orijinal Crysis hangi yıl çıktı?", "2007", "2004", "2009", "2011",
+    "Oyun Kasım 2007'de PC'ye çıktı."],
+  ["crysis", 1, "Crysis'ten önce Crytek'in büyük başarısı olan nişancı oyunu hangisidir?", "Far Cry", "Doom 3", "Half-Life 2", "Battlefield 2",
+    "Far Cry'ı (2004) Ubisoft yayımladı; Crytek ayrıldıktan sonra seri Ubisoft'ta kaldı."],
 
-  ['crysis', 2, 'What is the callsign of the hero of the original Crysis?', 'Nomad', 'Prophet', 'Psycho', 'Alcatraz',
-    "Nomad's real name is Jake Dunn."],
-  ['crysis', 2, 'The original Crysis takes place on which fictional islands?', 'The Lingshan Islands', 'The Rook Islands', 'Banoi', 'Isla Sorna',
-    'The Rook Islands are from Far Cry 3, and Banoi is from Dead Island.'],
-  ['crysis', 2, 'Who is the playable hero of Crysis 2?', 'Alcatraz', 'Nomad', 'Prophet', 'Psycho',
-    'Alcatraz is a Force Recon Marine who inherits the Nanosuit 2.0 from Prophet.'],
-  ['crysis', 2, 'Which army has occupied the islands at the start of the original Crysis?', 'The North Korean army', 'CELL', 'Russian Spetsnaz', 'A private militia',
-    'The North Koreans were digging up something far older than they realized.'],
-  ['crysis', 2, 'Which company published Crysis, Crysis 2 and Crysis 3?', 'Electronic Arts', 'Ubisoft', 'Activision', 'THQ',
-    'Crysis Remastered was later published by Crytek itself.'],
-  ['crysis', 2, 'Crysis Warhead follows which member of Raptor Team?', 'Psycho', 'Prophet', 'Jester', 'Aztec',
-    'Warhead (2008) runs alongside the events of the first game, on the other side of the island.'],
-  ['crysis', 2, 'In Crysis 3, New York is sealed under a giant structure called what?', 'The Liberty Dome', 'The Manhattan Shield', 'The Aegis Wall', 'The Glass Citadel',
-    "Inside the dome, the city has grown into an overgrown 'urban rainforest'."],
-  ['crysis', 2, 'Which weapon became the signature of Crysis 3?', 'The Predator Bow', 'The Gauss Rifle', 'The Hammer pistol', 'The Mk.60 machine gun',
-    "The bow can fire without breaking the Nanosuit's cloak."],
+  ["crysis", 2, "Orijinal Crysis'in kahramanının çağrı adı (callsign) nedir?", "Nomad", "Prophet", "Psycho", "Alcatraz",
+    "Nomad'ın gerçek adı Jake Dunn'dır."],
+  ["crysis", 2, "Orijinal Crysis hangi kurgusal adalarda geçer?", "Lingshan Adaları", "Rook Adaları", "Banoi", "Isla Sorna",
+    "Rook Adaları Far Cry 3'ten, Banoi ise Dead Island'dan."],
+  ["crysis", 2, "Crysis 2'nin oynanabilir kahramanı kimdir?", "Alcatraz", "Nomad", "Prophet", "Psycho",
+    "Alcatraz, Nanosuit 2.0'ı Prophet'ten devralan bir Force Recon denizcisidir."],
+  ["crysis", 2, "Orijinal Crysis'in başında adaları hangi ordu işgal etmiştir?", "Kuzey Kore ordusu", "CELL", "Rus Spetsnaz", "Özel bir milis gücü",
+    "Kuzey Koreliler, sandıklarından çok daha eski bir şeyi kazıp çıkarıyordu."],
+  ["crysis", 2, "Crysis, Crysis 2 ve Crysis 3'ü hangi şirket yayımladı?", "Electronic Arts", "Ubisoft", "Activision", "THQ",
+    "Crysis Remastered'ı ise Crytek'in kendisi yayımladı."],
+  ["crysis", 2, "Crysis Warhead, Nomad'ın takımındaki hangi askeri konu alır?", "Psycho", "Prophet", "Jester", "Aztec",
+    "Warhead (2008), ilk oyunla eş zamanlı olarak adanın öbür tarafında geçer."],
+  ["crysis", 2, "Crysis 3'te New York hangi dev yapının altına kapatılmıştır?", "Liberty Dome", "Manhattan Kalkanı", "Aegis Duvarı", "Cam Hisar",
+    "Kubbenin içinde şehir, aşırı büyümüş bir “kentsel yağmur ormanına” dönüşmüştür."],
+  ["crysis", 2, "Crysis 3'ün imza silahı hangisidir?", "Predator Yayı", "Gauss Tüfeği", "Hammer tabancası", "Mk.60 makineli tüfeği",
+    "Yay, Nanosuit'in görünmezliğini bozmadan atış yapabilir."],
+  ["crysis", 2, "Hangisi Nomad'ın ilk oyundaki takımının üyesi DEĞİLDİR?", "Alcatraz", "Psycho", "Jester", "Aztec",
+    "Alcatraz, Crysis 2'de sahneye çıkan bir denizcidir; ilk oyunda yer almaz.", 1],
+  ["crysis", 2, "Hangisi Crytek tarafından GELİŞTİRİLMEMİŞTİR?", "Far Cry 3", "Far Cry", "Crysis 2", "Ryse: Son of Rome",
+    "Far Cry 3'ü Ubisoft Montreal geliştirdi; Ryse ise Crytek'in 2013 tarihli Xbox One oyunudur.", 1],
+  ["crysis", 2, "Orijinal Crysis 2007'de çıktı. Crysis 2 ise olaylarını 2023 yılına taşıdı. Crysis 2'nin geçtiği yıl, orijinal oyunun çıkışından kaç yıl sonradır?", "16", "14", "15", "18",
+    "2023 − 2007 = 16. Crysis 2'nin kendisi ise 2011'de çıktı.", 1],
 
-  ['crysis', 3, 'Which engine powered the original Crysis?', 'CryEngine 2', 'CryEngine 1', 'Unreal Engine 3', 'id Tech 4',
-    'CryEngine 1 powered Far Cry, and Crysis 2 debuted CryEngine 3.'],
-  ['crysis', 3, "What is the name of Nomad's special forces squad in the original Crysis?", 'Raptor Team', 'Echo Team', 'Hammer Squad', 'Bravo Six',
-    'Raptor Team included Nomad, Prophet, Psycho, Aztec and Jester.'],
-  ['crysis', 3, "What is Prophet's real name?", 'Laurence Barnes', 'Jake Dunn', 'Michael Sykes', 'Nathan Gould',
-    'Jake Dunn is Nomad, Michael Sykes is Psycho, and Nathan Gould is the scientist from Crysis 2.'],
-  ['crysis', 3, 'Which famous film composer contributed the main theme for Crysis 2?', 'Hans Zimmer', 'John Williams', 'Howard Shore', 'Jeremy Soule',
-    "Zimmer worked alongside Lorne Balfe and Crytek's in-house composers."],
-  ['crysis', 3, 'Which of these was NOT one of the four Nanosuit modes in the original Crysis?', 'Hover', 'Strength', 'Speed', 'Cloak',
-    'The four modes were Armor, Speed, Strength and Cloak.'],
-  ['crysis', 3, 'Which reclusive billionaire\'s company created the Nanosuit?', 'Jacob Hargreave', 'Dominic Lockhart', 'Nathan Gould', 'Tara Strickland',
-    'His company, Hargreave-Rasch Biomedical, developed the suit.'],
-  ['crysis', 3, 'In what year was Crysis Remastered released?', '2020', '2017', '2019', '2022',
-    'It came to Switch first, then to PC, PlayStation and Xbox in September 2020.'],
-  ['crysis', 3, 'Which private military corporation is the main human enemy in Crysis 2 and 3?', 'CELL', 'Hargreave-Rasch', 'Raptor Team', 'Lingshan Guard',
-    'CELL stands for Crynet Enforcement & Local Logistics.'],
-  ['crysis', 3, "In what year is Crysis 3's story set?", '2047', '2023', '2035', '2063',
-    'That is 24 years after the events of Crysis 2.'],
+  ["crysis", 3, "Orijinal Crysis hangi oyun motoruyla çalışıyordu?", "CryEngine 2", "CryEngine 1", "Unreal Engine 3", "id Tech 4",
+    "CryEngine 1 Far Cry'ı çalıştırıyordu; Crysis 2 ise CryEngine 3'ün ilk oyunuydu."],
+  ["crysis", 3, "Orijinal Crysis'te Nomad'ın özel kuvvetler takımının adı nedir?", "Raptor Team", "Echo Team", "Hammer Squad", "Bravo Six",
+    "Raptor Team'de Nomad, Prophet, Psycho, Aztec ve Jester vardı."],
+  ["crysis", 3, "Prophet'in gerçek adı nedir?", "Laurence Barnes", "Jake Dunn", "Michael Sykes", "Nathan Gould",
+    "Jake Dunn Nomad'dır, Michael Sykes Psycho'dur, Nathan Gould ise Crysis 2'deki bilim insanıdır."],
+  ["crysis", 3, "Hangi ünlü film bestecisi Crysis 2'nin ana temasına katkıda bulundu?", "Hans Zimmer", "John Williams", "Howard Shore", "Jeremy Soule",
+    "Zimmer, Lorne Balfe ve Crytek'in kendi bestecileriyle birlikte çalıştı."],
+  ["crysis", 3, "Hangisi orijinal Crysis'teki dört Nanosuit modundan biri DEĞİLDİR?", "Uçma (Hover)", "Güç (Strength)", "Hız (Speed)", "Görünmezlik (Cloak)",
+    "Dört mod Zırh, Hız, Güç ve Görünmezlik'ti."],
+  ["crysis", 3, "Nanosuit'i hangi münzevi milyarderin şirketi yarattı?", "Jacob Hargreave", "Dominic Lockhart", "Nathan Gould", "Tara Strickland",
+    "Onun şirketi Hargreave-Rasch Biomedical, zırhı geliştirdi."],
+  ["crysis", 3, "Crysis Remastered hangi yıl çıktı?", "2020", "2017", "2019", "2022",
+    "Önce Switch'e, ardından Eylül 2020'de PC, PlayStation ve Xbox'a geldi."],
+  ["crysis", 3, "Crysis 2 ve 3'ün ana insan düşmanı olan özel askeri şirket hangisidir?", "CELL", "Hargreave-Rasch", "Raptor Team", "Lingshan Muhafızları",
+    "CELL, Crynet Enforcement & Local Logistics'in kısaltmasıdır."],
+  ["crysis", 3, "Crysis 3'ün hikâyesi hangi yılda geçer?", "2047", "2023", "2035", "2063",
+    "Bu, Crysis 2'nin olaylarından 24 yıl sonrasıdır."],
+  ["crysis", 3, "Crytek'i kuran kardeşlerin soyadı nedir?", "Yerli", "Yılmaz", "Kaya", "Demir",
+    "Cevat, Avni ve Faruk Yerli, Crytek'i 1999'da Almanya'nın Coburg kentinde kurdu."],
+  ["crysis", 3, "Crysis Warhead ile birlikte gelen ayrı çok oyunculu oyunun adı nedir?", "Crysis Wars", "Crysis Arena", "Crysis Battle", "Crysis Frontline",
+    "Crysis Wars, Warhead ile aynı paketle 2008'de çıktı."],
+  ["crysis", 3, "Crysis 3'te Prophet'in yok etmeye çalıştığı Ceph liderine ne ad verilir?", "Alpha Ceph", "Ceph Overlord", "Kovan Kraliçesi", "Usta (The Master)",
+    "Alpha Ceph, tüm Ceph ağını yöneten varlıktır."],
+  ["crysis", 3, "Crysis 3'te Prophet'e yardım eden, Nomad'ın ilk oyundaki takım arkadaşı kimdir?", "Psycho", "Jester", "Aztec", "Alcatraz",
+    "Psycho'nun Nanosuit'i, CELL tarafından zorla üzerinden sökülmüştü."],
+  ["crysis", 3, "Orijinal Crysis'in en yüksek (“Very High”) grafik ayarları başlangıçta hangi DirectX sürümüne özeldi?", "DirectX 10", "DirectX 8", "DirectX 9", "DirectX 12",
+    "DirectX 10 o dönem yalnızca Windows Vista'da vardı."],
+  ["crysis", 3, "Crysis 2'de Alcatraz'ı Prophet sanarak peşine düşen CELL komutanı kimdir?", "Dominic Lockhart", "Jacob Hargreave", "Nathan Gould", "Tara Strickland",
+    "Alcatraz, Prophet'in Nanosuit'ini giydiği için herkes onu Prophet sanar."],
+  ["crysis", 3, "Crysis, Crysis 2 ve Crysis 3'ün oynanabilir kahramanlarını oyun sırasıyla veren seçenek hangisidir?", "Nomad → Alcatraz → Prophet", "Prophet → Nomad → Alcatraz", "Alcatraz → Nomad → Prophet", "Nomad → Prophet → Alcatraz",
+    "Prophet ilk oyunda Nomad'ın takım lideriydi; üçüncü oyunda ise kahramanın kendisi oldu.", 1],
+  ["crysis", 3, "Crytek 1999'da kuruldu. Bu oyunlardan hangisi şirketin kuruluşundan tam 8 yıl sonra çıktı?", "Crysis", "Far Cry", "Crysis Warhead", "Crysis 2",
+    "Far Cry 2004'te, Crysis 2007'de, Warhead 2008'de, Crysis 2 ise 2011'de çıktı.", 1],
+  ["crysis", 3, "2021'de çıkan Crysis Remastered Trilogy paketinde hangi oyun YOKTUR?", "Crysis Warhead", "Crysis", "Crysis 2", "Crysis 3",
+    "Adındaki “Trilogy” ipucu: paket yalnızca üç ana oyunu içeriyordu; Warhead bir yan hikâyedir.", 1],
+  ["crysis", 3, "Nomad'ın ilk oyundaki beş kişilik takımında hangi ikili oyun sırasında hayatını kaybeder?", "Jester ve Aztec", "Psycho ve Prophet", "Prophet ve Jester", "Psycho ve Aztec",
+    "Aztec oyunun başlarında, Jester ise ilerleyen bölümlerde öldürülür."],
 
   /* ---------- Rainbow Six Siege ---------- */
-  ['siege', 1, 'Which company publishes Rainbow Six Siege?', 'Ubisoft', 'Activision', 'Electronic Arts', 'Bethesda',
-    'Siege was developed mainly by Ubisoft Montreal.'],
-  ['siege', 1, 'The Rainbow Six series is named after a novel by which author?', 'Tom Clancy', 'Clive Cussler', 'Robert Ludlum', 'Lee Child',
-    "Clancy's novel Rainbow Six came out in 1998, the same year as the first game."],
-  ['siege', 1, 'What does Siege call its playable characters?', 'Operators', 'Agents', 'Champions', 'Legends',
-    'Operators are drawn from counter-terrorism units around the world.'],
-  ['siege', 1, 'Which attacker carries a sledgehammer?', 'Sledge', 'Thermite', 'Buck', 'Fuze',
-    "Sledge's Tactical Breaching Hammer can smash through soft walls, floors and hatches."],
-  ['siege', 1, 'In what year was Rainbow Six Siege released?', '2015', '2013', '2017', '2018',
-    'Siege launched on December 1, 2015.'],
-  ['siege', 1, 'Which defender can interrogate downed enemies to reveal their teammates?', 'Caveira', 'Vigil', 'Pulse', 'Lesion',
-    'An interrogation reveals the location of every attacker for a few seconds.'],
-  ['siege', 1, 'Which attacker breaches reinforced walls with Exothermic Charges?', 'Thermite', 'Thatcher', 'Sledge', 'Montagne',
-    "Thatcher's EMP grenades are often paired with Thermite to disable electrified walls."],
-  ['siege', 1, 'What are the two sides in a round of Siege?', 'Attackers and Defenders', 'Red and Blue', 'Rebels and Loyalists', 'Hunters and Prey',
-    'Teams swap sides during a match, so everyone plays both.'],
+  ["siege", 1, "Rainbow Six Siege'i hangi şirket yayımlıyor?", "Ubisoft", "Activision", "Electronic Arts", "Bethesda",
+    "Siege'i büyük ölçüde Ubisoft Montreal geliştirdi."],
+  ["siege", 1, "Rainbow Six serisi hangi yazarın romanından adını alır?", "Tom Clancy", "Clive Cussler", "Robert Ludlum", "Lee Child",
+    "Clancy'nin Rainbow Six romanı, ilk oyunla aynı yıl, 1998'de çıktı."],
+  ["siege", 1, "Siege'de oynanabilir karakterlere ne ad verilir?", "Operatör", "Ajan", "Şampiyon", "Efsane",
+    "Operatörler dünyanın dört bir yanındaki terörle mücadele birimlerinden gelir."],
+  ["siege", 1, "Balyoz taşıyan saldırgan hangisidir?", "Sledge", "Thermite", "Buck", "Fuze",
+    "Sledge'in balyozu yumuşak duvarları, zeminleri ve kapakları (hatch) kırabilir."],
+  ["siege", 1, "Rainbow Six Siege hangi yıl çıktı?", "2015", "2013", "2017", "2018",
+    "Siege 1 Aralık 2015'te çıktı."],
+  ["siege", 1, "Yere düşmüş rakipleri sorgulayıp takım arkadaşlarının yerini açığa çıkaran savunmacı kimdir?", "Caveira", "Vigil", "Pulse", "Lesion",
+    "Sorgu, tüm saldırganların yerini birkaç saniyeliğine gösterir."],
+  ["siege", 1, "Güçlendirilmiş duvarları Exothermic Charge ile açan saldırgan hangisidir?", "Thermite", "Thatcher", "Sledge", "Montagne",
+    "Thermite, Siege'in ilk günden beri oyunda olan FBI SWAT operatörlerindendir."],
+  ["siege", 1, "Siege'de bir rauntta karşı karşıya gelen iki taraf hangileridir?", "Saldırganlar ve Savunmacılar", "Kırmızılar ve Maviler", "Asiler ve Sadıklar", "Avcılar ve Avlar",
+    "Takımlar maç sırasında taraf değiştirir; herkes iki tarafı da oynar."],
 
-  ['siege', 2, "What is Doc's main gadget?", 'Stim Pistol', 'Black Mirror', 'Welcome Mat', 'Evil Eye',
-    'The Stim Pistol heals teammates from range and can even revive downed allies.'],
-  ['siege', 2, "Which defender's ADS destroys incoming grenades?", 'Jäger', 'Bandit', 'Mute', 'Kapkan',
-    'ADS stands for Active Defense System.'],
-  ['siege', 2, 'Which of these units was NOT in the game at launch?', 'JTF2', 'SAS', 'GIGN', 'Spetsnaz',
-    'JTF2 arrived with Operation Black Ice, bringing Frost and Buck.'],
-  ['siege', 2, "Which two operators arrived in Siege's first DLC season, Operation Black Ice?", 'Frost and Buck', 'Blackbeard and Valkyrie', 'Capitão and Caveira', 'Hibana and Echo',
-    'Operation Black Ice launched in February 2016 and also added the Yacht map.'],
-  ['siege', 2, 'Which map is set on a luxury yacht trapped in Arctic ice?', 'Yacht', 'Coastline', 'Border', 'Chalet',
-    'Chalet, by contrast, is a snowy ski lodge in the French Alps.'],
-  ['siege', 2, "What is Siege's biggest annual esports tournament called?", 'The Six Invitational', 'The Siege Major', 'The Rainbow Masters', 'The Operator Cup',
-    'The Six Invitational is traditionally where Ubisoft reveals the next year of Siege content.'],
-  ['siege', 2, "Which GIGN attacker carries the extendable 'Le Roc' shield?", 'Montagne', 'Blitz', 'Fuze', 'Twitch',
-    'Fully extended, Le Roc covers Montagne from the front, at the cost of his speed and his gun.'],
-  ['siege', 2, "What is the name of Siege's co-op mode against AI enemies?", 'Terrorist Hunt', 'Firefight', 'Horde Mode', 'Zombies',
-    'Terrorist Hunt has been part of Siege since launch.'],
-  ['siege', 2, "Which defender throws 'Black Eye' sticky cameras?", 'Valkyrie', 'Maestro', 'Echo', 'Mozzie',
-    'Black Eyes stick to almost any surface and give defenders extra intel.'],
+  ["siege", 2, "Doc'un ana aygıtı nedir?", "Stim Pistol", "Black Mirror", "Welcome Mat", "Evil Eye",
+    "Stim Pistol takım arkadaşlarını uzaktan iyileştirir, hatta yere düşenleri ayağa kaldırabilir."],
+  ["siege", 2, "ADS'si gelen el bombalarını imha eden savunmacı hangisidir?", "Jäger", "Bandit", "Mute", "Kapkan",
+    "ADS, Active Defense System (Aktif Savunma Sistemi) demektir."],
+  ["siege", 2, "Hangi birim oyunun çıkışında YOKTU?", "JTF2", "SAS", "GIGN", "Spetsnaz",
+    "JTF2, Kanada'nın özel kuvvet birimidir ve oyuna 2016'da eklendi."],
+  ["siege", 2, "Siege'in ilk DLC sezonu Operation Black Ice ile hangi iki operatör geldi?", "Frost ve Buck", "Blackbeard ve Valkyrie", "Capitão ve Caveira", "Hibana ve Echo",
+    "Frost'un aygıtı Welcome Mat, Buck'ınki ise Skeleton Key'dir."],
+  ["siege", 2, "Hangi harita Arktik buzlarına sıkışmış lüks bir yatta geçer?", "Yacht", "Coastline", "Border", "Chalet",
+    "Chalet ise Fransız Alpleri'nde karlı bir kayak evidir."],
+  ["siege", 2, "Siege'in her yıl düzenlenen en büyük e-spor turnuvası hangisidir?", "Six Invitational", "Siege Major", "Rainbow Masters", "Operator Cup",
+    "Ubisoft, Siege'in bir sonraki yılını geleneksel olarak Six Invitational'da tanıtır."],
+  ["siege", 2, "“Le Roc” adlı uzayan kalkanı taşıyan GIGN saldırganı kimdir?", "Montagne", "Blitz", "Fuze", "Twitch",
+    "Le Roc tamamen açıldığında Montagne'ı önden korur; ama hızı düşer ve silahını kullanamaz."],
+  ["siege", 2, "Siege'in yapay zekâya karşı oynanan ortak (co-op) modunun adı nedir?", "Terrorist Hunt", "Firefight", "Horde Mode", "Zombies",
+    "Terrorist Hunt, Siege'in çıkışından beri oyunda."],
+  ["siege", 2, "“Black Eye” yapışkan kameralarını fırlatan savunmacı kimdir?", "Valkyrie", "Maestro", "Echo", "Mozzie",
+    "Black Eye'lar neredeyse her yüzeye yapışır ve savunmaya ek bilgi sağlar."],
+  ["siege", 2, "Hangisi bir savunmacı DEĞİLDİR?", "Thermite", "Jäger", "Bandit", "Mute",
+    "Thermite bir saldırgandır; Jäger, Bandit ve Mute ise saldırganların aygıtlarını boşa çıkaran savunmacılardır.", 1],
+  ["siege", 2, "Hangisi bir saldırgan DEĞİLDİR?", "Doc", "Ash", "Sledge", "Thatcher",
+    "Doc bir savunmacıdır; Ash, Sledge ve Thatcher ise saldırgandır.", 1],
+  ["siege", 2, "Siege, her birinde 4 operatör bulunan birimlerle çıktı ve her birimde saldırgan ile savunmacı sayısı eşitti. Bir birimde kaç saldırgan vardı?", "2", "1", "3", "4",
+    "Örneğin SAS'ta Sledge ve Thatcher saldırgan, Smoke ve Mute savunmacıydı.", 1],
+  ["siege", 2, "Bandit güçlendirilmiş bir duvara elektrik verdi ve Thermite o duvarı açmak istiyor. Hangi saldırganın aygıtı ona en çok yardım eder?", "Thatcher", "Sledge", "Montagne", "Glaz",
+    "Thatcher'ın EMP bombaları Bandit'in bataryalarını devre dışı bırakır.", 1],
+  ["siege", 2, "Hangisi Siege'de bir raundu kazanmanın yollarından biri DEĞİLDİR?", "Rakibin bütün kameralarını yok etmek", "Rakip takımın tüm oyuncularını etkisiz hale getirmek", "Savunmacı olarak süreyi doldurmak", "Saldırgan olarak Defuser'ı kurup tamamlatmak",
+    "Kameraları yok etmek bilgi savaşını kazandırır ama raundu tek başına kazandırmaz.", 1],
 
-  ['siege', 3, 'Siege replaced which cancelled Rainbow Six game?', 'Rainbow 6: Patriots', 'Rainbow Six: Vegas 3', 'Rainbow Six: Lockdown', 'Rainbow Six: Raven Shield',
-    'Patriots was shown in 2011 before Ubisoft rebooted the project into Siege.'],
-  ['siege', 3, 'In 2025, Siege relaunched with a free-to-play core under what name?', 'Siege X', 'Siege 2', 'Siege Reborn', 'Siege Infinite',
-    'Siege X launched in June 2025.'],
-  ['siege', 3, "Tachanka's rework replaced his mounted LMG with which gadget?", 'Shumikha Launcher', 'Kona Station', 'Volcán Shield', 'Banshee',
-    'The 2021 rework gave him a launcher that fires incendiary grenades.'],
-  ['siege', 3, 'What is the name of Hibana\'s pellet launcher?', 'X-KAIROS', 'Breaching Torch', 'Exothermic Charge', 'Hard Breach Charge',
-    'Hibana fires explosive pellets that detonate together to open reinforced walls and hatches.'],
-  ['siege', 3, "What is Ash's real name?", 'Eliza Cohen', 'Yumiko Imagawa', 'Monika Weiss', 'Elżbieta Bosak',
-    'Yumiko Imagawa is Hibana, Monika Weiss is IQ, and Elżbieta Bosak is Ela.'],
-  ['siege', 3, "Which 2022 co-op spin-off grew out of Siege's Outbreak event?", 'Rainbow Six Extraction', 'Rainbow Six Mobile', 'Rainbow Six Lockdown', 'Rainbow Six Vegas',
-    'It was announced as Rainbow Six Quarantine before being renamed.'],
-  ['siege', 3, "What is Ela's gadget called?", 'Grzmot Mine', 'Gu Mine', 'Welcome Mat', 'Prisma',
-    "Grzmot is Polish for 'thunder', and the mine concusses anyone nearby."],
-  ['siege', 3, 'How many operators were available when Siege launched, not counting Recruits?', '20', '12', '16', '25',
-    'Five units with four operators each: SAS, FBI SWAT, GIGN, Spetsnaz and GSG 9.']
+  ["siege", 3, "Siege, iptal edilen hangi Rainbow Six oyununun yerini aldı?", "Rainbow 6: Patriots", "Rainbow Six: Vegas 3", "Rainbow Six: Lockdown", "Rainbow Six: Raven Shield",
+    "Patriots 2011'de gösterildi; ardından Ubisoft projeyi baştan alıp Siege'e dönüştürdü."],
+  ["siege", 3, "2025'te Siege, temel oyunu ücretsiz yapan hangi adla yeniden başlatıldı?", "Siege X", "Siege 2", "Siege Reborn", "Siege Infinite",
+    "Siege X, Haziran 2025'te çıktı."],
+  ["siege", 3, "Tachanka'nın yeniden tasarımı, sabit makineli tüfeğinin yerine hangi aygıtı getirdi?", "Shumikha Launcher", "Kona Station", "Volcán Shield", "Banshee",
+    "2021'deki yeniden tasarım ona yangın bombaları fırlatan bir atar verdi."],
+  ["siege", 3, "Hibana'nın pelet atarının adı nedir?", "X-KAIROS", "Breaching Torch", "Exothermic Charge", "Hard Breach Charge",
+    "Hibana'nın patlayıcı peletleri birlikte patlayarak güçlendirilmiş duvarları ve kapakları açar."],
+  ["siege", 3, "Ash'in gerçek adı nedir?", "Eliza Cohen", "Yumiko Imagawa", "Monika Weiss", "Elżbieta Bosak",
+    "Yumiko Imagawa Hibana'dır, Monika Weiss IQ'dur, Elżbieta Bosak ise Ela'dır."],
+  ["siege", 3, "Siege'in Outbreak etkinliğinden doğan 2022 tarihli ortak oyun hangisidir?", "Rainbow Six Extraction", "Rainbow Six Mobile", "Rainbow Six Lockdown", "Rainbow Six Vegas",
+    "Oyun önce Rainbow Six Quarantine adıyla duyurulmuş, sonra adı değiştirilmişti."],
+  ["siege", 3, "Ela'nın aygıtının adı nedir?", "Grzmot Mine", "Gu Mine", "Welcome Mat", "Prisma",
+    "Grzmot Mine yakındaki herkesi sersemletir."],
+  ["siege", 3, "Siege çıktığında, Recruit'ler hariç kaç operatör vardı?", "20", "12", "16", "25",
+    "Beş birim, her birinde dört operatör: SAS, FBI SWAT, GIGN, Spetsnaz ve GSG 9."],
+  ["siege", 3, "Ela hangi ülkenin özel kuvvet biriminden gelir?", "Polonya (GROM)", "Almanya (GSG 9)", "Rusya (Spetsnaz)", "Japonya (SAT)",
+    "GROM, Lehçede “gök gürültüsü” anlamına gelir."],
+  ["siege", 3, "Hibana ve Echo hangi ülkenin biriminden gelir?", "Japonya", "Güney Kore", "Çin", "Singapur",
+    "İkisi de Japonya'nın Special Assault Team (SAT) birimindendir."],
+  ["siege", 3, "Doc ve Rook hangi birimin operatörleridir?", "GIGN", "SAS", "FBI SWAT", "GSG 9",
+    "GIGN, Fransız Jandarması'nın özel müdahale birimidir."],
+  ["siege", 3, "Kapkan'ın aygıtının kısaltması olan EDD neyi ifade eder?", "Entry Denial Device", "Explosive Defense Drone", "Electronic Detection Device", "Emergency Detonation Device",
+    "Kapkan, EDD'leri kapı ve pencere çerçevelerine kurarak tuzak hazırlar."],
+  ["siege", 3, "Operation Chimera (Outbreak) sezonunda gelen iki operatör kimdir?", "Lion ve Finka", "Maverick ve Clash", "Maestro ve Alibi", "Nøkk ve Warden",
+    "Chimera, 2018'de Year 3'ün ilk sezonuydu."],
+  ["siege", 3, "Mozzie'nin rakip dronları ele geçiren aygıtının adı nedir?", "Pest Launcher", "Signal Disruptor", "Shock Drone", "Logic Bomb",
+    "Ele geçirilen dronlar artık savunmacıların hizmetindedir."],
+  ["siege", 3, "Siege'in ilk yılındaki (Year 1) dört sezonu sırasıyla dizersek ÜÇÜNCÜ sırada hangisi gelir?", "Skull Rain", "Black Ice", "Dust Line", "Red Crow",
+    "Sıralama: Black Ice, Dust Line, Skull Rain, Red Crow.", 1],
+  ["siege", 3, "Year 1'deki dört sezonun her biri 2 yeni operatör getirdi. Year 1'in sonunda oyunda, Recruit'ler hariç kaç operatör vardı?", "28", "24", "26", "30",
+    "Oyun 20 operatörle çıktı: 20 + 4 × 2 = 28.", 1],
+  ["siege", 3, "Thermite, Exothermic Charge'ını Bandit'in elektrik verdiği güçlendirilmiş bir duvara kurarsa ne olur?", "Şarj patlayamadan yok olur", "Duvar normalden hızlı açılır", "Bandit sersemler", "Hiçbir şey değişmez, duvar açılır",
+    "Elektrikli duvar, üzerine kurulan sert patlayıcıları yok eder; Thermite'ın önce elektriği kestirmesi gerekir.", 1]
 ];
 
-const BANK = RAW.map((r, k) => ({ id: r[0] + '-' + k, g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7] }));
+const BANK = RAW.map((r, k) => ({ id: r[0] + '-' + k, g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], b: !!r[8] }));
 
 /* ================= Helpers ================= */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('ltl.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('ltl.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+  get(k, d) { try { const v = localStorage.getItem('eft.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('eft.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
 };
 const $ = id => document.getElementById(id);
-const fmt = n => '$' + n.toLocaleString('en-US');
+const fmt = n => n.toLocaleString('tr-TR') + ' TL';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const tierOf = i => (i < 5 ? 1 : i < 10 ? 2 : 3);
-const limitFor = i => (i < 5 ? 30 : i < 10 ? 45 : 0);
+const limitFor = (i, q) => { const base = i < 5 ? 30 : i < 10 ? 45 : 0; return base ? base + (q && q.b ? 15 : 0) : 0; };
 const safeAmount = i => (i >= 10 ? PRIZES[9] : i >= 5 ? PRIZES[4] : 0);
 const gameColor = g => 'var(--c-' + g + ')';
+const bestKey = () => S.cat + ':' + S.diff;
 
 /* ================= Sound ================= */
 const Snd = (() => {
@@ -857,7 +1017,7 @@ function freshRun() {
     panel: null, chat: null, call: null, calling: null, result: null, outcome: null, winnings: 0, log: [],
     timeLeft: null, busy: false, newBest: false, climbed: -1 };
 }
-const S = Object.assign({ screen: 'start', cat: 'mixed', timerOn: false, sound: true }, freshRun());
+const S = Object.assign({ v: 2, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
 let suspenseTimer = null;
 let clockTimer = null;
 let lastTick = 0;
@@ -865,25 +1025,30 @@ let lastTick = 0;
 function cur() { return S.qs[S.i]; }
 
 /* ================= Run building ================= */
-function buildRun(cat) {
+function buildRun(cat, diff) {
   const seen = new Set(store.get('seen', []));
+  const taken = new Set();
   const run = [];
-  [1, 2, 3].forEach(t => {
-    let pool = shuffle(BANK.filter(q => q.t === t && (cat === 'mixed' || q.g === cat)));
+  DIFFS[diff].blocks.forEach(t => {
+    const pool = shuffle(BANK.filter(q => q.t === t && !taken.has(q.id) && (cat === 'mixed' || q.g === cat)));
     pool.sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0));
+    // Every medium/hard block carries at least one brainstorm question.
     let chosen;
     if (cat === 'mixed') {
-      chosen = shuffle(GAMES.map(g => pool.find(q => q.g === g.id)).filter(Boolean));
+      const brainGame = t > 1 ? shuffle(GAMES.filter(g => pool.some(q => q.g === g.id && q.b)).map(g => g.id))[0] : null;
+      chosen = GAMES.map(g => pool.find(q => q.g === g.id && (g.id !== brainGame || q.b))).filter(Boolean);
     } else {
-      chosen = pool.slice(0, 5);
+      const brain = t > 1 ? pool.find(q => q.b) : null;
+      chosen = brain ? [brain].concat(pool.filter(q => q !== brain).slice(0, 4)) : pool.slice(0, 5);
     }
+    shuffle(chosen);
+    chosen.forEach(q => taken.add(q.id));
     run.push(...chosen);
   });
-  const recent = store.get('seen', []).concat(run.map(q => q.id)).slice(-70);
-  store.set('seen', recent);
+  store.set('seen', store.get('seen', []).concat(run.map(q => q.id)).slice(-90));
   return run.map(q => {
     const opts = shuffle([q.right].concat(q.wrong));
-    return { id: q.id, g: q.g, t: q.t, q: q.q, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
+    return { id: q.id, g: q.g, t: q.t, b: q.b, q: q.q, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
   });
 }
 
@@ -898,14 +1063,17 @@ function renderAll() {
 function renderStart() {
   const best = store.get('best', {});
   $('cats').innerHTML = CATS.map(c => {
-    const n = c.id === 'mixed' ? BANK.length : BANK.filter(q => q.g === c.id).length;
-    const b = best[c.id];
+    const qs = c.id === 'mixed' ? BANK : BANK.filter(q => q.g === c.id);
+    const nb = qs.filter(q => q.b).length;
+    const b = best[c.id + ':' + S.diff];
     return '<button type="button" class="cat" role="radio" data-cat="' + c.id + '" aria-checked="' + (S.cat === c.id) + '" style="--c:' + gameColor(c.id) + '">' +
       '<span class="cat-in"><span class="cat-mono">' + c.mono + '</span>' +
       '<span class="cat-name">' + esc(c.name) + '</span>' +
       '<span class="cat-blurb">' + esc(c.blurb) + '</span>' +
-      '<span class="cat-meta">' + n + ' questions' + (b ? ' · Best <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
+      '<span class="cat-meta">' + qs.length + ' soru · <i>' + nb + ' beyin fırtınası</i>' + (b ? ' · Rekor <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
   }).join('');
+  ['normal', 'hard'].forEach(d => $('diff-' + d).setAttribute('aria-checked', String(S.diff === d)));
+  $('diff-note').textContent = DIFFS[S.diff].note;
   $('opt-timer').checked = S.timerOn;
   $('opt-sound').checked = S.sound;
 }
@@ -931,14 +1099,14 @@ function renderGame() {
 function renderHud() {
   const c = CAT[S.cat];
   const chip = $('cat-chip');
-  chip.textContent = c.name;
+  chip.textContent = c.name + ' · ' + DIFFS[S.diff].name;
   chip.style.setProperty('--c', gameColor(c.id));
   const canUse = S.phase === 'answering' && !S.busy;
   [['fifty', 'll-fifty'], ['chat', 'll-chat'], ['call', 'll-call']].forEach(([k, id]) => {
     const b = $(id);
     b.classList.toggle('used', S.used[k]);
     b.disabled = S.used[k] || !canUse;
-    b.setAttribute('aria-label', b.querySelector('.life-lbl').textContent + (S.used[k] ? ' (used)' : ''));
+    b.setAttribute('aria-label', b.querySelector('.life-lbl').textContent + (S.used[k] ? ' (kullanıldı)' : ''));
   });
   $('btn-walk').disabled = !(S.phase === 'answering' && !S.busy);
   renderMute();
@@ -946,7 +1114,7 @@ function renderHud() {
 
 function renderMute() {
   const b = $('btn-mute');
-  b.setAttribute('aria-label', S.sound ? 'Mute sound' : 'Turn sound on');
+  b.setAttribute('aria-label', S.sound ? 'Sesi kapat' : 'Sesi aç');
   b.setAttribute('aria-pressed', String(!S.sound));
   b.innerHTML = S.sound
     ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>'
@@ -955,13 +1123,14 @@ function renderMute() {
 
 function renderQuestion() {
   const q = cur();
-  $('q-num').textContent = 'Question ' + (S.i + 1);
+  $('q-num').textContent = 'Soru ' + (S.i + 1);
   $('q-for').textContent = fmt(PRIZES[S.i]);
-  const g = CAT[q.g];
   const chip = $('q-game');
-  chip.textContent = g.name;
+  chip.textContent = CAT[q.g].name;
   chip.style.setProperty('--c', gameColor(q.g));
-  $('q-tier').textContent = TIERS[tierOf(S.i)] + ' tier';
+  $('q-brain').hidden = !q.b;
+  $('q-plate').classList.toggle('brain', !!q.b);
+  $('q-tier').textContent = TIERS[q.t];
   $('q-text').textContent = q.q;
 }
 
@@ -979,7 +1148,7 @@ function renderAnswers() {
     else if (S.sel === k) cls.push('is-sel');
     const disabled = gone || S.phase !== 'answering' || S.busy;
     return '<button type="button" class="' + cls.join(' ') + '" data-ans="' + k + '"' + (disabled ? ' disabled' : '') +
-      ' aria-label="' + LETTERS[k] + ': ' + esc(gone ? 'removed' : t) + '"' + (S.sel === k ? ' aria-pressed="true"' : '') + '>' +
+      ' aria-label="' + LETTERS[k] + ': ' + esc(gone ? 'elendi' : t) + '"' + (S.sel === k ? ' aria-pressed="true"' : '') + '>' +
       '<span class="ans-in"><span class="ans-l">' + LETTERS[k] + '</span><span class="ans-t">' + esc(t) + '</span></span></button>';
   }).join('');
 }
@@ -990,54 +1159,54 @@ function renderDock() {
   d.className = 'dock';
   if (S.phase === 'answering') {
     if (S.busy) {
-      d.innerHTML = '<p class="hint">Lifeline in progress<span class="dots"></span></p>';
+      d.innerHTML = '<p class="hint">Joker kullanılıyor<span class="dots"></span></p>';
     } else if (S.sel == null) {
-      d.innerHTML = '<p class="hint">Pick an answer. You can also press A, B, C or D.</p>';
+      d.innerHTML = '<p class="hint">Bir şık seç. Klavyedeki A, B, C ve D tuşlarını da kullanabilirsin.</p>';
     } else {
-      d.innerHTML = '<p class="dock-msg">Final answer: <b>' + LETTERS[S.sel] + '</b>?</p>' +
-        '<button type="button" class="btn btn-gold" data-act="lock">Lock in ' + LETTERS[S.sel] + '</button>' +
-        '<p class="hint">Or tap it again, or press Enter.</p>';
+      d.innerHTML = '<p class="dock-msg"><b>' + LETTERS[S.sel] + '</b> son kararın mı?</p>' +
+        '<button type="button" class="btn btn-gold" data-act="lock">Son kararım: ' + LETTERS[S.sel] + '</button>' +
+        "<p class=\"hint\">Ya da şıkka tekrar dokun veya Enter'a bas.</p>";
     }
   } else if (S.phase === 'walk-confirm') {
     d.className = 'dock warn';
-    d.innerHTML = '<p class="dock-msg">Walk away with <b>' + fmt(S.i > 0 ? PRIZES[S.i - 1] : 0) + '</b>? You will see the right answer after.</p>' +
-      '<button type="button" class="btn btn-gold" data-act="walk-yes">Walk away</button>' +
-      '<button type="button" class="btn btn-ghost" data-act="walk-no">Keep playing</button>';
+    d.innerHTML = '<p class="dock-msg"><b>' + fmt(S.i > 0 ? PRIZES[S.i - 1] : 0) + '</b> ile çekilmek istiyor musun? Doğru cevabı ardından göreceksin.</p>' +
+      '<button type="button" class="btn btn-gold" data-act="walk-yes">Çekil</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="walk-no">Devam et</button>';
   } else if (S.phase === 'locked') {
     d.className = 'dock locked';
-    d.innerHTML = '<p class="dock-msg">Locked in <b>' + LETTERS[S.sel] + '</b>. Checking the answer<span class="dots"></span></p>';
+    d.innerHTML = '<p class="dock-msg"><b>' + LETTERS[S.sel] + '</b> kilitlendi. Cevap kontrol ediliyor<span class="dots"></span></p>';
   } else if (S.phase === 'revealed') {
     const right = '<b>' + LETTERS[q.ans] + ': ' + esc(q.opts[q.ans]) + '</b>';
     let title, text, btn, cls;
     if (S.result === 'correct') {
       cls = 'good';
       if (S.outcome === 'win') {
-        title = 'Legend status';
-        text = 'You cleared all 15 questions and won ' + fmt(PRIZES[14]) + '.';
-        btn = 'Claim your million';
+        title = 'Efsane oldun';
+        text = '15 sorunun hepsini bildin ve ' + fmt(PRIZES[14]) + ' kazandın.';
+        btn = 'Ödülünü al';
       } else {
-        title = 'Correct';
+        title = 'Doğru';
         text = CHECKPOINTS.includes(S.i)
-          ? 'Checkpoint reached. ' + fmt(PRIZES[S.i]) + ' is safe, whatever happens next.'
-          : fmt(PRIZES[S.i]) + ' banked. Next up: ' + fmt(PRIZES[S.i + 1]) + '.';
-        btn = 'Next question';
+          ? 'Baraj geçildi! ' + fmt(PRIZES[S.i]) + ' artık ne olursa olsun senin.'
+          : fmt(PRIZES[S.i]) + ' kasada. Sıradaki soru ' + fmt(PRIZES[S.i + 1]) + ' değerinde.';
+        btn = 'Sonraki soru';
       }
     } else if (S.result === 'wrong') {
-      cls = 'bad'; title = 'Wrong answer';
-      text = 'The answer was ' + right + '. You leave with ' + fmt(S.winnings) + '.';
-      btn = 'See your results';
+      cls = 'bad'; title = 'Yanlış cevap';
+      text = 'Doğru cevap ' + right + ' olacaktı. ' + fmt(S.winnings) + ' ile ayrılıyorsun.';
+      btn = 'Sonuçları gör';
     } else if (S.result === 'timeout') {
-      cls = 'bad'; title = "Time's up";
-      text = 'The answer was ' + right + '. You leave with ' + fmt(S.winnings) + '.';
-      btn = 'See your results';
+      cls = 'bad'; title = 'Süre doldu';
+      text = 'Doğru cevap ' + right + ' olacaktı. ' + fmt(S.winnings) + ' ile ayrılıyorsun.';
+      btn = 'Sonuçları gör';
     } else {
-      cls = 'neutral'; title = 'You walked away';
-      text = 'You keep ' + fmt(S.winnings) + '. The answer was ' + right + '.';
-      btn = 'See your results';
+      cls = 'neutral'; title = 'Çekildin';
+      text = fmt(S.winnings) + ' senin. Doğru cevap ' + right + ' olacaktı.';
+      btn = 'Sonuçları gör';
     }
     d.className = 'dock ' + cls;
     d.innerHTML = '<div class="dock-body"><p class="dock-title">' + title + '</p><p class="dock-text">' + text + '</p>' +
-      '<p class="fact"><span>Did you know</span>' + esc(q.f) + '</p></div>' +
+      '<p class="fact"><span>Biliyor muydun?</span>' + esc(q.f) + '</p></div>' +
       '<button type="button" class="btn btn-gold" data-act="next">' + btn + '</button>';
   }
 }
@@ -1049,7 +1218,7 @@ function renderLadder() {
     if (CHECKPOINTS.includes(k)) cls.push('cp');
     if (k === 14) cls.push('top');
     const passed = k < S.i || (k === S.i && S.result === 'correct');
-    if (k === S.i && !(S.result === 'correct')) cls.push('current');
+    if (k === S.i && S.result !== 'correct') cls.push('current');
     else if (passed) cls.push('done');
     if (k === S.climbed) cls.push('climbed');
     html.push('<div class="' + cls.join(' ') + '"' + (k === S.i ? ' aria-current="step"' : '') + '><span class="n">' + (k + 1) + '</span><span class="v">' + fmt(PRIZES[k]) + '</span></div>');
@@ -1059,7 +1228,7 @@ function renderLadder() {
 
 function renderClock() {
   const el = $('clock');
-  const lim = limitFor(S.i);
+  const lim = limitFor(S.i, cur());
   if (!S.timerOn || !lim || S.timeLeft == null) { el.hidden = true; return; }
   el.hidden = false;
   el.style.setProperty('--p', Math.max(0, S.timeLeft / lim).toFixed(3));
@@ -1067,7 +1236,7 @@ function renderClock() {
   const n = String(Math.ceil(S.timeLeft));
   const span = $('clock-n');
   if (span.textContent !== n) span.textContent = n;
-  el.setAttribute('aria-label', n + ' seconds left');
+  el.setAttribute('aria-label', n + ' saniye kaldı');
 }
 
 function renderPanel() {
@@ -1076,17 +1245,17 @@ function renderPanel() {
   el.hidden = false;
   if (S.panel === 'chat') {
     if (!S.chat) {
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Ask the Chat</h3><span class="muted">Polling the stream<span class="dots"></span></span></div></div>';
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor</h3><span class="muted">Yayın oylanıyor<span class="dots"></span></span></div></div>';
       return;
     }
     const c = S.chat;
-    el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Ask the Chat</h3><span class="muted">' + c.viewers.toLocaleString('en-US') + ' viewers voted</span></div>' +
+    el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor</h3><span class="muted">' + c.viewers.toLocaleString('tr-TR') + ' izleyici oy verdi</span></div>' +
       '<div class="poll">' + [0, 1, 2, 3].map(k => {
         const gone = S.hidden.includes(k) && !(c.pct[k] > 0);
         const p = c.pct[k] || 0;
         return '<div class="poll-row' + (gone ? ' is-gone' : '') + '"><span class="poll-l">' + LETTERS[k] + '</span>' +
           '<span class="poll-bar"><span class="poll-fill" data-w="' + p + '" style="width:' + (c.animated ? p : 0) + '%"></span></span>' +
-          '<span class="poll-n">' + (gone ? '–' : p + '%') + '</span></div>';
+          '<span class="poll-n">' + (gone ? '–' : '%' + p) + '</span></div>';
       }).join('') + '</div>' +
       '<ul class="chatlog">' + c.lines.map(l => '<li><b style="color:' + gameColor(l.g) + '">' + esc(l.user) + '</b>' + esc(l.text) + '</li>').join('') + '</ul></div>';
     if (!c.animated) {
@@ -1098,14 +1267,15 @@ function renderPanel() {
   } else if (S.panel === 'call') {
     if (S.call) {
       const m = MATES.find(x => x.id === S.call.mate);
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Call a Teammate</h3><span class="muted">' + esc(m.name) + ' · ' + esc(m.tag) + '</span></div>' +
-        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p><span class="who">' + esc(m.name) + ' says</span>' + esc(S.call.text).replace('{A}', '<b class="pick">' + LETTERS[S.call.k] + ': ' + esc(cur().opts[S.call.k]) + '</b>') + '</p></div></div>';
+      const answer = '<b class="pick">' + LETTERS[S.call.k] + ': ' + esc(cur().opts[S.call.k]) + '</b>';
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3><span class="muted">' + esc(m.name) + ' · ' + esc(m.tag) + '</span></div>' +
+        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p><span class="who">' + esc(m.name) + ' diyor ki</span>' + esc(S.call.text).replace('{A}', answer) + '</p></div></div>';
     } else if (S.calling) {
       const m = MATES.find(x => x.id === S.calling);
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Call a Teammate</h3></div>' +
-        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p>Calling ' + esc(m.name) + '<span class="dots"></span></p></div></div>';
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3></div>' +
+        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p>' + esc(m.name) + ' aranıyor<span class="dots"></span></p></div></div>';
     } else {
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Call a Teammate</h3><span class="muted">Who do you want to call? They know some games better than others.</span></div>' +
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3><span class="muted">Kimi aramak istersin? Bazı oyunları diğerlerinden daha iyi biliyorlar.</span></div>' +
         '<div class="mates">' + MATES.map(m => '<button type="button" class="mate" data-mate="' + m.id + '"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span>' +
           '<span class="mate-txt"><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small><small class="knows">' + m.knows.map(g => esc(CAT[g].name)).join(' · ') + '</small></span></button>').join('') + '</div></div>';
     }
@@ -1115,28 +1285,28 @@ function renderPanel() {
 function renderResult() {
   const c = CAT[S.cat];
   const n = S.i + 1;
-  $('r-eyebrow').textContent = c.name;
-  $('r-title').textContent = S.outcome === 'win' ? 'You climbed the whole ladder'
-    : S.outcome === 'walk' ? 'Walked away on question ' + n
-    : S.outcome === 'timeout' ? 'Time ran out on question ' + n
-    : 'Knocked out on question ' + n;
+  $('r-eyebrow').textContent = c.name + ' · ' + DIFFS[S.diff].name + ' mod';
+  $('r-title').textContent = S.outcome === 'win' ? 'Merdivenin tepesine çıktın'
+    : S.outcome === 'walk' ? n + '. soruda çekildin'
+    : S.outcome === 'timeout' ? n + '. soruda süren doldu'
+    : n + '. soruda elendin';
   $('r-prize').textContent = fmt(S.winnings);
   const correct = S.log.filter(l => l.ok).length;
   const lifelines = Object.values(S.used).filter(Boolean).length;
-  const best = store.get('best', {})[S.cat] || 0;
-  $('r-sub').innerHTML = correct + ' of 15 correct · ' + lifelines + ' of 3 lifelines used · ' +
-    (S.newBest ? '<b>New best for this category</b>' : 'Best: ' + fmt(best));
+  const best = store.get('best', {})[bestKey()] || 0;
+  $('r-sub').innerHTML = '15 sorudan ' + correct + ' doğru · ' + lifelines + '/3 joker kullanıldı · ' +
+    (S.newBest ? '<b>Bu kategoride yeni rekor!</b>' : 'Rekor: ' + fmt(best));
   $('recap').innerHTML = S.log.map(l => {
     const q = S.qs[l.i];
-    const g = CAT[q.g];
     const right = LETTERS[q.ans] + '. ' + esc(q.opts[q.ans]);
     let a;
     if (l.ok) a = '<span class="ok">✓ ' + right + '</span>';
-    else if (l.walked) a = 'Walked away · Answer: ' + right;
-    else if (l.timeout) a = '<span class="no">✗ Out of time</span> · Answer: ' + right;
-    else a = '<span class="no">✗ ' + LETTERS[l.picked] + '. ' + esc(q.opts[l.picked]) + '</span> · Answer: ' + right;
-    return '<li class="rc' + (l.ok ? '' : l.walked ? ' walk' : ' miss') + '"><div class="rc-top"><span class="rc-n">Q' + (l.i + 1) + ' · ' + fmt(PRIZES[l.i]) + '</span>' +
-      '<span class="chip" style="--c:' + gameColor(q.g) + '">' + esc(g.name) + '</span></div>' +
+    else if (l.walked) a = 'Çekildin · Cevap: ' + right;
+    else if (l.timeout) a = '<span class="no">✗ Süre bitti</span> · Cevap: ' + right;
+    else a = '<span class="no">✗ ' + LETTERS[l.picked] + '. ' + esc(q.opts[l.picked]) + '</span> · Cevap: ' + right;
+    return '<li class="rc' + (l.ok ? '' : l.walked ? ' walk' : ' miss') + '"><div class="rc-top"><span class="rc-n">S' + (l.i + 1) + ' · ' + fmt(PRIZES[l.i]) + '</span>' +
+      '<span class="chip" style="--c:' + gameColor(q.g) + '">' + esc(CAT[q.g].name) + '</span>' +
+      (q.b ? '<span class="chip chip-b">' + BULB + 'Beyin fırtınası</span>' : '') + '</div>' +
       '<p class="rc-q">' + esc(q.q) + '</p><p class="rc-a">' + a + '</p></li>';
   }).join('');
 }
@@ -1144,7 +1314,7 @@ function renderResult() {
 /* ================= Clock ================= */
 function startClock() {
   stopClock();
-  const lim = limitFor(S.i);
+  const lim = limitFor(S.i, cur());
   if (!S.timerOn || !lim) { S.timeLeft = null; renderClock(); return; }
   if (S.timeLeft == null) S.timeLeft = lim;
   lastTick = performance.now();
@@ -1169,7 +1339,7 @@ function tickClock() {
 function newRun() {
   clearTimeout(suspenseTimer);
   Object.assign(S, freshRun());
-  S.qs = buildRun(S.cat);
+  S.qs = buildRun(S.cat, S.diff);
   S.screen = 'game';
   renderAll();
   startClock();
@@ -1245,8 +1415,8 @@ function advance() {
 function finish() {
   stopClock();
   const best = store.get('best', {});
-  S.newBest = S.winnings > 0 && S.winnings > (best[S.cat] || 0);
-  if (S.newBest) { best[S.cat] = S.winnings; store.set('best', best); }
+  S.newBest = S.winnings > 0 && S.winnings > (best[bestKey()] || 0);
+  if (S.newBest) { best[bestKey()] = S.winnings; store.set('best', best); }
   S.screen = 'result';
   renderAll();
   window.scrollTo(0, 0);
@@ -1281,8 +1451,7 @@ function makePoll(q) {
     if (decoys.length) w[pick(decoys)] += 22 + Math.random() * 14;
   }
   const total = vis.reduce((s, k) => s + w[k], 0);
-  const raw = vis.map(k => ({ k: k, v: (w[k] / total) * 100 }));
-  const floor = raw.map(r => ({ k: r.k, n: Math.floor(r.v), rem: r.v - Math.floor(r.v) }));
+  const floor = vis.map(k => { const v = (w[k] / total) * 100; return { k: k, n: Math.floor(v), rem: v - Math.floor(v) }; });
   let left = 100 - floor.reduce((s, r) => s + r.n, 0);
   floor.sort((a, b) => b.rem - a.rem).forEach(r => { if (left > 0) { r.n += 1; left -= 1; } });
   const pct = [0, 0, 0, 0];
@@ -1338,8 +1507,8 @@ function callMate(id) {
     const wrong = vis.filter(k => k !== q.ans);
     const k = Math.random() < acc || !wrong.length ? q.ans : pick(wrong);
     const lines = knows
-      ? ["Easy one. It's {A}. Lock it in.", "I'm pretty sure it's {A}.", "This is a tough one. I think it's {A}, maybe 70% sure."]
-      : ["Not my main, but I'm fairly sure it's {A}.", "Honestly? I'd guess {A}.", 'No idea, sorry. If I had to pick... {A}?'];
+      ? ['Bu kolay. Cevap {A}, kilitle gitsin.', 'Bence cevap {A}. Oldukça eminim.', 'Zor bir soru. Bence {A}, yüzde 70 eminim.']
+      : ['Ana oyunum değil ama galiba {A}.', 'Açıkçası tahminim {A}.', 'Hiç bilmiyorum, kusura bakma. Seçmem gerekse... {A}?'];
     S.call = { mate: id, k: k, text: lines[q.t - 1] };
     S.calling = null; S.busy = false;
     renderGame();
@@ -1347,24 +1516,39 @@ function callMate(id) {
 }
 
 /* ================= Events ================= */
-$('cats').addEventListener('click', e => {
-  const b = e.target.closest('[data-cat]');
-  if (!b) return;
-  S.cat = b.dataset.cat;
+function selectCat(id) {
+  S.cat = id;
   store.set('cat', S.cat);
   renderStart();
-  const again = document.querySelector('[data-cat="' + S.cat + '"]');
-  if (again) again.focus({ preventScroll: true });
+  const tile = document.querySelector('[data-cat="' + S.cat + '"]');
+  if (tile) tile.focus({ preventScroll: true });
+}
+$('cats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (b) selectCat(b.dataset.cat);
 });
 $('cats').addEventListener('keydown', e => {
   const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
   if (!(e.key in keys)) return;
   e.preventDefault();
   const idx = CATS.findIndex(c => c.id === S.cat);
-  S.cat = CATS[(idx + keys[e.key] + CATS.length) % CATS.length].id;
-  store.set('cat', S.cat);
+  selectCat(CATS[(idx + keys[e.key] + CATS.length) % CATS.length].id);
+});
+$('diff').addEventListener('click', e => {
+  const b = e.target.closest('[data-diff]');
+  if (!b) return;
+  S.diff = b.dataset.diff;
+  store.set('diff', S.diff);
   renderStart();
-  document.querySelector('[data-cat="' + S.cat + '"]').focus();
+  $('diff-' + S.diff).focus({ preventScroll: true });
+});
+$('diff').addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+  e.preventDefault();
+  S.diff = S.diff === 'normal' ? 'hard' : 'normal';
+  store.set('diff', S.diff);
+  renderStart();
+  $('diff-' + S.diff).focus({ preventScroll: true });
 });
 $('opt-timer').addEventListener('change', e => { S.timerOn = e.target.checked; store.set('timer', S.timerOn); });
 $('opt-sound').addEventListener('change', e => { S.sound = e.target.checked; Snd.setOn(S.sound); store.set('sound', S.sound); if (S.sound) Snd.select(); });
@@ -1424,19 +1608,21 @@ document.addEventListener('keydown', e => {
 
 /* ================= Boot ================= */
 function start(data) {
-  const validCat = c => CAT[c] ? c : 'mixed';
+  const validCat = c => (CAT[c] ? c : 'mixed');
   S.cat = validCat(store.get('cat', 'mixed'));
+  S.diff = DIFFS[store.get('diff', 'normal')] ? store.get('diff', 'normal') : 'normal';
   S.timerOn = !!store.get('timer', false);
   S.sound = store.get('sound', true) !== false;
   const snap = data && data.S;
-  if (snap && snap.screen && Array.isArray(snap.qs)) {
+  if (snap && snap.v === 2 && snap.screen && Array.isArray(snap.qs)) {
     Object.assign(S, snap);
     S.cat = validCat(S.cat);
+    if (!DIFFS[S.diff]) S.diff = 'normal';
     if (S.phase === 'locked') S.phase = 'answering';
     if (S.calling) S.calling = null;
     S.busy = false;
-    if (S.screen === 'game' && S.panel === 'chat' && !S.chat) S.chat = makePoll(cur());
     if (S.screen !== 'start' && !S.qs.length) S.screen = 'start';
+    if (S.screen === 'game' && S.panel === 'chat' && !S.chat) S.chat = makePoll(cur());
   }
   Snd.setOn(S.sound);
   renderClimb();

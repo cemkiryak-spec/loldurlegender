@@ -27,16 +27,22 @@ Zorlaşan 15 soruyu cevaplayarak 100 TL'den 1.000.000 TL'ye uzanan ödül merdiv
 
 ## Soru bankası
 
-153 hikâye sorusu (66'sı zor). Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow ve operatörleri. Her sorudan sonra kısa bir bilgi notu gösterilir. Yakın zamanda gördüğün sorular sonraki oyunlarda daha az çıkar.
+244 hikâye sorusu (109'u zor). Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her sorudan sonra kısa bir bilgi notu gösterilir.
+
+- **Tekrar yok:** Oyun önce hiç görmediğin soruları, sonra en uzun süredir görmediklerini sorar. Bir oyunun bir zorluk seviyesindeki bütün sorular bitmeden aynı soru tekrar gelmez. Kategori kartlarında kaç yeni soru kaldığı yazar.
+- **Hangi oyun?** Her sorunun üstünde, oyunun renginde bir etiket vardır: oyunun kısaltması, adı ve sorunun ilgili olduğu bölüm (ör. *TW3 · The Witcher 3 · Blood and Wine*, *LoL · League of Legends · Arcane*). Karışık modda oyun değiştiğinde etiket kısa bir animasyonla dikkat çeker.
+- Her sorunun yanlış şıkları da kendi oyununun dünyasından seçilir; başka bir oyundan isim karışmaz.
 
 Soru eklemek için `index.html` içindeki `RAW` dizisine satır ekle:
 
 ```js
-["val", 3, "Soru metni?", "Doğru cevap", "Yanlış 1", "Yanlış 2", "Yanlış 3", "Cevaptan sonra gösterilecek bilgi."],
+["val", 3, "Soru metni?", "Doğru cevap", "Yanlış 1", "Yanlış 2", "Yanlış 3", "Cevaptan sonra gösterilecek bilgi.", "Ajanlar"],
 ```
 
 - Oyun kimlikleri: `lol`, `val`, `witcher`, `crysis`, `siege`.
 - Zorluk: `1` (kolay), `2` (orta) veya `3` (zor).
+- Son alan, sorunun üstündeki etikette görünen bağlamdır (ör. `Arcane`, `Crysis 2`, `Blood and Wine`).
+- Yanlış şıkları sorunun kendi oyunundan seç.
 - Şıklar oyun sırasında karıştırılır.
 
 Kategori ve zorluk başına rekorların ve ayarların tarayıcının yerel depolamasında saklanır.

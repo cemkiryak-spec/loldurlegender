@@ -234,8 +234,15 @@ button { font: inherit; color: inherit; }
 .clock span { width: 37px; height: 37px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
 .clock.low { --clk: var(--bad); }
 
-.qplate { padding: 1.5px; background: linear-gradient(135deg, var(--line-hi), var(--line) 40%, var(--line) 60%, var(--line-hi)); }
-.qplate-in { background: var(--plate); padding: 24px 26px; min-height: 120px; display: grid; align-items: center; }
+.qplate { --gc: var(--line-hi); padding: 1.5px; background: linear-gradient(135deg, var(--gc), var(--line) 42%, var(--line) 62%, var(--gc)); }
+.qbanner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--f-display); }
+.qbadge { background: var(--gc); color: var(--bg); font-weight: 700; font-size: 15px; letter-spacing: .06em; padding: 4px 10px; line-height: 1.25; }
+.qgame { color: var(--gc); font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; }
+.qctx { color: var(--ink); font-size: 15px; font-weight: 500; }
+.qctx::before { content: "·"; color: var(--ink-3); margin-right: 10px; }
+.qbanner.swap .qbadge, .qbanner.swap .qgame { animation: bannerIn .55s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bannerIn { from { transform: translateX(-14px); opacity: .5; } to { transform: none; opacity: 1; } }
+.qplate-in { background: var(--plate); padding: 18px 26px 24px; min-height: 120px; display: grid; gap: 12px; align-content: center; }
 .qplate, .qplate-in { clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
 .qtext { margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .qtext:focus, .result-title:focus { outline: none; }
@@ -344,6 +351,7 @@ button { font: inherit; color: inherit; }
 .rc.miss { border-left-color: var(--bad); }
 .rc.walk { border-left-color: var(--gold); }
 .rc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rc-ctx { font-size: 13px; color: var(--ink-3); }
 .rc-n { font-family: var(--f-display); font-weight: 600; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .rc p { margin: 0; }
 .rc-q { font-weight: 600; }
@@ -461,12 +469,11 @@ button { font: inherit; color: inherit; }
         <div class="qmeta">
           <span class="qnum" id="q-num">Soru 1</span>
           <span class="qfor" id="q-for">100 TL</span>
-          <span class="chip" id="q-game"></span>
           <span class="qtier" id="q-tier"></span>
           <div class="clock" id="clock" hidden><span id="clock-n">30</span></div>
         </div>
         <div id="ll-panel" hidden></div>
-        <div class="qplate" id="q-plate"><div class="qplate-in"><p class="qtext" id="q-text" tabindex="-1"></p></div></div>
+        <div class="qplate" id="q-plate"><div class="qplate-in"><div class="qbanner" id="q-banner"><span class="qbadge" id="q-badge"></span><span class="qgame" id="q-gname"></span><span class="qctx" id="q-ctx"></span></div><p class="qtext" id="q-text" tabindex="-1"></p></div></div>
         <div class="answers" id="answers"></div>
         <div class="dock" id="dock" role="status" aria-live="polite"></div>
       </main>
@@ -526,336 +533,520 @@ const CHAT_USERS = ['baron_hirsizi', 'spike_kurdum', 'roach_binicisi', 'nanosuit
 const CHAT_LINES = ['{L} kesin', '{L} bence, güven bana', '{L} ez', 'ben {L} diyorum', '{L} olmak zorunda',
   'chat bariz {L}', 'hiç fikrim yok... {L}?', '{L} değilse oyunu silerim', 'içimden bir ses {L} diyor'];
 
-// [oyun, zorluk (1 kolay, 2 orta, 3 zor), soru, doğru, yanlış, yanlış, yanlış, bilgi]
+// [oyun, zorluk (1 kolay, 2 orta, 3 zor), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam (oyunun hangi bölümü)]
 const RAW = [
-  /* ---------- League of Legends: Runeterra ve Arcane ---------- */
+  /* =================== League of Legends =================== */
   ["lol", 1, "Büyünün yasaklandığı ve büyücülerin avlandığı krallık hangisidir?", "Demacia", "Noxus", "Ionia", "Freljord",
-    "Demacia, büyüyü emen petricite taşını şehirlerini korumak için kullanır."],
+    "Demacia, büyüyü emen petricite taşını şehirlerini korumak için kullanır.", "Demacia"],
   ["lol", 1, "Arcane'de Vi'nin küçük kız kardeşi kimdir?", "Jinx", "Caitlyn", "Mel", "Sevika",
-    "İki kız kardeş, Zaun'un yeraltında Vander'ın yanında büyüdü."],
+    "İki kız kardeş, Zaun'un yeraltında Vander'ın yanında büyüdü.", "Arcane"],
   ["lol", 1, "Annie'nin yanından ayırmadığı, savaşta dev bir ayıya dönüşen oyuncak ayısının adı nedir?", "Tibbers", "Teddy", "Bruno", "Grizzly",
-    "Annie, Tibbers'ı ateş büyüsüyle canlandırır ve onu en yakın dostu olarak görür."],
+    "Annie, Tibbers'ı ateş büyüsüyle canlandırır ve onu en yakın dostu olarak görür.", "Noxus"],
   ["lol", 1, "“Noxus'un Eli” unvanını taşıyan, dev baltasıyla bilinen general kimdir?", "Darius", "Draven", "Swain", "Sion",
-    "Darius'un kardeşi Draven, Noxus arenalarında şov yapmayı seven bir cellattır."],
+    "Darius'un kardeşi Draven, Noxus arenalarında şov yapmayı seven bir cellattır.", "Noxus"],
   ["lol", 1, "Arcane'de Vi ile yolları kesişen, Piltover'ın soylu Kiramman ailesinden gelen keskin nişancı kimdir?", "Caitlyn", "Mel", "Jinx", "Sevika",
-    "Caitlyn'in oyundaki unvanı “Piltover'ın Şerifi”dir."],
+    "Caitlyn'in oyundaki unvanı “Piltover'ın Şerifi”dir.", "Arcane"],
   ["lol", 1, "Freljord'u birleştirmeyi hayal eden, Avarosan kabilesinin lideri buz okçusu kimdir?", "Ashe", "Sejuani", "Lissandra", "Anivia",
-    "Ashe, Freljord'daki birliği güçlendirmek için barbar kral Tryndamere ile evlendi."],
+    "Ashe, Freljord'daki birliği güçlendirmek için barbar kral Tryndamere ile evlendi.", "Freljord"],
   ["lol", 1, "Ahri gibi yarı insan, yarı hayvan büyülü varlıklara ne ad verilir?", "Vastaya", "Yordle", "Darkin", "Yüceltilmiş",
-    "Xayah ve Rakan da Ionia'lı vastayalardır."],
+    "Xayah ve Rakan da Ionia'lı vastayalardır.", "Ionia"],
+  ["lol", 1, "Arcane'de zengin Piltover'ın altında kalan, yoksul ve kirli şehir hangisidir?", "Zaun", "Noxus", "Bilgewater", "Ixtal",
+    "Zaun'un zehirli dumanlı havasına “Gri” (the Gray) denir.", "Arcane"],
+  ["lol", 1, "Bandle City hangi küçük ve büyülü halkın yurdudur?", "Yordle'lar", "Vastaya'lar", "Darkin'ler", "Brackern'ler",
+    "Teemo, Tristana, Veigar ve Lulu da yordle'dır.", "Bandle City"],
+  ["lol", 1, "Nasus'un çakal başlı bir Yüceltilmiş savaşçı olarak hizmet ettiği antik imparatorluk hangisidir?", "Shurima", "Noxus", "Ixtal", "Demacia",
+    "Shurima, Yüceltilmiş savaşçılarıyla bir zamanlar dünyanın en büyük imparatorluğuydu.", "Shurima"],
+  ["lol", 1, "Gangplank ve Miss Fortune'un hikâyelerinin geçtiği korsan liman şehri hangisidir?", "Bilgewater", "Piltover", "Zaun", "Ionia",
+    "Bilgewater'da kanun yoktur; şehri güçlü kaptanlar ve çeteler yönetir.", "Bilgewater"],
+  ["lol", 1, "Cho'Gath, Kha'Zix ve Vel'Koz gibi yaratıkların geldiği, her şeyi yutmak isteyen karanlık boyut hangisidir?", "Hiçlik (Void)", "Gölge Adalar", "Ruhlar Âlemi", "Targon'un zirvesi",
+    "Hiçlik'in yaratıkları Runeterra'nın en eski tehditlerinden biridir.", "Hiçlik"],
+  ["lol", 1, "Gölge Adalar'ın zincirli gardiyanı Thresh, ruhları neyin içinde hapseder?", "Feneri", "Kafatası", "Aynası", "Kum saati",
+    "Thresh, Gölge Adalar'ın en zalim ruhlarından biridir ve tutsaklarına işkence etmekten zevk alır.", "Gölge Adalar"],
+  ["lol", 1, "Ionia'yı işgal ederek uzun ve kanlı bir savaş başlatan imparatorluk hangisidir?", "Noxus", "Demacia", "Shurima", "Freljord",
+    "Irelia, Noxus işgaline karşı Ionia direnişinin simgesi oldu.", "Ionia"],
 
   ["lol", 2, "Arcane'de Jinx'in çocukluktaki adı nedir?", "Powder", "Isha", "Sevika", "Mel",
-    "Powder'ın yaptığı bir bomba, ailesini paramparça eden trajik bir patlamaya yol açtı."],
+    "Powder'ın yaptığı bir bomba, ailesini paramparça eden trajik bir patlamaya yol açtı.", "Arcane"],
   ["lol", 2, "Arcane'de Jayce ile birlikte Hextech'i geliştiren Zaunlu bilim insanı kimdir?", "Viktor", "Heimerdinger", "Singed", "Ekko",
-    "Akıl hocaları Heimerdinger, Hextech'in fazla tehlikeli olduğunu düşünüyordu."],
+    "Akıl hocaları Heimerdinger, Hextech'in fazla tehlikeli olduğunu düşünüyordu.", "Arcane"],
   ["lol", 2, "Arcane'in ilk sezonunda Zaun'u yöneten ve Jinx'i kendi kızı gibi büyüten suç patronu kimdir?", "Silco", "Vander", "Singed", "Marcus",
-    "Silco, bir zamanlar Vander'ın silah arkadaşıydı; sonra en büyük düşmanı oldu."],
+    "Silco, bir zamanlar Vander'ın silah arkadaşıydı; sonra en büyük düşmanı oldu.", "Arcane"],
   ["lol", 2, "Arcane'in ikinci sezonunda Vander neye dönüşür?", "Warwick", "Twitch", "Dr. Mundo", "Urgot",
-    "Singed'in deneyleri Vander'ı vahşi bir kurt yaratığa, Warwick'e çevirdi."],
+    "Singed'in deneyleri Vander'ı vahşi bir kurt yaratığa, Warwick'e çevirdi.", "Arcane"],
+  ["lol", 2, "Arcane'in ilk sezon finalinde Jinx, Piltover Konseyi'ne ne yapar?", "Toplantı salonuna roket fırlatır", "Konseye katılır", "Konseyle barış anlaşması imzalar", "Konsey üyelerini Zaun'a kaçırır",
+    "Bu sahne, iki şehir arasındaki savaşın fitilini ateşler.", "Arcane"],
+  ["lol", 2, "Arcane'de Ekko ile Powder'ın geçmişte nasıl bir bağı vardı?", "Çocukluk arkadaşıydılar", "Kardeştiler", "Silco onları birlikte büyüttü", "Hiç tanışmamışlardı",
+    "Yıllar sonra karşılaştıklarında ikisi farklı taraflarda savaşıyordu.", "Arcane"],
+  ["lol", 2, "Arcane'de Viktor, hastalığını yenmek için hangi deneysel teknolojiyi kendi üzerinde dener?", "Hexcore", "Shimmer", "Petricite", "Z-Drive",
+    "Hexcore, Hextech'i canlı dokuyla birleştirebilen tehlikeli bir çekirdektir.", "Arcane"],
+  ["lol", 2, "Arcane'in ikinci sezonunda Jinx'in yanından ayırmadığı küçük kız kimdir?", "Isha", "Sky", "Sevika", "Caitlyn",
+    "Isha hiç konuşmaz ama Jinx'le arasında güçlü bir kardeşlik bağı kurulur.", "Arcane"],
   ["lol", 2, "Kinkou ustası Kusho'yu öldürüp Gölge Tarikatı'nı kuran şampiyon kimdir?", "Zed", "Shen", "Kayn", "Talon",
-    "Kusho, Shen'in babası ve Zed'in de öğretmeniydi."],
-  ["lol", 2, "Yasuo, kimin ölümüyle suçlanarak kaçak durumuna düştü?", "Yaşlı Souma", "Usta Kusho", "Kardeşi Yone", "Kral Jarvan III",
-    "Kaçışı sırasında kendisini avlamaya gelen kardeşi Yone ile düello etti ve onu öldürdü."],
+    "Kusho, Shen'in babası ve Zed'in de öğretmeniydi.", "Ionia"],
+  ["lol", 2, "Kinkou tarikatının üç üyesi Shen, Akali ve hangi yordle'dır?", "Kennen", "Teemo", "Tristana", "Veigar",
+    "Akali daha sonra tarikattan ayrılıp kendi yolunu çizdi.", "Ionia"],
+  ["lol", 2, "Yasuo, kimin ölümüyle suçlanarak kaçak durumuna düştü?", "Yaşlı Souma", "Usta Kusho", "Kardeşi Yone", "Irelia",
+    "Kaçışı sırasında kendisini avlamaya gelen kardeşi Yone ile düello etti ve onu öldürdü.", "Ionia"],
   ["lol", 2, "Gölge Adalar'ı lanetleyen Yıkım (Ruination), hangi kralın ölen karısını geri getirme takıntısıyla başladı?", "Viego", "Thresh", "Hecarim", "Mordekaiser",
-    "Viego'nun karısının adı Isolde'ydi."],
+    "Yıkım, Gölge Adalar'ı saran kara sisin kaynağıdır.", "Gölge Adalar"],
+  ["lol", 2, "Lucian'ın karısı Senna'nın ruhu yıllarca hangi gardiyanın elinde tutsak kaldı?", "Thresh", "Viego", "Karthus", "Yorick",
+    "Senna sonunda kurtuldu ve Lucian'a geri döndü.", "Gölge Adalar"],
   ["lol", 2, "Miss Fortune, ailesini öldüren hangi korsanın gemisini havaya uçurarak intikam aldı?", "Gangplank", "Graves", "Twisted Fate", "Pyke",
-    "Bilgewater'ı alt üst eden bu olay “Yanan Gelgitler” (Burning Tides) olarak bilinir."],
-  ["lol", 2, "Lucian'ın karısı Senna'nın ruhu yıllarca kimin fenerinde hapsolmuştu?", "Thresh", "Viego", "Karthus", "Yorick",
-    "Senna sonunda fenerden kurtuldu ve Lucian'a geri döndü."],
-  ["lol", 2, "Kai'Sa çocukken nereye düştü ve yıllarca orada hayatta kaldı?", "Hiçlik (Void)", "Gölge Adalar", "Shurima Çölü", "Freljord buzulları",
-    "Kai'Sa'nın babası, Hiçlik'e karşı savaşan Kassadin'dir."],
-  ["lol", 2, "Targon Dağı'nın inançlarında Güneş'in Yönü (Aspect of the Sun) olan savaşçı kimdir?", "Leona", "Diana", "Taric", "Pantheon",
-    "Diana ise Ay'ın Yönü'dür; ikisi Solari ve Lunari inançlarının zıt yüzleridir."],
+    "Bilgewater'ı alt üst eden bu olay “Yanan Gelgitler” (Burning Tides) olarak bilinir.", "Bilgewater"],
+  ["lol", 2, "Kai'Sa'nın, Hiçlik'e karşı savaşan babası kimdir?", "Kassadin", "Malzahar", "Nasus", "Veigar",
+    "Kai'Sa çocukken Shurima'da Hiçlik'e düştü ve orada yıllarca hayatta kaldı.", "Hiçlik"],
+  ["lol", 2, "Targon Dağı'nın inançlarında Güneş'in Yönü (Aspect of the Sun) olan savaşçı kimdir?", "Leona", "Diana", "Taric", "Zoe",
+    "Diana ise Ay'ın Yönü'dür; ikisi Solari ve Lunari inançlarının zıt yüzleridir.", "Targon"],
+  ["lol", 2, "Freljord'un üç büyük kabilesinden Lissandra'nın önderlik ettiği hangisidir?", "Frostguard", "Avarosan", "Winter's Claw", "Ursine",
+    "Avarosan'ı Ashe, Winter's Claw'ı (Kış Pençesi) ise Sejuani yönetir.", "Freljord"],
+  ["lol", 2, "Sejuani savaşa hangi dev yaban domuzunun sırtında girer?", "Bristle", "Willump", "Rammus", "Gromp",
+    "Sejuani, Winter's Claw kabilesinin acımasız savaş şefidir.", "Freljord"],
+  ["lol", 2, "Demacia'nın veliaht prensi kimdir?", "Jarvan IV", "Garen", "Xin Zhao", "Galio",
+    "Xin Zhao, Lightshield ailesinin sadık muhafızıdır.", "Demacia"],
+  ["lol", 2, "Noxus'un yönetimini darbeyle ele geçirip imparatorluğun başına geçen general kimdir?", "Swain", "Darius", "Draven", "Sion",
+    "Swain, eski hükümdar Boram Darkwill'i devirdi.", "Noxus"],
+  ["lol", 2, "Ezreal'in Shurima'da bulduğu ve ona büyü gücü veren kadim eser nedir?", "Bir eldiven", "Bir taç", "Bir pusula", "Bir rün taşı",
+    "Ezreal, Piltover'lı maceraperest bir kâşiftir.", "Shurima"],
 
-  ["lol", 3, "Shurima İmparatoru Azir'i Yüceltilme töreninde ihanet ederek öldüren kölesi kimdir?", "Xerath", "Nasus", "Renekton", "Sivir",
-    "Xerath'ın ihaneti Shurima'nın çöküşüne yol açtı; Azir binlerce yıl sonra dirildi."],
+  ["lol", 3, "Shurima İmparatoru Azir'i, Yüceltilme töreninde ihanet ederek öldüren kölesi kimdir?", "Xerath", "Nasus", "Renekton", "Sivir",
+    "Xerath'ın ihaneti Shurima'nın çöküşüne yol açtı; Azir binlerce yıl sonra dirildi.", "Shurima"],
   ["lol", 3, "Xerath ile birlikte bir mezara kapatılan ve zamanla aklını yitiren Yüceltilmiş savaşçı kimdir?", "Renekton", "Nasus", "Azir", "Rammus",
-    "Renekton'u o mezara kapatan, kendi kardeşi Nasus'tu."],
+    "Renekton'u o mezara kapatan, kendi kardeşi Nasus'tu.", "Shurima"],
+  ["lol", 3, "Azir'in dirilişinde kanı sayesinde kilit rol oynayan, onun soyundan gelen paralı asker kimdir?", "Sivir", "Taliyah", "Akshan", "Samira",
+    "Sivir yıllarca kendi soyundan habersiz bir paralı asker olarak yaşadı.", "Shurima"],
+  ["lol", 3, "Shurima'da Taliyah'ın ustalaştığı büyü türü nedir?", "Taş büyüsü", "Ateş büyüsü", "Su büyüsü", "Gölge büyüsü",
+    "Taliyah, yolculuğunda Yasuo'dan çok şey öğrenen genç bir büyücüdür.", "Shurima"],
   ["lol", 3, "Arcane'de Mel Medarda'nın annesi olan Noxuslu savaş lideri kimdir?", "Ambessa Medarda", "LeBlanc", "Katarina", "Cassiopeia",
-    "Ambessa, Arcane'in ikinci sezonuyla birlikte oyuna da şampiyon olarak geldi."],
+    "Ambessa, Arcane'in ikinci sezonuyla birlikte oyuna da şampiyon olarak geldi.", "Arcane"],
   ["lol", 3, "Arcane'de Ekko'nun liderliğini yaptığı Zaunlu direniş grubunun adı nedir?", "Ateşböcekleri (Firelights)", "Gece Kuzgunları", "Kayıp Çocuklar", "Gölge Pençeleri",
-    "Ekko'nun oyundaki cihazı Z-Drive, zamanı kısa süreliğine geri sarmasını sağlar."],
-  ["lol", 3, "Lux'ın gizlice yardım ettiği ve sonra Demacia'ya karşı büyücü isyanı başlatan şampiyon kimdir?", "Sylas", "Ryze", "Veigar", "Viktor",
-    "Sylas, gençliğinde Büyü Avcıları tarafından gizli büyücüleri bulmak için kullanılmıştı."],
+    "Ekko'nun oyundaki cihazı Z-Drive, zamanı kısa süreliğine geri sarmasını sağlar.", "Arcane"],
+  ["lol", 3, "Lux'ın gizlice yardım ettiği ve sonra Demacia'ya karşı büyücü isyanı başlatan şampiyon kimdir?", "Sylas", "Ryze", "Veigar", "Swain",
+    "Sylas, gençliğinde Büyü Avcıları tarafından gizli büyücüleri bulmak için kullanılmıştı.", "Demacia"],
   ["lol", 3, "Demacia'yı koruyan, yalnızca güçlü bir büyü yakınında uyanan dev taş muhafız kimdir?", "Galio", "Malphite", "Taric", "Nautilus",
-    "Galio, büyüyü emen petricite taşından yapılmıştır."],
+    "Galio, büyüyü emen petricite taşından yapılmıştır.", "Demacia"],
+  ["lol", 3, "Viego'nun hayata döndürmek için Gölge Adalar'ı lanetlediği karısının adı nedir?", "Isolde", "Kalista", "Senna", "Evelynn",
+    "Isolde, zehirli bir bıçakla yaralanarak hayatını kaybetmişti.", "Gölge Adalar"],
   ["lol", 3, "Katarina'nın kız kardeşi olan ve Shurima'da bir mezar lanetiyle yılana dönüşen Noxuslu kimdir?", "Cassiopeia", "LeBlanc", "Vayne", "Syndra",
-    "Kız kardeşlerin babası, Noxus'un efsanevi suikastçısı General Du Couteau'dur."],
-  ["lol", 3, "Lunari suikastçısı Aphelios'a ruhlar âleminden silah sağlayan ikiz kız kardeşi kimdir?", "Alune", "Diana", "Lillia", "Soraka",
-    "Aphelios ve Alune, Ay'a tapan Lunari tarikatındandır."],
+    "Kız kardeşlerin babası, Noxus'un efsanevi suikastçısı General Du Couteau'dur.", "Noxus"],
   ["lol", 3, "Swain'in Noxus'u ele geçirirken gücünü kullandığı iblisin adı nedir?", "Raum", "Rhaast", "Tahm Kench", "Fiddlesticks",
-    "Swain, kaybettiği kolunun yerine iblis Raum'un gücünü taşıyan bir kol kazandı."],
+    "Swain, kaybettiği kolunun yerine iblis Raum'un gücünü taşıyan bir kol kazandı.", "Noxus"],
   ["lol", 3, "Noxus'u perde arkasından yönetmeye çalışan gizli örgüt Kara Gül'ün (Black Rose) başında kim vardır?", "LeBlanc", "Swain", "Katarina", "Elise",
-    "LeBlanc yüzyıllardır farklı kimliklere bürünerek yaşar."],
+    "LeBlanc yüzyıllardır farklı kimliklere bürünerek yaşar.", "Noxus"],
+  ["lol", 3, "Lunari suikastçısı Aphelios'a ruhlar âleminden silah sağlayan ikiz kız kardeşi kimdir?", "Alune", "Diana", "Lillia", "Soraka",
+    "Aphelios ve Alune, Ay'a tapan Lunari tarikatındandır.", "Targon"],
+  ["lol", 3, "Targon'u tırmanarak Savaş'ın Yönü'nün bedeni olan ve sonradan Pantheon adını taşıyan ölümlü savaşçının asıl adı nedir?", "Atreus", "Tarquin", "Leander", "Kalen",
+    "Atreus, Targon'un en zorlu sınavlarından birinden sağ çıkan bir Rakkor savaşçısıdır.", "Targon"],
+  ["lol", 3, "Kayn'ın elindeki konuşan Darkin tırpanının adı nedir?", "Rhaast", "Aatrox", "Varus", "Naafiri",
+    "Kayn, Zed'in Gölge Tarikatı'nın en yetenekli öğrencisidir.", "Ionia"],
+  ["lol", 3, "Varus'un bedeninde, Darkin ruhla birlikte hangi iki Ionialı'nın ruhu hapsolmuştur?", "Valmar ve Kai", "Shen ve Akali", "Yasuo ve Yone", "Xayah ve Rakan",
+    "Valmar ve Kai birbirini seven iki gençti; Darkin onları tek bir bedende birleştirdi.", "Ionia"],
   ["lol", 3, "Ryze dünyanın dört bir yanında neyin peşindedir?", "Dünya Rünleri", "Darkin silahları", "Hextech kristalleri", "Kutsama Suları",
-    "Dünya Rünleri yanlış ellere geçerse Runeterra'yı yok edebilir; geçmişteki Rün Savaşları bunu kanıtladı."],
+    "Dünya Rünleri yanlış ellere geçerse Runeterra'yı yok edebilir; geçmişteki Rün Savaşları bunu kanıtladı.", "Runeterra"],
   ["lol", 3, "Twisted Fate'in eski ortağı olan ve ihanete uğradığı için onun peşine düşen kimdir?", "Graves", "Gangplank", "Pyke", "Miss Fortune",
-    "Twisted Fate'in gerçek adı Tobias Felix'tir."],
+    "Twisted Fate'in gerçek adı Tobias Felix'tir.", "Bilgewater"],
   ["lol", 3, "Bilgewater'da ölüp denizden dönen ve listesindeki herkesi avlayan eski zıpkıncı kimdir?", "Pyke", "Nautilus", "Fizz", "Illaoi",
-    "Pyke'ın unvanı “Bloodharbor Ripper”dır."],
+    "Pyke'ın unvanı “Bloodharbor Ripper”dır.", "Bilgewater"],
+  ["lol", 3, "Illaoi hangi deniz tanrısının rahibesidir?", "Nagakabouros", "Tahm Kench", "Raum", "Bearded Lady",
+    "Illaoi, tanrısının dev altın putunu bir silah gibi kullanır.", "Bilgewater"],
+  ["lol", 3, "Freljord efsanelerinde Lissandra'nın iki kız kardeşi kimdir?", "Avarosa ve Serylda", "Ashe ve Sejuani", "Anivia ve Lillia", "Leona ve Diana",
+    "Ashe'in kabilesinin adı Avarosan, efsanevi Avarosa'dan gelir.", "Freljord"],
+  ["lol", 3, "Freljord'da Ornn, Volibear ve Anivia gibi kadim varlıklara ne ad verilir?", "Yarı tanrılar", "Iceborn'lar", "Yüceltilmişler", "Darkin'ler",
+    "Ornn demirciliğin, Volibear fırtınanın, Anivia ise yeniden doğuşun sembolüdür.", "Freljord"],
+  ["lol", 3, "Lulu'nun yanında dolaşan peri arkadaşının adı nedir?", "Pix", "Tibbers", "Willump", "Bristle",
+    "Lulu ve Pix, Glade adlı büyülü peri diyarında uzun yıllar geçirdi.", "Bandle City"],
+  ["lol", 3, "Ixtal'ın tahtına göz dikmiş, element büyüsünde usta hırslı prenses kimdir?", "Qiyana", "Neeko", "Zyra", "Nidalee",
+    "Ixtal, ormanlarını dünyadan gizleyen element büyücülerinin yurdudur.", "Ixtal"],
 
-  /* ---------- Valorant: Protokol ve Ayna Dünya ---------- */
-  ["val", 1, "Valorant'ta özel güçlere sahip insanlara ne ad verilir?", "Radiant", "Vastaya", "Psionik", "Mutant",
-    "Bazı ajanlar Radiant'tır; bazılarıysa güçlerini teknolojiden ve ekipmanlarından alır."],
-  ["val", 1, "Ajanların bağlı olduğu gizli örgütün adı nedir?", "Valorant Protokolü", "Kingdom", "Team Rainbow", "CELL",
-    "Protokol, Radianite'ın yarattığı tehditlerle mücadele etmek için kuruldu."],
+  /* =================== Valorant =================== */
+  ["val", 1, "Valorant'ta özel güçlere sahip insanlara ne ad verilir?", "Radiant", "Uyanmış", "Mutant", "Psionik",
+    "Bazı ajanlar Radiant'tır; bazılarıysa güçlerini teknolojiden ve ekipmanlarından alır.", "Valorant hikâyesi"],
+  ["val", 1, "Ajanların bağlı olduğu gizli örgütün adı nedir?", "Valorant Protokolü", "Kingdom", "Omega Birliği", "Radiant Konseyi",
+    "Protokol, Radianite'ın yarattığı tehditlerle mücadele etmek için kuruldu.", "Protokol"],
   ["val", 1, "Protokol'ün saha lideri olan yaşlı ve tecrübeli Amerikalı asker kimdir?", "Brimstone", "Sova", "Phoenix", "Chamber",
-    "Brimstone'un gerçek adı Liam Byrne'dır."],
+    "Brimstone'un gerçek adı Liam Byrne'dır.", "Protokol"],
   ["val", 1, "Fade hangi ülkedendir?", "Türkiye", "Yunanistan", "İran", "Azerbaycan",
-    "Fade, insanların kâbuslarını okuyup onları silaha dönüştürebilen bir ödül avcısıdır."],
+    "Fade, insanların kâbuslarını okuyup onları silaha dönüştürebilen bir ödül avcısıdır.", "Ajanlar"],
   ["val", 1, "Ölen takım arkadaşlarını hayata döndürebilen şifacı ajan kimdir?", "Sage", "Skye", "Phoenix", "Killjoy",
-    "Sage, Çin'den gelen ve Protokol'ün dengesini sağlayan bir ajandır."],
-  ["val", 1, "Ateşi kontrol eden Radiant Phoenix hangi ülkedendir?", "İngiltere", "Fransa", "Nijerya", "ABD",
-    "Phoenix Londralıdır ve Protokol'ün en özgüvenli ajanlarından biridir."],
-  ["val", 1, "Rüzgârı kontrol eden Jett hangi ülkedendir?", "Güney Kore", "Japonya", "Çin", "Tayvan",
-    "Jett, rüzgâr gücüyle Protokol'ün en çevik ajanlarından biridir."],
+    "Sage, Çin'den gelen ve Protokol'ün dengesini sağlayan bir ajandır.", "Ajanlar"],
+  ["val", 1, "Londralı Radiant Phoenix'in yetenekleri hangi elemente dayanır?", "Ateş", "Buz", "Rüzgâr", "Su",
+    "Phoenix, ultisiyle kendini küllerinden yeniden doğurabilir.", "Ajanlar"],
+  ["val", 1, "Rüzgârı kontrol eden, hızıyla bilinen Güney Koreli ajan kimdir?", "Jett", "Neon", "Raze", "Skye",
+    "Jett, Protokol'ün en çevik ve en kendinden emin ajanlarından biridir.", "Ajanlar"],
+  ["val", 1, "Bu ajanlardan hangisi Radiant değildir ve tüm gücünü kendi icatlarından alır?", "Killjoy", "Phoenix", "Jett", "Reyna",
+    "Killjoy'un bütün yetenekleri kendi tasarladığı robotlar ve cihazlardır.", "Ajanlar"],
+  ["val", 1, "Kingdom'ın Kuzey Kutbu yakınındaki Radianite operasyonunu konu alan, buzlarla kaplı harita hangisidir?", "Icebox", "Breeze", "Split", "Fracture",
+    "Icebox, Sibirya açıklarındaki Bennett Adası'nda geçer.", "Haritalar"],
 
   ["val", 2, "Fade'in gerçek adı nedir?", "Hazal Eyletmez", "Ayşe Yıldırım", "Elif Kaya", "Deniz Aksoy",
-    "Fade, Protokol'e katılmadan önce bir ödül avcısıydı."],
+    "Fade, Protokol'e katılmadan önce bir ödül avcısıydı.", "Ajanlar"],
   ["val", 2, "Valorant hikâyesinde ajanların karşı karşıya geldiği ayna dünyanın adı nedir?", "Omega Dünya", "Alfa Dünya", "Gölge Dünya", "Prime Dünya",
-    "Ayna Dünya'nın varlığı 2021'deki “Duality” sinematiğinde ortaya çıktı."],
-  ["val", 2, "Hikâyenin merkezinde yer alan ve ajanların güçlerini besleyen kristal madde hangisidir?", "Radianite", "Hextech", "Petricite", "Element Zero",
-    "Radianite hem büyük bir enerji kaynağı hem de büyük bir tehlikedir."],
-  ["val", 2, "Valorant evreninde Radianite'ı işleyip dünyaya enerji olarak satan dev şirketin adı nedir?", "Kingdom", "Nighthaven", "Hargreave-Rasch", "Umbrella",
-    "Haritalarda sık sık Kingdom'ın tesislerini ve logolarını görebilirsin."],
+    "Ayna Dünya'nın varlığı 2021'deki “Duality” sinematiğinde ortaya çıktı.", "Ayna Dünya"],
+  ["val", 2, "Omega Dünya'daki ajanlar, Alfa Dünya'dakilerle nasıl bir bağa sahiptir?", "Onların ayna ikizleridir", "Onların torunlarıdır", "Laboratuvarda üretilmiş klonlardır", "Hiçbir bağları yoktur",
+    "Bu yüzden iki Dünya'nın Sage'leri ya da Phoenix'leri karşı karşıya gelebilir.", "Ayna Dünya"],
+  ["val", 2, "Hikâyenin merkezinde yer alan ve ajanların güçlerini besleyen kristal madde hangisidir?", "Radianite", "Lumenit", "Novasit", "Eterium",
+    "Radianite hem büyük bir enerji kaynağı hem de büyük bir tehlikedir.", "Valorant hikâyesi"],
+  ["val", 2, "Valorant evreninde Radianite'ı işleyip dünyaya enerji olarak satan dev şirketin adı nedir?", "Kingdom", "Altus Enerji", "Omega Endüstri", "Protokol Holding",
+    "Haritalarda sık sık Kingdom'ın tesislerini ve logolarını görebilirsin.", "Valorant hikâyesi"],
   ["val", 2, "KAY/O hangi amaçla yaratılmış bir makinedir?", "Radiant'ları etkisiz hale getirmek", "Radianite madenlerini korumak", "Protokol'ün üssünü inşa etmek", "Omega Dünya'ya geçit açmak",
-    "Resmi tanıtımı KAY/O'yu “Radiant'ları etkisiz hale getirmek için yapılmış bir savaş makinesi” olarak anlatır."],
-  ["val", 2, "Gekko'ya savaşta eşlik eden Wingman, Dizzy, Mosh ve Thrash gibi yaratıklara ne ad verilir?", "Radivore", "Prowler", "Kodama", "Gremlin",
-    "Prowler ise Fade'in kâbuslardan doğan yaratığıdır."],
+    "Resmi tanıtımı KAY/O'yu “Radiant'ları etkisiz hale getirmek için yapılmış bir savaş makinesi” olarak anlatır.", "Ajanlar"],
+  ["val", 2, "Gekko'ya savaşta eşlik eden Wingman, Dizzy, Mosh ve Thrash gibi yaratıklara ne ad verilir?", "Radivore", "Prowler", "Haunt", "Seeker",
+    "Prowler ise Fade'in kâbuslardan doğan yaratığıdır.", "Ajanlar"],
   ["val", 2, "Skye'ın keşfe gönderdiği, Tazmanya kaplanı biçimindeki yaratığın adı nedir?", "Trailblazer", "Guiding Light", "Seeker", "Prowler",
-    "Avustralyalı Skye, doğanın gücünü kullanan bir şifacıdır."],
+    "Avustralyalı Skye, doğanın gücünü kullanan bir şifacıdır.", "Ajanlar"],
   ["val", 2, "Harbor suyu kontrol etme gücünü nereden alır?", "Kadim bir teknolojiden", "Kingdom'ın deneylerinden", "Doğuştan gelen bir Radiant gücünden", "Bir Radianite aşısından",
-    "Harbor, Hindistan kıyılarından gelen bir ajandır."],
+    "Harbor, Hindistan kıyılarından gelen bir ajandır.", "Ajanlar"],
   ["val", 2, "Yoru'nun adı Japoncada ne anlama gelir?", "Gece", "Gölge", "Ay", "Ruh",
-    "Yoru, boyutlar arasında yarıklar açıp ışınlanabilen bir Japon ajandır."],
+    "Yoru, boyutlar arasında yarıklar açıp ışınlanabilen bir Japon ajandır.", "Ajanlar"],
   ["val", 2, "İsveçli Breach'in sarsıcı yeteneklerinin kaynağı nedir?", "Biyonik kolları", "Radiant gücü", "Bir Kingdom zırhı", "Omega Dünya teknolojisi",
-    "Breach, sarsıntı dalgalarını duvarların ardındaki rakiplere gönderebilir."],
+    "Breach, sarsıntı dalgalarını duvarların ardındaki rakiplere gönderebilir.", "Ajanlar"],
+  ["val", 2, "Meksikalı Reyna, savaşta gücünü nereden toplar?", "Öldürdüğü rakiplerin ruhlarından", "Güneş ışığından", "Radianite içerek", "Kâbuslardan",
+    "Reyna, Protokol'ün en ürkütücü Radiant'larından biri olarak görülür.", "Ajanlar"],
+  ["val", 2, "Patlayıcı tutkunu Raze'in en yakın dostu olarak bilinen Alman dâhi kimdir?", "Killjoy", "Chamber", "Sage", "Viper",
+    "İkilinin karşılıklı ses replikleri, aralarındaki dostluğu sık sık gösterir.", "Ajanlar"],
+  ["val", 2, "Brimstone, Protokol'ü yönetmeden önce nerede görev yapıyordu?", "ABD ordusunda", "Kingdom'ın güvenlik biriminde", "FBI'da", "Uzay ajansında",
+    "Brimstone ultisinde Protokol'ün uydusundan yörüngesel bir saldırı çağırır.", "Protokol"],
+  ["val", 2, "Bermuda Şeytan Üçgeni'ndeki bir adada geçen tropik harita hangisidir?", "Breeze", "Icebox", "Pearl", "Lotus",
+    "Breeze'in geniş açık alanları uzun mesafeli çatışmalara elverişlidir.", "Haritalar"],
+  ["val", 2, "Venedik'te, gökyüzüne yükselmiş bir şehirde geçen harita hangisidir?", "Ascent", "Split", "Haven", "Bind",
+    "Ascent'te A ve B bölgelerindeki dev kapılar kapatılabilir.", "Haritalar"],
 
   ["val", 3, "Radiant'ları ve Radianite'ı ortaya çıkaran gizemli küresel olayın adı nedir?", "First Light", "Omega Olayı", "Radiant Şafağı", "Büyük Kırılma",
-    "First Light'ın neden yaşandığı, hikâyenin en büyük gizemlerinden biridir."],
-  ["val", 3, "Viper'ın gerçek adı nedir?", "Sabine Callas", "Klara Böhringer", "Elena Volkov", "Mara Delacroix",
-    "Viper bir Radiant değildir; gücünü kendi geliştirdiği kimyasallardan alır."],
-  ["val", 3, "Kendi icatlarıyla savaşan dâhi Killjoy hangi ülkedendir?", "Almanya", "Avusturya", "İsviçre", "Hollanda",
-    "Killjoy'un gerçek adı Klara Böhringer'dir."],
-  ["val", 3, "Maskesinin ardında kimliğini gizleyen bilgi simsarı Cypher hangi ülkedendir?", "Fas", "Mısır", "Tunus", "Lübnan",
-    "Cypher, Protokol'e katılmadan önce sırları satan bir casustu."],
-  ["val", 3, "Patlayıcı tutkunu Raze hangi ülkedendir?", "Brezilya", "Portekiz", "Arjantin", "Kolombiya",
-    "Raze'in gerçek adı Tayane Alves'tir."],
-  ["val", 3, "Filipinli Neon, hızını ve elektrik saldırılarını nereden alır?", "Kendi vücudundaki biyoelektrikten", "Kingdom'ın zırhından", "KAY/O'dan aldığı parçalardan", "Bir Radianite tabancasından",
-    "Neon'un tam adı Tala Nicole Dimaapi Valdez'dir."],
-  ["val", 3, "Kozmik enerjiyi kontrol eden Astra hangi ülkedendir?", "Gana", "Nijerya", "Kenya", "Senegal",
-    "Astra, sahayı “astral formuyla” yukarıdan yönetebilen bir Radiant'tır."],
-  ["val", 3, "Oyunun çıkışında yayınlanan, ajanların Spike'ı geri almaya çalıştığı sinematiğin adı nedir?", "Retake", "Duality", "First Strike", "Kingdom Falls",
-    "“Duality” ise Ayna Dünya'yı ortaya çıkaran 2021 sinematiğidir."],
-  ["val", 3, "Phoenix'in gerçek adı nedir?", "Jamie Adeyemi", "Liam Byrne", "Erik Torsten", "Sasha Novikov",
-    "Liam Byrne Brimstone'dur, Erik Torsten Breach'tir, Sasha Novikov ise Sova'dır."],
-  ["val", 3, "İskoç ajan Clove'u diğer ajanlardan ayıran en büyük özellik nedir?", "Öldükten sonra bile savaşmaya devam edebilmesi", "Bir robot olması", "Omega Dünya'dan gelmesi", "Zamanı durdurabilmesi",
-    "Clove'un ultisi, onu ölümden kısa süreliğine geri getirir."],
-  ["val", 3, "Nanotel ağlarıyla rakiplerini hapseden Deadlock hangi ülkedendir?", "Norveç", "İsveç", "Finlandiya", "İzlanda",
-    "Deadlock'ın ultisi Annihilation, rakibini nanoteller içine sarıp sürükler."],
-  ["val", 3, "Kendi tasarladığı silahlarla savaşan şık ajan Chamber hangi ülkedendir?", "Fransa", "İtalya", "Belçika", "İspanya",
-    "Chamber, Protokol'ün silah tasarımcısı olarak da çalışır."],
+    "First Light'ın neden yaşandığı, hikâyenin en büyük gizemlerinden biridir.", "Valorant hikâyesi"],
   ["val", 3, "Omega Dünya ajanları Alfa Dünya'ya neyi ele geçirmek için saldırır?", "Radianite'ı", "Brimstone'u", "Kingdom'ın merkezini", "KAY/O'yu",
-    "Bu çatışma, iki Dünya arasındaki savaşın temelini oluşturur."],
+    "Bu çatışma, iki Dünya arasındaki savaşın temelini oluşturur.", "Ayna Dünya"],
+  ["val", 3, "Oyunun çıkışında yayınlanan, ajanların Spike'ı geri almaya çalıştığı sinematiğin adı nedir?", "Retake", "Duality", "First Strike", "Kingdom Falls",
+    "“Duality” ise Ayna Dünya'yı ortaya çıkaran 2021 sinematiğidir.", "Valorant hikâyesi"],
+  ["val", 3, "Viper'ın gerçek adı nedir?", "Sabine Callas", "Klara Böhringer", "Elena Volkov", "Mara Delacroix",
+    "Viper bir Radiant değildir; gücünü kendi geliştirdiği kimyasallardan alır.", "Ajanlar"],
+  ["val", 3, "Phoenix'in gerçek adı nedir?", "Jamie Adeyemi", "Liam Byrne", "Erik Torsten", "Daniel Okafor",
+    "Liam Byrne Brimstone'un, Erik Torsten ise Breach'in gerçek adıdır.", "Ajanlar"],
+  ["val", 3, "Omen'in hikâyesindeki en büyük gizem nedir?", "Kim olduğunu ve geçmişini hatırlamaması", "Omega Dünya'dan gelmiş olması", "Kingdom'ın kurucusu olması", "Aslında bir robot olması",
+    "Omen, gölgeler arasında ışınlanabilen ve kendi geçmişinin izini süren bir Radiant'tır.", "Ajanlar"],
+  ["val", 3, "Maskesinin ardında kimliğini gizleyen bilgi simsarı Cypher hangi ülkedendir?", "Fas", "Mısır", "Tunus", "Lübnan",
+    "Cypher, Protokol'e katılmadan önce sırları satan bir casustu.", "Ajanlar"],
+  ["val", 3, "Kozmik enerjiyi kontrol eden Astra hangi ülkedendir?", "Gana", "Nijerya", "Kenya", "Senegal",
+    "Astra, sahayı “astral formuyla” yukarıdan yönetebilen bir Radiant'tır.", "Ajanlar"],
+  ["val", 3, "Filipinli Neon, hızını ve elektrik saldırılarını nereden alır?", "Kendi vücudundaki biyoelektrikten", "Kingdom'ın zırhından", "KAY/O'dan aldığı parçalardan", "Bir Radianite tabancasından",
+    "Neon'un tam adı Tala Nicole Dimaapi Valdez'dir.", "Ajanlar"],
+  ["val", 3, "İskoç ajan Clove'u diğer ajanlardan ayıran en büyük özellik nedir?", "Öldükten sonra bile savaşmaya devam edebilmesi", "Bir robot olması", "Omega Dünya'dan gelmesi", "Zamanı durdurabilmesi",
+    "Clove'un ultisi, onu ölümden kısa süreliğine geri getirir.", "Ajanlar"],
+  ["val", 3, "Şık giyimli Fransız ajan Chamber, Protokol'e katılmadan önce ne iş yapıyordu?", "Silah tasarımcılığı", "Moda tasarımcılığı", "Doktorluk", "Pilotluk",
+    "Chamber, savaş alanında kendi tasarladığı Headhunter ve Tour De Force silahlarını kullanır.", "Ajanlar"],
+  ["val", 3, "Çinli ajan Iso, Protokol'e katılmadan önce ne iş yapıyordu?", "Kiralık tetikçilik", "Kingdom mühendisliği", "Polislik", "Sokak sanatçılığı",
+    "Iso'nun ultisi Kill Contract, rakibini başka bir boyutta bire bir düelloya çeker.", "Ajanlar"],
+  ["val", 3, "Gekko'nun yaratıkları gibi Radivore adı verilen canlıların ortak özelliği nedir?", "Radianite'la beslenip onunla var olmaları", "Kâbuslardan doğmaları", "Omega Dünya'dan gelmeleri", "Kingdom'ın laboratuvarında üretilmeleri",
+    "Gekko, bu küçük yaratıklarla Los Angeles sokaklarında büyümüş bir ajandır.", "Ajanlar"],
+  ["val", 3, "Ortasından ikiye bölünmüş bir Kingdom tesisinde, Santa Fe yakınlarında geçen harita hangisidir?", "Fracture", "Bind", "Sunset", "Haven",
+    "Tesis, bir Radianite deneyinin yarattığı yarıkla ikiye bölünmüştür.", "Haritalar"],
+  ["val", 3, "Pearl haritası hangi şehrin su altında kalmış Omega Dünya versiyonunda geçer?", "Lizbon", "Porto", "Barselona", "Atina",
+    "Pearl, Omega Dünya'da geçen ilk haritalardan biridir.", "Haritalar"],
+  ["val", 3, "Bir manastırda geçen ve üç Spike bölgesiyle bilinen Haven haritası hangi ülkededir?", "Bhutan", "Nepal", "Hindistan", "Moğolistan",
+    "Haven, Bhutan'ın başkenti Thimphu'da geçer.", "Haritalar"],
+  ["val", 3, "Hindistan'ın Batı Ghat dağlarında, kayıp bir tapınakta geçen harita hangisidir?", "Lotus", "Haven", "Bind", "Pearl",
+    "Lotus'un dönen taş kapıları, haritanın en dikkat çekici parçasıdır.", "Haritalar"],
 
-  /* ---------- The Witcher 3: Wild Hunt ---------- */
+  /* =================== The Witcher 3 =================== */
   ["witcher", 1, "Oyunun başında Geralt kimin izini sürerek Beyaz Bahçe'ye (White Orchard) gelir?", "Yennefer", "Ciri", "Triss", "Dandelion",
-    "Yennefer'in izi Geralt'ı sonunda Nilfgaard İmparatoru Emhyr'in sarayına götürür."],
+    "Yennefer'in izi Geralt'ı sonunda Nilfgaard İmparatoru Emhyr'in sarayına götürür.", "Ana hikâye"],
   ["witcher", 1, "Oyunun ana hikâyesinde Geralt kimi bulmaya çalışır?", "Ciri", "Triss", "Dandelion", "Vesemir",
-    "Geralt, Ciri'yi peşindeki düşmanlardan önce bulmak zorundadır."],
-  ["witcher", 1, "Ciri'yi kovalayan hayalet süvari ordusunun adı nedir?", "Vahşi Av (Wild Hunt)", "Ebedi Ateş Şövalyeleri", "Nilfgaard Ordusu", "Kızıl Muhafızlar",
-    "Vahşi Av aslında başka bir dünyadan gelen Aen Elle elflerinden oluşur."],
+    "Geralt, Ciri'yi peşindeki düşmanlardan önce bulmak zorundadır.", "Ana hikâye"],
+  ["witcher", 1, "Ciri'yi kovalayan hayalet süvari ordusunun adı nedir?", "Vahşi Av (Wild Hunt)", "Ebedi Ateş Şövalyeleri", "Nilfgaard Ordusu", "Mavi Çizgiler",
+    "Vahşi Av aslında başka bir dünyadan gelen Aen Elle elflerinden oluşur.", "Ana hikâye"],
   ["witcher", 1, "Ciri, Geralt'ın nesi olur?", "Evlatlık kızı", "Kız kardeşi", "Kuzeni", "Eşi",
-    "Ciri, Kaer Morhen'de witcher'lar tarafından eğitildi; bu yüzden kılıçta çok yeteneklidir."],
+    "Ciri, Kaer Morhen'de witcher'lar tarafından eğitildi; bu yüzden kılıçta çok yeteneklidir.", "Ana hikâye"],
   ["witcher", 1, "Geralt'ın Novigrad'da kaybolan ozan dostu kimdir?", "Dandelion", "Zoltan", "Lambert", "Vesemir",
-    "Dandelion'ın orijinal Lehçe adı Jaskier'dir."],
+    "Dandelion'ın orijinal Lehçe adı Jaskier'dir.", "Novigrad"],
   ["witcher", 1, "Witcher'ların eğitildiği, Geralt'ın Vesemir'le buluştuğu dağ kalesi neresidir?", "Kaer Morhen", "Novigrad", "Kaer Trolde", "Oxenfurt",
-    "Oyunun girişindeki rüya sahnesi de Kaer Morhen'de, küçük Ciri'nin eğitimiyle geçer."],
-  ["witcher", 1, "Geralt sahip olduğu her ata hangi adı verir?", "Roach", "Shadowfax", "Epona", "Agro",
-    "Bu isim, Lehçe orijinalinde bir balık türü olan “Płotka”dır."],
+    "Oyunun girişindeki rüya sahnesi de Kaer Morhen'de, küçük Ciri'nin eğitimiyle geçer.", "Kaer Morhen"],
+  ["witcher", 1, "Geralt sahip olduğu her ata hangi adı verir?", "Roach", "Kelpie", "Pegasus", "Scorpion",
+    "Kelpie Ciri'nin, Scorpion ise Eskel'in atıdır.", "Witcher dünyası"],
+  ["witcher", 1, "Geralt'ın saçlarının bembeyaz olmasının sebebi nedir?", "Fazladan maruz kaldığı witcher mutasyonları", "Bir cadının laneti", "Yaşlılık", "Elf kanı taşıması",
+    "Geralt, diğer witcher'ların dayanamadığı ek deneylerden sağ çıktı ve saçları beyazladı.", "Witcher dünyası"],
+  ["witcher", 1, "Kuzey Krallıkları'nı istila eden güneyli imparatorluk hangisidir?", "Nilfgaard", "Redania", "Temeria", "Kaedwen",
+    "Oyunun başında Nilfgaard imparatoru, Geralt'ı sarayına çağırır.", "Ana hikâye"],
+  ["witcher", 1, "Geralt'ın yıllardır dost olduğu, Novigrad'da da yardımına koşan cüce kimdir?", "Zoltan Chivay", "Yarpen Zigrin", "Brokk", "Durin",
+    "Zoltan, Dandelion'ı ararken Geralt'a Novigrad'da yardım eder.", "Novigrad"],
 
   ["witcher", 2, "Velen'de, kayıp karısı ve kızını bulma karşılığında Geralt'a Ciri hakkında bilgi veren lord kimdir?", "Kanlı Baron", "Dijkstra", "Crach an Craite", "Whoreson Junior",
-    "Baron'un karısı Anna ve kızı Tamara, onun içkisinden ve şiddetinden kaçmıştı."],
+    "Baron'un karısı Anna ve kızı Tamara, onun içkisinden ve şiddetinden kaçmıştı.", "Velen"],
   ["witcher", 2, "Kanlı Baron'un karısı Anna, Velen'in hangi korkunç varlıklarının elindedir?", "Ormanın Hanımları (Crones)", "Vahşi Av", "Ebedi Ateş rahipleri", "Novigrad haydutları",
-    "Crookback Bataklığı'nın üç cadısı Weavess, Brewess ve Whispess'tir."],
+    "Crookback Bataklığı'nın üç cadısı Weavess, Brewess ve Whispess'tir.", "Velen"],
+  ["witcher", 2, "Velen'de saklanan ve Geralt'tan yardım isteyen sarışın büyücü kimdir?", "Keira Metz", "Triss Merigold", "Philippa Eilhart", "Fringilla Vigo",
+    "Keira'nın hikâyesi, Kaer Morhen'e Lambert'in yanına gitmesiyle bitebilir.", "Velen"],
   ["witcher", 2, "Novigrad'da büyücüleri cadı avcılarından kaçırmaya çalışan kızıl saçlı büyücü kimdir?", "Triss Merigold", "Yennefer", "Keira Metz", "Philippa Eilhart",
-    "Triss'in bu görevi, Geralt'la deniz feneri başında önemli bir vedalaşmaya kadar uzanır."],
+    "Triss'in bu görevi, Geralt'la deniz feneri başında önemli bir vedalaşmaya kadar uzanır.", "Novigrad"],
+  ["witcher", 2, "Novigrad'da büyücülere düşmanlığıyla cadı avlarını körükleyen Redania kralı kimdir?", "Radovid V", "Foltest", "Henselt", "Emhyr var Emreis",
+    "Radovid, Nilfgaard'a karşı savaşan Kuzey'in en güçlü kralıdır.", "Novigrad"],
   ["witcher", 2, "Novigrad'da kendini “Sigi Reuven” olarak tanıtan suç patronu aslında kimdir?", "Sigismund Dijkstra", "Whoreson Junior", "Francis Bedlam", "Carlo Varese",
-    "Dijkstra, bir zamanlar Redania'nın casus şefiydi."],
-  ["witcher", 2, "Skellige'de Geralt'ın Ciri'nin izini sürerken yardımını aldığı An Craite klanının lideri kimdir?", "Crach an Craite", "Kral Bran", "Hjalmar", "Svanrige",
-    "Crach'ın çocukları Cerys ve Hjalmar, Skellige tahtı için yarışır."],
+    "Dijkstra, bir zamanlar Redania'nın casus şefiydi.", "Novigrad"],
+  ["witcher", 2, "Novigrad'da bir seri katilin saldırısına uğrayan, Dandelion'ın sevgilisi ozan kimdir?", "Priscilla", "Shani", "Keira", "Cerys",
+    "Priscilla'nın oyunda seslendirdiği şarkının adı “The Wolven Storm”dur.", "Novigrad"],
+  ["witcher", 2, "Skellige'de Geralt'ın Ciri'nin izini sürerken yardımını aldığı An Craite klanının lideri kimdir?", "Crach an Craite", "Kral Bran", "Svanrige", "Hjalmar",
+    "Crach, Skellige'nin en saygın jarl'larından biridir.", "Skellige"],
+  ["witcher", 2, "Skellige'de Kral Bran'ın ölümünden sonra adaları ne beklemektedir?", "Yeni hükümdarın seçilmesi", "Nilfgaard işgali", "Bir veba salgını", "Vahşi Av'la barış antlaşması",
+    "Seçimin sonucu, Geralt'ın Cerys'e mi Hjalmar'a mı yardım ettiğine göre değişir.", "Skellige"],
+  ["witcher", 2, "Kaer Morhen'de Geralt'la birlikte yaşayan diğer iki Kurt Okulu witcher'ı kimlerdir?", "Eskel ve Lambert", "Letho ve Serrit", "Coën ve Gaetan", "Ivar ve Brehen",
+    "Lambert, alaycı tavrıyla Kaer Morhen'in en asi witcher'ıdır.", "Kaer Morhen"],
   ["witcher", 2, "Kaer Morhen'de lanetini kırmaya çalıştığın tuhaf ve çirkin yaratık Uma aslında kimdir?", "Avallac'h", "Eredin", "Emhyr", "Dettlaff",
-    "Lanet, Otlar Sınavı'na benzeyen tehlikeli bir ritüelle kırılır."],
+    "Lanet, Otlar Sınavı'na benzeyen tehlikeli bir ritüelle kırılır.", "Kaer Morhen"],
+  ["witcher", 2, "Avallac'h'ın Ciri'yle ilişkisi nedir?", "Onun elf öğretmenidir", "Babasıdır", "Nişanlısıdır", "Kardeşidir",
+    "Avallac'h, elfler arasında “Bilge” (Knower) unvanıyla tanınır.", "Ana hikâye"],
   ["witcher", 2, "Geralt, Ciri'yi sonunda hangi adada derin bir uykudayken bulur?", "Sis Adası", "Undvik", "Hindarsfjall", "Ard Skellig",
-    "Ciri, adadaki küçük bir kulübede büyülü bir uykuya dalmış hâldedir."],
+    "Ciri, adadaki küçük bir kulübede büyülü bir uykuya dalmış hâldedir.", "Ana hikâye"],
   ["witcher", 2, "Vahşi Av, Ciri'nin neyinin peşindedir?", "Kadim Kan'ının (Elder Blood) gücü", "Kılıcı Zireael", "Witcher madalyonu", "Nilfgaard tahtı",
-    "Vahşi Av, kendi dünyalarını yutan Beyaz Ayaz'dan (White Frost) kaçmak için Ciri'nin gücüne ihtiyaç duyar."],
+    "Vahşi Av, kendi dünyalarını yutan Beyaz Ayaz'dan (White Frost) kaçmak için Ciri'nin gücüne ihtiyaç duyar.", "Ana hikâye"],
   ["witcher", 2, "Kaer Morhen Savaşı'nda Ciri'yi korurken hayatını kaybeden yaşlı witcher kimdir?", "Vesemir", "Eskel", "Lambert", "Letho",
-    "Ciri'nin bu kayıp karşısındaki öfkesi, gücünün kontrolden çıktığı bir ana dönüşür."],
+    "Ciri'nin bu kayıp karşısındaki öfkesi, gücünün kontrolden çıktığı bir ana dönüşür.", "Kaer Morhen"],
+  ["witcher", 2, "Elflerin Geralt'a verdiği, “Beyaz Kurt” anlamına gelen ad nedir?", "Gwynbleidd", "Zireael", "Aen Elle", "Vatt'ghern",
+    "Ad, hem Geralt'ın beyaz saçlarına hem de Kurt Okulu'na gönderme yapar.", "Witcher dünyası"],
+  ["witcher", 2, "Yennefer'in tam adı “Yennefer of …”. Boşluğa hangi şehir gelir?", "Vengerberg", "Cintra", "Oxenfurt", "Maribor",
+    "Vengerberg, Aedirn krallığının başkentidir.", "Witcher dünyası"],
   ["witcher", 2, "Hearts of Stone'da Gaunter O'Dimm, Geralt'tan ölümsüz bir adamın dileklerini yerine getirmesini ister. Bu adam kimdir?", "Olgierd von Everec", "Dettlaff", "Emiel Regis", "Phillip Strenger",
-    "Olgierd, O'Dimm'le yaptığı anlaşma yüzünden taştan bir kalbe sahiptir."],
+    "Olgierd, O'Dimm'le yaptığı anlaşma yüzünden taştan bir kalbe sahiptir.", "Hearts of Stone"],
+  ["witcher", 2, "Hearts of Stone'da Geralt'ın yeniden karşılaştığı, Oxenfurt'tan eski dostu doktor kimdir?", "Shani", "Keira", "Triss", "Priscilla",
+    "Geralt, Vlodimir'in ruhunu taşırken Shani'yle birlikte bir düğüne katılır.", "Hearts of Stone"],
   ["witcher", 2, "Blood and Wine'da Toussaint'te insanları vahşice öldüren “Beauclair Canavarı” aslında kimdir?", "Dettlaff", "Regis", "Syanna", "Orianna",
-    "Dettlaff, sevdiği kadının şantajıyla bu cinayetlere sürüklenmişti."],
+    "Dettlaff, sevdiği kadının şantajıyla bu cinayetlere sürüklenmişti.", "Blood and Wine"],
   ["witcher", 2, "Blood and Wine'da Geralt'a hediye edilen bağ evinin adı nedir?", "Corvo Bianco", "Belgaard", "Coronata", "Vermentino",
-    "Belgaard, Coronata ve Vermentino ise Toussaint'in ünlü şarap bağlarıdır."],
+    "Belgaard, Coronata ve Vermentino ise Toussaint'in ünlü şarap bağlarıdır.", "Blood and Wine"],
+  ["witcher", 2, "Blood and Wine'daki “Bin Masal Diyarı”nda Geralt kimlerle karşılaşır?", "Masal kahramanlarıyla", "Vahşi Av süvarileriyle", "Novigrad haydutlarıyla", "Skellige savaşçılarıyla",
+    "Diyar, düşes kardeşler çocukken onlar için yaratılmış büyülü bir oyun alanıydı.", "Blood and Wine"],
 
   ["witcher", 3, "Kanlı Baron'un gerçek adı nedir?", "Phillip Strenger", "Olgierd von Everec", "Vernon Roche", "Sigismund Dijkstra",
-    "Baron'un Velen'deki görev zinciri, RPG tarihinin en iyilerinden biri olarak anılır."],
+    "Baron'un Velen'deki görev zinciri, RPG tarihinin en iyilerinden biri olarak anılır.", "Velen"],
   ["witcher", 3, "Babasından kaçtıktan sonra Oxenfurt'ta Ebedi Ateş tarikatına katılan, Kanlı Baron'un kızı kimdir?", "Tamara", "Anna", "Priscilla", "Cerys",
-    "Tamara'nın babasına olan öfkesi, görev zincirinin sonunu da etkiler."],
+    "Tamara'nın babasına olan öfkesi, görev zincirinin sonunu da etkiler.", "Velen"],
+  ["witcher", 3, "Kanlı Baron'un hikâyesinde, Anna'nın kaybettiği bebeğin dönüştüğü yaratık nedir?", "Botchling", "Drowner", "Nekker", "Ghoul",
+    "Geralt, botchling'i koruyucu bir ruh olan lubberkin'e dönüştürmeyi deneyebilir.", "Velen"],
   ["witcher", 3, "Geralt, Vahşi Av generali Imlerith'le Crones'un cadı bayramının yapıldığı hangi yerde hesaplaşır?", "Kel Dağ (Bald Mountain)", "Kaer Morhen", "Undvik", "Novigrad limanı",
-    "Kel Dağ, Velen'de cadıların toplandığı lanetli bir yerdir."],
-  ["witcher", 3, "Vahşi Av'ın dünyalar arasında yol alan hayalet gemisinin adı nedir?", "Naglfar", "Jormungandr", "Kraken", "Sea Serpent",
-    "Vahşi Av'la son büyük savaş, Naglfar'ın Skellige'ye gelişiyle başlar."],
-  ["witcher", 3, "Geralt'ın geçmişte bir haydut çetesini öldürdüğü için aldığı lakap hangisidir?", "Blaviken Kasabı", "Beyaz Kurt", "Kurt Okulu'nun Gölgesi", "Gümüş Kılıç",
-    "Bu olay, Sapkowski'nin ilk Witcher öykülerinde anlatılır."],
-  ["witcher", 3, "Geralt'a göre Yennefer'in kokusu neyin kokusudur?", "Leylak ve bektaşi üzümü", "Gül ve tarçın", "Yasemin ve misk", "Lavanta ve bal",
-    "Bu ayrıntı Sapkowski'nin kitaplarından gelir ve oyunda da anılır."],
-  ["witcher", 3, "Ciri'nin biyolojik babası olan Nilfgaard imparatoru kimdir?", "Emhyr var Emreis", "Radovid V", "Foltest", "Henselt",
-    "Emhyr, gençliğinde lanetli “Kirpi Adam” Duny olarak Ciri'nin annesi Pavetta ile evlenmişti."],
-  ["witcher", 3, "Blood and Wine'da Dettlaff'ı kullanan, Toussaint düşesinin ablası kimdir?", "Syanna", "Anna Henrietta", "Orianna", "Fringilla Vigo",
-    "Syanna, Dettlaff'a kendini “Rhena” adıyla tanıtmıştı."],
-  ["witcher", 3, "Eski dost Regis, Blood and Wine'da nasıl hayatta olarak karşına çıkar?", "Dettlaff onu yeniden canlandırmıştır", "Aslında hiç ölmemiş, ölmüş taklidi yapmıştır", "Yennefer'in büyüsüyle dirilmiştir", "Vahşi Av onu geri getirmiştir",
-    "Bu yüzden Regis, Dettlaff'a büyük bir minnet borçludur."],
-  ["witcher", 3, "Hearts of Stone'da Olgierd'in, anlaşmasının bedeli olarak kaybettiği eşinin adı nedir?", "Iris", "Shani", "Anna", "Keira",
-    "Geralt, Iris'in anılarını terk edilmiş von Everec malikânesindeki bir tablonun içinde keşfeder."],
+    "Kel Dağ, Velen'de cadıların toplandığı lanetli bir yerdir.", "Velen"],
+  ["witcher", 3, "Dandelion'ın Novigrad'da işlettiği kabarenin adı nedir?", "Chameleon", "Kingfisher", "Passiflora", "Golden Sturgeon",
+    "Kingfisher Novigrad'ın ünlü hanı, Passiflora ise şehrin en lüks genelevidir.", "Novigrad"],
+  ["witcher", 3, "Novigrad'ın yeraltı dünyasını yöneten Büyük Dörtlü'den, “Dilenciler Kralı” olarak bilinen kimdir?", "Francis Bedlam", "Whoreson Junior", "Carlo Varese", "Sigi Reuven",
+    "Carlo Varese, Novigrad'da “Cleaver” (Satır) adıyla bilinen bir cüce suç patronudur.", "Novigrad"],
+  ["witcher", 3, "Novigrad'ın acımasız suç patronu Whoreson Junior kimin oğludur?", "Hierarch Hemmelfart", "Kral Radovid", "Sigi Reuven", "Kanlı Baron",
+    "Whoreson Junior, Ciri'nin izini sürerken Geralt'ın karşısına çıkar.", "Novigrad"],
   ["witcher", 3, "Kral Radovid'e karşı suikast planında Vernon Roche ve Thaler'le iş birliği yapan eski casus şefi kimdir?", "Sigismund Dijkstra", "Philippa Eilhart", "Emhyr var Emreis", "Whoreson Junior",
-    "Bu görev zincirinin adı “Reason of State”tir (Devlet Aklı)."],
+    "Bu görev zincirinin adı “Reason of State”tir (Devlet Aklı).", "Novigrad"],
+  ["witcher", 3, "Skellige'de Ciri'ye yardım ettiği için köyünden dışlanan genç savaşçı kimdir?", "Skjall", "Hjalmar", "Svanrige", "Lugos",
+    "Skjall'ın hikâyesi, Ciri'nin Skellige'deki izleri sürülürken ortaya çıkar.", "Skellige"],
+  ["witcher", 3, "Crach an Craite'in tahta aday olabilen akıllı ve soğukkanlı kızı kimdir?", "Cerys", "Birna Bran", "Keira Metz", "Yrsa",
+    "Cerys, kardeşi Hjalmar'la Skellige tahtı için yarışır.", "Skellige"],
+  ["witcher", 3, "Vahşi Av'ın dünyalar arasında yol bulmasını sağlayan büyücü general kimdir?", "Caranthir", "Imlerith", "Eredin", "Avallac'h",
+    "Imlerith ise Vahşi Av'ın en kaba kuvvetli generalidir.", "Ana hikâye"],
+  ["witcher", 3, "Vahşi Av'ın dünyalar arasında yol alan hayalet gemisinin adı nedir?", "Naglfar", "Jormungandr", "Kraken", "Sea Serpent",
+    "Vahşi Av'la son büyük savaş, Naglfar'ın Skellige'ye gelişiyle başlar.", "Ana hikâye"],
+  ["witcher", 3, "Ciri'nin biyolojik babası olan Nilfgaard imparatoru kimdir?", "Emhyr var Emreis", "Radovid V", "Foltest", "Henselt",
+    "Emhyr, gençliğinde lanetli “Kirpi Adam” Duny olarak Ciri'nin annesi Pavetta ile evlenmişti.", "Ana hikâye"],
   ["witcher", 3, "Oyunun sonunda Ciri'nin İmparatoriçe olabilmesi için Geralt'ın ne yapmış olması gerekir?", "Ciri'yi babası Emhyr'le görüşmeye götürmesi", "Triss'le birlikte Kovir'e gitmesi", "Radovid'i suikastten koruması", "Avallac'h'la anlaşma yapması",
-    "Oyunun üç ana sonu vardır: İmparatoriçe Ciri, witcher Ciri ve Ciri'nin kaybolduğu son."],
+    "Oyunun üç ana sonu vardır: İmparatoriçe Ciri, witcher Ciri ve Ciri'nin kaybolduğu son.", "Ana hikâye"],
+  ["witcher", 3, "Büyücüler Locası'nın entrikacı üyesi Philippa Eilhart hangi hayvana dönüşebilir?", "Baykuş", "Kurt", "Kuzgun", "Kedi",
+    "Philippa, oyunda Radovid'e karşı kendi planlarını yürütür.", "Ana hikâye"],
   ["witcher", 3, "Ciri'nin taşıdığı Kadim Kan hangi efsanevi elften gelir?", "Lara Dorren", "Ithlinne", "Francesca Findabair", "Ida Emean",
-    "Lara Dorren aep Shiadhal, efsanevi güçte bir elf büyücüsüydü."],
+    "Lara Dorren aep Shiadhal, efsanevi güçte bir elf büyücüsüydü.", "Witcher dünyası"],
   ["witcher", 3, "Ciri'nin Kadim Dil'de “Kırlangıç” anlamına gelen adı nedir?", "Zireael", "Gwynbleidd", "Aen Elle", "Vatt'ghern",
-    "Gwynbleidd ise “Beyaz Kurt” demektir ve elflerin Geralt'a verdiği isimdir."],
+    "Ciri'nin kılıcı da Zireael adını taşır.", "Witcher dünyası"],
+  ["witcher", 3, "Geralt ile Yennefer'in kaderini birbirine bağlayan efsanevi varlık hangisidir?", "Bir cin (djinn)", "Bir ejderha", "Bir tek boynuzlu at", "Bir kurt adam",
+    "Geralt'ın cinden dilediği son dilek, ikisini sonsuza dek birbirine bağladı.", "Kitaplar ve geçmiş"],
+  ["witcher", 3, "Geralt'a göre Yennefer'in kokusu neyin kokusudur?", "Leylak ve bektaşi üzümü", "Gül ve tarçın", "Yasemin ve misk", "Lavanta ve bal",
+    "Bu ayrıntı Sapkowski'nin kitaplarından gelir ve oyunda da anılır.", "Kitaplar ve geçmiş"],
+  ["witcher", 3, "Geralt'ın geçmişte bir haydut çetesini öldürdüğü için aldığı lakap hangisidir?", "Blaviken Kasabı", "Beyaz Kurt", "Kurt Okulu'nun Gölgesi", "Gümüş Kılıç",
+    "Bu olay, Sapkowski'nin ilk Witcher öykülerinde anlatılır.", "Kitaplar ve geçmiş"],
+  ["witcher", 3, "Geralt ile Yennefer'in ortak bir anısı yüzünden oyunda da karşına çıkan dolmuş hayvan hangisidir?", "Tek boynuzlu at", "Ayı", "Kurt", "Geyik",
+    "Bu küçük ayrıntı, ikilinin romantik geçmişine yapılmış esprili bir göndermedir.", "Kitaplar ve geçmiş"],
+  ["witcher", 3, "Hearts of Stone'da Olgierd'in, anlaşmasının bedeli olarak kaybettiği eşinin adı nedir?", "Iris", "Shani", "Anna", "Keira",
+    "Geralt, Iris'in anılarını terk edilmiş von Everec malikânesindeki bir tablonun içinde keşfeder.", "Hearts of Stone"],
+  ["witcher", 3, "Hearts of Stone'da Olgierd'in son dileği, Iris'e bir zamanlar hediye ettiği neyi geri getirmektir?", "Bir gül", "Bir kolye", "Bir yüzük", "Bir tablo",
+    "Gülü almak için Geralt, Iris'in anılarla dolu dünyasına girer.", "Hearts of Stone"],
+  ["witcher", 3, "Hearts of Stone'da Geralt'ın bir soygun ekibi kurduğu dilekte hedef hangi ailenin müzayede evidir?", "Borsodi", "Strenger", "von Everec", "Hemmelfart",
+    "Bu görevin adı “Open Sesame!”dir.", "Hearts of Stone"],
+  ["witcher", 3, "Blood and Wine'da Dettlaff'ı kullanan, Toussaint düşesinin ablası kimdir?", "Syanna", "Anna Henrietta", "Orianna", "Fringilla Vigo",
+    "Syanna, Dettlaff'a kendini “Rhena” adıyla tanıtmıştı.", "Blood and Wine"],
+  ["witcher", 3, "Eski dost Regis, Blood and Wine'da nasıl hayatta olarak karşına çıkar?", "Dettlaff onu yeniden canlandırmıştır", "Aslında hiç ölmemiş, ölmüş taklidi yapmıştır", "Yennefer'in büyüsüyle dirilmiştir", "Vahşi Av onu geri getirmiştir",
+    "Bu yüzden Regis, Dettlaff'a büyük bir minnet borçludur.", "Blood and Wine"],
+  ["witcher", 3, "Blood and Wine'daki şövalye turnuvasına Geralt hangi takma adla katılır?", "Ravix of Fourhorn", "Sir Gwynbleidd", "Vlodimir of Oxenfurt", "Lord Roach",
+    "Turnuva, Toussaint'in abartılı şövalyelik geleneklerini gözler önüne serer.", "Blood and Wine"],
+  ["witcher", 3, "Geralt'ın Toussaint'teki bağ evinin işlerini yürüten kâhya kimdir?", "Barnabas-Basil Foulty", "Damien de la Tour", "Palmerin", "Guillaume",
+    "Damien de la Tour ise Toussaint düşesinin muhafız komutanıdır.", "Blood and Wine"],
 
-  /* ---------- Crysis serisi ---------- */
+  /* =================== Crysis serisi =================== */
   ["crysis", 1, "Orijinal Crysis'te ABD özel kuvvetleri adalara hangi görevle gönderilir?", "Rehin alınan bir arkeolog ekibini kurtarmak", "Bir nükleer füzeyi imha etmek", "Düşen bir uzay gemisini bulmak", "Bir devlet başkanını korumak",
-    "Ekip, araştırmacıların rehin tutulduğu Lingshan Adaları'na paraşütle iner."],
-  ["crysis", 1, "Crysis serisinde insanlığı tehdit eden uzaylı ırk hangisidir?", "Ceph", "Covenant", "Combine", "Chimera",
-    "Ceph'ler, Dünya'da milyonlarca yıl boyunca uykuda kalmış kadim uzaylılardır."],
+    "Ekip, araştırmacıların rehin tutulduğu Lingshan Adaları'na paraşütle iner.", "Crysis"],
+  ["crysis", 1, "Crysis serisinde insanlığı tehdit eden uzaylı ırk hangisidir?", "Ceph", "Tentak", "Vorlak", "Nautiloid",
+    "Ceph'ler, Dünya'da milyonlarca yıl boyunca uykuda kalmış kadim uzaylılardır.", "Seri geneli"],
   ["crysis", 1, "Orijinal Crysis'in kahramanının çağrı adı (callsign) nedir?", "Nomad", "Prophet", "Psycho", "Alcatraz",
-    "Nomad'ın gerçek adı Jake Dunn'dır."],
-  ["crysis", 1, "Kahramanlara insanüstü güç ve görünmezlik veren zırhın adı nedir?", "Nanosuit", "Exo-Frame", "Mjolnir zırhı", "Power Armor",
-    "Nanosuit, giyenin zırhını güçlendirmesini, görünmez olmasını, hızlı koşmasını ve sert vurmasını sağlar."],
+    "Nomad'ın gerçek adı Jake Dunn'dır.", "Crysis"],
+  ["crysis", 1, "Kahramanlara insanüstü güç ve görünmezlik veren zırhın adı nedir?", "Nanosuit", "Exo-Frame", "BioShell", "Titan Zırhı",
+    "Nanosuit, giyenin zırhını güçlendirmesini, görünmez olmasını, hızlı koşmasını ve sert vurmasını sağlar.", "Seri geneli"],
   ["crysis", 1, "Crysis 2 hangi şehirde geçer?", "New York", "Londra", "Tokyo", "Los Angeles",
-    "Crysis 2, 2023'te Ceph saldırısı ve bir salgınla boğuşan Manhattan'da geçer."],
+    "Crysis 2, Ceph saldırısı ve bir salgınla boğuşan Manhattan'da geçer.", "Crysis 2"],
   ["crysis", 1, "Crysis 2'nin başında Alcatraz'a Nanosuit'ini veren ağır yaralı asker kimdir?", "Prophet", "Nomad", "Psycho", "Lockhart",
-    "Bu sahne, serinin en büyük sırlarından birinin başlangıcıdır."],
-  ["crysis", 1, "Orijinal Crysis'te adaları işgal eden ordu hangisidir?", "Kuzey Kore ordusu", "CELL", "Rus Spetsnaz", "Özel bir milis gücü",
-    "Kuzey Koreliler, dağın altındaki gizemli yapının gücünü ele geçirmek istiyordu."],
+    "Bu sahne, serinin en büyük sırlarından birinin başlangıcıdır.", "Crysis 2"],
+  ["crysis", 1, "Orijinal Crysis'te adaları işgal eden ordu hangisidir?", "Kuzey Kore ordusu", "CELL", "Çinli korsanlar", "Bir uyuşturucu karteli",
+    "Kuzey Koreliler, dağın altındaki gizemli yapının gücünü ele geçirmek istiyordu.", "Crysis"],
+  ["crysis", 1, "“Ceph” adı hangi hayvan grubuna gönderme yapar?", "Kafadanbacaklılar (ahtapot, kalamar)", "Sürüngenler", "Böcekler", "Kuşlar",
+    "Ceph'lerin vücutları ve gemileri, ahtapot ve kalamarları andıran dokunaçlarla doludur.", "Seri geneli"],
 
+  ["crysis", 2, "Orijinal Crysis'in hikâyesi hangi yılda geçer?", "2020", "2007", "2023", "2015",
+    "Crysis 2 2023'te, Crysis 3 ise 2047'de geçer.", "Crysis"],
+  ["crysis", 2, "Orijinal Crysis'in açılışında, Nomad'ın paraşütle atlayışı sırasında ne olur?", "Havada bir şeye çarpıp ekibinden ayrı düşer", "Paraşütü açılmaz ve denize düşer", "Kuzey Kore uçakları onu vurur", "Prophet onu yakalar",
+    "Nomad'a havada çarpan şeyin bir Ceph olduğu daha sonra anlaşılır.", "Crysis"],
   ["crysis", 2, "Orijinal Crysis'te dağın altındaki Ceph yapısı uyandığında adaya ne olur?", "Ada buzla kaplanıp donar", "Ada denize gömülür", "Adadaki volkan patlar", "Ada kum fırtınasına teslim olur",
-    "Ceph'ler soğukta gelişir; bu yüzden adayı dev bir buz küresinin içinde dondururlar."],
-  ["crysis", 2, "Orijinal Crysis'te Nomad'a eşlik eden, kazının başındaki bilim insanının kızı olan CIA ajanı kimdir?", "Helena Rosenthal", "Tara Strickland", "Claire Fontanelli", "Iris Byrne",
-    "Helena'nın babası Dr. Rosenthal, adadaki kazının başındaki arkeologdu."],
+    "Ceph'ler soğukta gelişir; bu yüzden adayı dev bir buz küresinin içinde dondururlar.", "Crysis"],
+  ["crysis", 2, "Orijinal Crysis'te Nomad'a eşlik eden, kazının başındaki bilim insanının kızı olan CIA ajanı kimdir?", "Helena Rosenthal", "Tara Strickland", "Claire Fontanelli", "Sarah Gould",
+    "Helena'nın babası Dr. Rosenthal, adadaki kazının başındaki arkeologdu.", "Crysis"],
   ["crysis", 2, "Orijinal Crysis'te Kuzey Kore kuvvetlerine komuta eden düşman komutan kimdir?", "General Kyong", "Dominic Lockhart", "Karl Ernst Rasch", "Jacob Hargreave",
-    "Kyong, uzaylı yapının gücünü Kuzey Kore için ele geçirmek istiyordu."],
-  ["crysis", 2, "Crysis 2'de New York'u kasıp kavuran, Ceph kaynaklı salgının adı nedir?", "Manhattan Virüsü", "Kızıl Veba", "Ceph Sporu", "Nano Hastalığı",
-    "Virüs, kurbanlarının bedenlerini çürüterek şehri karantinaya sokar."],
-  ["crysis", 2, "Crysis 2'de Alcatraz'a yardım eden, Prophet'in eski dostu olan bilim insanı kimdir?", "Nathan Gould", "Jacob Hargreave", "Dr. Rosenthal", "Karl Ernst Rasch",
-    "Gould aslında Prophet'le buluşmayı bekliyordu; karşısına ise Nanosuit içindeki Alcatraz çıktı."],
-  ["crysis", 2, "Crysis 2'de CELL, Alcatraz'ın peşine neden düşer?", "Onu Prophet sanır", "Onu bir Ceph casusu sanır", "Gould'u kaçırdığını düşünür", "Hargreave'i öldürdüğünü düşünür",
-    "Alcatraz oyun boyunca hiç konuşmaz; bu da yanlış anlamanın sürmesine yol açar."],
-  ["crysis", 2, "Crysis 2'nin sonunda Nanosuit'in içinde uyanan bilinç kendini hangi adla tanıtır?", "Prophet", "Nomad", "Alcatraz", "Psycho",
-    "Prophet'in bilinci, zırhın içinde yaşamaya devam etmişti."],
-  ["crysis", 2, "Crysis 3'te Liberty Dome'un içindeki New York, adları olan yedi bölgeye ayrılmıştır. Bu bölgelere ne denir?", "Yedi Harika (Seven Wonders)", "Yedi Kule", "Yedi Mühür", "Yedi Kapı",
-    "Kubbenin içinde şehir, aşırı büyümüş bir “kentsel yağmur ormanına” dönüşmüştür."],
-  ["crysis", 2, "Crysis 3'te Prophet'i CELL'in elinden kurtaran eski takım arkadaşı kimdir?", "Psycho", "Nomad", "Alcatraz", "Jester",
-    "CELL, Psycho'nun Nanosuit'ini zorla üzerinden sökmüştü."],
+    "Kyong, uzaylı yapının gücünü Kuzey Kore için ele geçirmek istiyordu.", "Crysis"],
   ["crysis", 2, "Crysis Warhead hangi karakterin gözünden anlatılır?", "Psycho", "Prophet", "Jester", "Aztec",
-    "Psycho, eski bir İngiliz SAS askeridir."],
+    "Psycho, eski bir İngiliz SAS askeridir.", "Crysis Warhead"],
+  ["crysis", 2, "Crysis 2'nin başında Alcatraz'ın birliği New York'a ulaşmaya çalışırken nerede saldırıya uğrar?", "Bir denizaltıda", "Bir helikopterde", "Bir trende", "Bir yolcu uçağında",
+    "Saldırıdan sağ kurtulan asker sayısı bir elin parmaklarını geçmez.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'de New York'u kasıp kavuran, Ceph kaynaklı salgının adı nedir?", "Manhattan Virüsü", "Kızıl Veba", "Gri Humma", "Nano Hastalığı",
+    "Virüs, kurbanlarının bedenlerini çürüterek şehri karantinaya sokar.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'de Alcatraz'a yardım eden, Prophet'in eski dostu olan bilim insanı kimdir?", "Nathan Gould", "Jacob Hargreave", "Dr. Rosenthal", "Karl Ernst Rasch",
+    "Gould aslında Prophet'le buluşmayı bekliyordu; karşısına ise Nanosuit içindeki Alcatraz çıktı.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'de CELL, Alcatraz'ın peşine neden düşer?", "Onu Prophet sanır", "Onu bir Ceph casusu sanır", "Gould'u kaçırdığını düşünür", "Hargreave'i öldürdüğünü düşünür",
+    "Alcatraz oyun boyunca hiç konuşmaz; bu da yanlış anlamanın sürmesine yol açar.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'de CELL, New York'ta resmi olarak hangi görevi üstlenmiştir?", "Karantinayı ve tahliyeyi yönetmek", "Şehri yeniden inşa etmek", "Prophet'i korumak", "Ceph'lerle barış görüşmek",
+    "CELL, Crynet Enforcement & Local Logistics'in kısaltmasıdır.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'de Alcatraz'ın Nanosuit'ini, öldürdüğü Ceph'lerden topladığı neyle geliştirir?", "Nano katalizörle", "Radyoaktif kristallerle", "Ceph kanıyla", "CELL çipleriyle",
+    "Bu, zırhın Ceph teknolojisiyle uyumlu olduğunun ilk büyük ipucudur.", "Crysis 2"],
+  ["crysis", 2, "Crysis 2'nin sonunda Nanosuit'in içinde uyanan bilinç kendini hangi adla tanıtır?", "Prophet", "Nomad", "Alcatraz", "Psycho",
+    "Prophet'in bilinci, zırhın içinde yaşamaya devam etmişti.", "Crysis 2"],
+  ["crysis", 2, "Crysis 3'te Liberty Dome'un içindeki New York, adları olan yedi bölgeye ayrılmıştır. Bu bölgelere ne denir?", "Yedi Harika (Seven Wonders)", "Yedi Kule", "Yedi Mühür", "Yedi Kapı",
+    "Kubbenin içinde şehir, aşırı büyümüş bir “kentsel yağmur ormanına” dönüşmüştür.", "Crysis 3"],
+  ["crysis", 2, "Crysis 3'te Prophet'i CELL'in elinden kurtaran eski takım arkadaşı kimdir?", "Psycho", "Nomad", "Alcatraz", "Jester",
+    "CELL, Psycho'nun Nanosuit'ini zorla üzerinden sökmüştü.", "Crysis 3"],
 
-  ["crysis", 3, "Crysis 3'te CELL'e karşı savaşan direnişin üyesi ve Psycho'nun sevgilisi kimdir?", "Claire Fontanelli", "Helena Rosenthal", "Tara Strickland", "Iris von Everec",
-    "Claire, Prophet'in Ceph'le olan tuhaf bağı yüzünden ona kolay kolay güvenmez."],
-  ["crysis", 3, "Crysis 3'te Prophet'in yok etmeye çalıştığı Ceph liderine ne ad verilir?", "Alpha Ceph", "Ceph Overlord", "Kovan Kraliçesi", "Usta (The Master)",
-    "Alpha Ceph, tüm Ceph ağını yöneten varlıktır."],
-  ["crysis", 3, "Prophet'in gerçek adı nedir?", "Laurence Barnes", "Jake Dunn", "Michael Sykes", "Nathan Gould",
-    "Jake Dunn Nomad'dır, Michael Sykes Psycho'dur, Nathan Gould ise Crysis 2'deki bilim insanıdır."],
-  ["crysis", 3, "Crysis 2'de Nanosuit'i yaratan, yüz yaşını aşmış ve yaşam destek ünitesinde hayatta kalan milyarder kimdir?", "Jacob Hargreave", "Karl Ernst Rasch", "Dominic Lockhart", "Nathan Gould",
-    "Hargreave, Ceph'lere karşı insanlığın silahı olarak Nanosuit'i tasarlamıştı."],
-  ["crysis", 3, "Crysis 2'de Alcatraz'ı ele geçirmek için büyük bir güç seferber eden CELL komutanı kimdir?", "Dominic Lockhart", "General Kyong", "Jacob Hargreave", "Karl Ernst Rasch",
-    "Lockhart, Nanosuit'i ne pahasına olursa olsun ele geçirmek ister."],
   ["crysis", 3, "Orijinal Crysis'te Nomad'ın takımından oyunun başında ilk ölen üye kimdir?", "Aztec", "Jester", "Psycho", "Prophet",
-    "Jester da ilerleyen bölümlerde Ceph'lerin kurbanı olur."],
+    "Jester da ilerleyen bölümlerde Ceph'lerin kurbanı olur.", "Crysis"],
   ["crysis", 3, "Orijinal Crysis'te takım lideri Prophet'in başına ne gelir?", "Ceph'ler tarafından kaçırılır", "Kuzey Koreliler tarafından idam edilir", "Adadan ilk kaçan kişi olur", "Nomad'a ihanet eder",
-    "Prophet, oyunun sonunda bir Ceph silahıyla geri döner ve adaya geri uçar."],
-  ["crysis", 3, "Crysis 2'nin sonunda Alcatraz, Ceph'leri yok etmek için neyi kullanır?", "Ceph'lerden geliştirilen biyolojik bir silahı", "Bir nükleer bombayı", "Hargreave'in uydusunu", "Dev bir EMP'yi",
-    "Alcatraz, Central Park'ta bu silahı yayarak salgını tersine çevirir."],
-  ["crysis", 3, "Crysis 3'te ortaya çıkan, Hargreave'in eski iş ortağı olan karakter kimdir?", "Karl Ernst Rasch", "Nathan Gould", "Dominic Lockhart", "Laurence Barnes",
-    "Nanosuit'i geliştiren şirketin adı Hargreave-Rasch Biomedical'dır."],
-  ["crysis", 3, "Crysis 3'te CELL'in dünya üzerindeki gücünün asıl kaynağı nedir?", "Ceph'lerden elde ettiği enerji", "Nükleer santralleri", "Radianite madenleri", "Uzay asansörleri",
-    "CELL bu enerjiyle dünyayı kendisine bağımlı hale getirmiştir."],
-  ["crysis", 3, "Crysis 2'nin kahramanı Alcatraz aslında kimdir?", "Bir Force Recon denizcisi", "Bir CELL paralı askeri", "Bir CIA ajanı", "Raptor Team'in eski üyesi",
-    "Alcatraz'ın birliği New York'a inerken Ceph saldırısına uğrar ve neredeyse tamamen yok olur."],
-  ["crysis", 3, "Orijinal Crysis'in sonunda kahramanlar donmuş adadan nasıl kaçar?", "Bir VTOL uçağıyla bir uçak gemisine", "Bir denizaltıyla", "Ceph gemisini ele geçirerek", "Kuzey Kore helikopteriyle Çin'e",
-    "Ceph'ler uçak gemisine de saldırır ve son savaş güvertede yaşanır."],
+    "Prophet, oyunun sonunda bir Ceph silahıyla geri döner ve adaya geri uçar.", "Crysis"],
+  ["crysis", 3, "Orijinal Crysis'in sonlarında ABD ordusunun Ceph yapısına attığı nükleer bombanın etkisi ne olur?", "Ceph'leri daha da güçlendirir", "Ceph'leri tamamen yok eder", "Adayı denize gömer", "Hiçbir etkisi olmaz",
+    "Ceph'ler enerjiyi emebildiği için nükleer saldırı ters teper.", "Crysis"],
+  ["crysis", 3, "Orijinal Crysis'in sonunda kahramanlar donmuş adadan nasıl kaçar?", "Bir VTOL uçağıyla bir uçak gemisine", "Bir denizaltıyla", "Ceph gemisini ele geçirerek", "Bir Kuzey Kore helikopteriyle",
+    "Ceph'ler uçak gemisine de saldırır ve son savaş güvertede yaşanır.", "Crysis"],
   ["crysis", 3, "Crysis Warhead'de Psycho neyin peşine düşer?", "Kuzey Korelilerin taşıdığı gizemli bir konteynerin", "Kaçırılan Helena'nın", "Kaybolan Prophet'in", "Bir Ceph yumurtasının",
-    "Warhead, ilk oyunla eş zamanlı olarak adanın öbür tarafında geçer."],
+    "Warhead, ilk oyunla eş zamanlı olarak adanın öbür tarafında geçer.", "Crysis Warhead"],
+  ["crysis", 3, "Psycho'nun gerçek adı nedir?", "Michael Sykes", "Jake Dunn", "Laurence Barnes", "Nathan Gould",
+    "Psycho, Crysis 3'te CELL'e karşı direnişin önemli isimlerinden biridir.", "Seri geneli"],
+  ["crysis", 3, "Prophet'in gerçek adı nedir?", "Laurence Barnes", "Jake Dunn", "Michael Sykes", "Nathan Gould",
+    "Prophet, Raptor Team'in lideri ve serinin en gizemli karakteridir.", "Seri geneli"],
+  ["crysis", 3, "Crysis 2'nin kahramanı Alcatraz aslında kimdir?", "Bir Force Recon denizcisi", "Bir CELL paralı askeri", "Bir CIA ajanı", "Raptor Team'in eski üyesi",
+    "Alcatraz'ın birliği New York'a inerken Ceph saldırısına uğrar ve neredeyse tamamen yok olur.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'nin başında Prophet, zırhını Alcatraz'a verdikten sonra neden canına kıyar?", "Manhattan Virüsü'ne yakalandığı için", "CELL'e esir düşmemek için", "Hargreave'in emriyle", "Nomad'ın ölümüne dayanamadığı için",
+    "Bu sahne, Crysis 2'nin ilk dakikalarında yaşanır.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'de Nanosuit'i yaratan, yüz yaşını aşmış ve yaşam destek ünitesinde hayatta kalan milyarder kimdir?", "Jacob Hargreave", "Karl Ernst Rasch", "Dominic Lockhart", "Nathan Gould",
+    "Hargreave, Ceph'lere karşı insanlığın silahı olarak Nanosuit'i tasarlamıştı.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'de Hargreave'in Alcatraz'ı yönlendirdiği, şirketinin merkezi olan bina hangisidir?", "Prism", "Liberty Tower", "Crynet Plaza", "Hargreave Kulesi",
+    "Hargreave, binanın içinden Alcatraz'ı kendi planları için yönlendirmeye çalışır.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'de Alcatraz'ı ele geçirmek için büyük bir güç seferber eden CELL komutanı kimdir?", "Dominic Lockhart", "General Kyong", "Jacob Hargreave", "Karl Ernst Rasch",
+    "Lockhart, Nanosuit'i ne pahasına olursa olsun ele geçirmek ister.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'de Ceph'lerin şehrin ortasından yükselttiği ve virüsü yayan dev yapılara ne denir?", "Kule (Spire)", "Kubbe", "Kovan", "Ağ",
+    "Alcatraz'ın son hamlesi, Central Park'taki dev Ceph kulesinde yaşanır.", "Crysis 2"],
+  ["crysis", 3, "Crysis 2'nin sonunda Alcatraz, Ceph'leri yok etmek için neyi kullanır?", "Ceph'lerden geliştirilen biyolojik bir silahı", "Bir nükleer bombayı", "Hargreave'in uydusunu", "Dev bir EMP'yi",
+    "Alcatraz, Central Park'ta bu silahı yayarak salgını tersine çevirir.", "Crysis 2"],
+  ["crysis", 3, "Crysis 3'te CELL'e karşı savaşan direnişin üyesi ve Psycho'nun sevgilisi kimdir?", "Claire Fontanelli", "Helena Rosenthal", "Tara Strickland", "Rachel Lockhart",
+    "Claire, Prophet'in Ceph'le olan tuhaf bağı yüzünden ona kolay kolay güvenmez.", "Crysis 3"],
+  ["crysis", 3, "Crysis 3'te Prophet'in yok etmeye çalıştığı Ceph liderine ne ad verilir?", "Alpha Ceph", "Ceph Overlord", "Kovan Kraliçesi", "Usta (The Master)",
+    "Alpha Ceph, tüm Ceph ağını yöneten varlıktır.", "Crysis 3"],
+  ["crysis", 3, "Crysis 3'te ortaya çıkan, Hargreave'in eski iş ortağı olan karakter kimdir?", "Karl Ernst Rasch", "Nathan Gould", "Dominic Lockhart", "Laurence Barnes",
+    "Nanosuit'i geliştiren şirketin adı Hargreave-Rasch Biomedical'dır.", "Crysis 3"],
+  ["crysis", 3, "Crysis 3'te CELL'in dünya üzerindeki gücünün asıl kaynağı nedir?", "Ceph'lerden elde ettiği enerji", "Nükleer santralleri", "Petrol rezervleri", "Uzay asansörleri",
+    "CELL bu enerjiyle dünyayı kendisine bağımlı hale getirmiştir.", "Crysis 3"],
+  ["crysis", 3, "Crysis 3'te Prophet'in “bedeni” hakkındaki rahatsız edici gerçek nedir?", "Zırhın içinde artık yalnızca onun bilinci yaşar", "Bedeni dondurularak saklanmaktadır", "Aslında bir klondur", "Tamamen bir Ceph'e dönüşmüştür",
+    "Prophet, insanlığını korumak için hem Ceph'lerle hem de kendi içindeki değişimle savaşır.", "Crysis 3"],
 
-  /* ---------- Rainbow Six Siege ---------- */
-  ["siege", 1, "Dünyanın dört bir yanından seçkin operatörleri bir araya getiren terörle mücadele biriminin adı nedir?", "Team Rainbow", "Valorant Protokolü", "CELL", "Nighthaven",
-    "Rainbow programı, “Six” kod adlı bir lider tarafından yönetilir."],
-  ["siege", 1, "Siege'in ilk yıllarında Team Rainbow'un karşısındaki terör örgütünün adı nedir?", "Beyaz Maskeler (White Masks)", "Kara Gül", "Kızıl Ejder", "Ebedi Ateş",
-    "Beyaz Maskeler'in gerçek amacı uzun süre bir gizem olarak kaldı."],
+  /* =================== Rainbow Six Siege =================== */
+  ["siege", 1, "Dünyanın dört bir yanından seçkin operatörleri bir araya getiren terörle mücadele biriminin adı nedir?", "Team Rainbow", "Nighthaven", "GIGN", "Global Shield",
+    "Rainbow programı, “Six” kod adlı bir lider tarafından yönetilir.", "Team Rainbow"],
+  ["siege", 1, "Siege'in ilk yıllarında Team Rainbow'un karşısındaki terör örgütünün adı nedir?", "Beyaz Maskeler (White Masks)", "Kızıl Ejderler", "Gölge Lejyonu", "Siyah Kartallar",
+    "Beyaz Maskeler'in gerçek amacı uzun süre bir gizem olarak kaldı.", "Team Rainbow"],
   ["siege", 1, "Team Rainbow'un liderine verilen kod ad nedir?", "Six", "Zero", "Alpha", "Komutan",
-    "Bu kod ad, Tom Clancy'nin Rainbow Six romanından gelir."],
-  ["siege", 1, "Splinter Cell serisinin efsanevi kahramanı Sam Fisher, Siege'e hangi kod adla katıldı?", "Zero", "Ghost", "Echo", "Nomad",
-    "Zero, 2020'de Operation Shadow Legacy ile oyuna geldi."],
+    "Bu kod ad, Tom Clancy'nin Rainbow Six romanından gelir.", "Team Rainbow"],
+  ["siege", 1, "Splinter Cell serisinin efsanevi kahramanı Sam Fisher, Siege'e hangi kod adla katıldı?", "Zero", "Echo", "Vigil", "Nøkk",
+    "Zero, 2020'de Operation Shadow Legacy ile oyuna geldi.", "Operatörler"],
   ["siege", 1, "Doc'un Rainbow'a katılmadan önceki mesleği nedir?", "Doktor", "Avukat", "Pilot", "Mühendis",
-    "Doc'un gerçek adı Gustave Kateb'dir ve Fransa'nın GIGN biriminden gelir."],
+    "Doc'un gerçek adı Gustave Kateb'dir ve Fransa'nın GIGN biriminden gelir.", "Operatörler"],
   ["siege", 1, "Siege'in en kıdemli operatörlerinden, EMP bombalarıyla bilinen İngiliz SAS gazisi kimdir?", "Thatcher", "Sledge", "Smoke", "Mute",
-    "Thatcher'ın gerçek adı Mike Baker'dır."],
+    "Thatcher'ın gerçek adı Mike Baker'dır.", "Operatörler"],
   ["siege", 1, "Ash ve Thermite hangi Amerikan biriminden gelir?", "FBI SWAT", "Navy SEAL", "Delta Force", "Gizli Servis",
-    "Thermite'ın gerçek adı Jordan Trace'tir."],
+    "Thermite'ın gerçek adı Jordan Trace'tir.", "Operatörler"],
+  ["siege", 1, "Jäger ve Bandit hangi ülkenin GSG 9 biriminden gelir?", "Almanya", "Avusturya", "İsviçre", "Hollanda",
+    "Jäger'in gerçek adı Marius Streicher'dir.", "Operatörler"],
 
-  ["siege", 2, "Ela ile Zofia arasındaki bağ nedir?", "Kız kardeştirler", "Anne ve kız", "Eski düşmandırlar", "Aynı kişinin kod adlarıdır",
-    "İkisi de Polonya'nın GROM biriminden gelir."],
+  ["siege", 2, "Siege'in hikâyesinde Team Rainbow neden yeniden göreve çağrılır?", "Beyaz Maskeler gibi artan terör tehditleri yüzünden", "Bir uzaylı istilası yüzünden", "Bir dünya savaşı başladığı için", "Six'in kaçırılması yüzünden",
+    "Program, uzun süre askıya alındıktan sonra yeniden canlandırılmıştır.", "Team Rainbow"],
+  ["siege", 2, "Ela ile Zofia arasındaki bağ nedir?", "Kız kardeştirler", "Anne ve kızdırlar", "Eski düşmandırlar", "Aynı kişinin iki kod adıdır",
+    "İkisi de Polonya'nın GROM biriminden gelir.", "Operatörler"],
+  ["siege", 2, "Capitão ve Caveira hangi ülkenin operatörleridir?", "Brezilya", "Arjantin", "Meksika", "Portekiz",
+    "İkisi de Brezilya'nın BOPE biriminden gelir.", "Operatörler"],
   ["siege", 2, "Caveira'nın kod adı Portekizcede ne anlama gelir?", "Kurukafa", "Gölge", "Yılan", "Hayalet",
-    "Caveira, Brezilya'nın BOPE biriminden gelir; birliğin simgesi de bir kurukafadır."],
-  ["siege", 2, "Jäger'in kod adı Almancada ne anlama gelir?", "Avcı", "Kalkan", "Şimşek", "Kartal",
-    "Jäger'in gerçek adı Marius Streicher'dir."],
-  ["siege", 2, "Blitz'in kod adı Almancada ne anlama gelir?", "Şimşek", "Avcı", "Kalkan", "Fırtına",
-    "Blitz, flaş kalkanıyla rakiplerini kör eden bir GSG 9 operatörüdür."],
-  ["siege", 2, "Kali'nin kurduğu, Wamai ve Ace gibi operatörlerin de çalıştığı özel askeri şirketin adı nedir?", "Nighthaven", "CELL", "Kingdom", "Raven Shield",
-    "Nighthaven, Rainbow ile hem iş birliği yapan hem de çatışan bağımsız bir güçtür."],
-  ["siege", 2, "Siege'in Outbreak etkinliği, ABD'nin hangi kasabasında geçer?", "Truth or Consequences (New Mexico)", "Silent Hill", "Raccoon City", "Hope County",
-    "Diğer seçenekler Silent Hill, Resident Evil ve Far Cry 5 oyunlarının kurgusal mekânlarıdır."],
-  ["siege", 2, "Outbreak etkinliğinde kasabayı ele geçiren uzaylı parazitin adı nedir?", "Kimera (Chimera)", "Ceph", "Flood", "Xenomorph",
-    "Bu hikâye daha sonra Rainbow Six Extraction oyununa dönüştü."],
-  ["siege", 2, "Lesion ve Ying hangi şehrin özel kuvvet biriminden gelir?", "Hong Kong", "Şanghay", "Singapur", "Taipei",
-    "İkisi de Operation Blood Orchid ile oyuna katıldı."],
-  ["siege", 2, "Mira ve Jackal hangi ülkenin özel kuvvetlerinden gelir?", "İspanya", "Meksika", "İtalya", "Arjantin",
-    "Mira'nın tek yönlü camı Black Mirror, savunmacılara güvenli bir gözetleme noktası sağlar."],
+    "Caveira, sessiz adımlarla rakiplerine yaklaşan ürkütücü bir avcıdır.", "Operatörler"],
+  ["siege", 2, "Kapkan, Glaz, Fuze ve Tachanka hangi birimden gelir?", "Spetsnaz", "GSG 9", "GROM", "CBRN",
+    "Spetsnaz, Siege'in çıkışındaki beş birimden biridir.", "Operatörler"],
+  ["siege", 2, "Valkyrie ve Blackbeard hangi Amerikan birliğinden gelir?", "Navy SEAL", "FBI SWAT", "Delta Force", "Gizli Servis",
+    "Blackbeard, tüfeğine taktığı kalkanla tanınır.", "Operatörler"],
+  ["siege", 2, "Hibana ve Echo hangi ülkenin biriminden gelir?", "Japonya", "Güney Kore", "Çin", "Singapur",
+    "İkisi de Japonya'nın Special Assault Team (SAT) birimindendir.", "Operatörler"],
+  ["siege", 2, "Balyozuyla tanınan Sledge aslen nerelidir?", "İskoçya", "İrlanda", "Galler", "İngiltere",
+    "Sledge'in gerçek adı Seamus Cowden'dır.", "Operatörler"],
+  ["siege", 2, "Kali'nin kurduğu, Wamai ve Ace gibi operatörlerin de çalıştığı özel askeri şirketin adı nedir?", "Nighthaven", "Beyaz Maskeler", "Inkaba Task Force", "GIGR",
+    "Nighthaven, Rainbow ile hem iş birliği yapan hem de çatışan bağımsız bir güçtür.", "Operatörler"],
+  ["siege", 2, "Siege'in Outbreak etkinliği, ABD'nin hangi kasabasında geçer?", "Truth or Consequences (New Mexico)", "Roswell", "Las Cruces", "Albuquerque",
+    "Kasaba, adını gerçekten de 1950'lerin bir radyo yarışma programından almıştır.", "Outbreak"],
+  ["siege", 2, "Outbreak etkinliğinde kasabayı ele geçiren uzaylı parazitin adı nedir?", "Kimera (Chimera)", "Hydra", "Sporax", "Nekros",
+    "Bu hikâye daha sonra Rainbow Six Extraction oyununa dönüştü.", "Outbreak"],
+  ["siege", 2, "Lion ve Finka, Outbreak döneminde hangi birimle Rainbow'a katıldı?", "CBRN", "GIGN", "Spetsnaz", "GSG 9",
+    "CBRN; kimyasal, biyolojik, radyolojik ve nükleer tehditlere karşı kurulan bir birimdir.", "Outbreak"],
 
-  ["siege", 3, "Kapkan'ın kod adı Rusçada ne anlama gelir?", "Tuzak", "Göz", "Ayı", "Kurt",
-    "Kapkan, kapı ve pencerelere patlayıcı tuzaklar kurar."],
-  ["siege", 3, "Keskin nişancı Glaz'ın kod adı Rusçada ne anlama gelir?", "Göz", "Tuzak", "Kurşun", "Gölge",
-    "Glaz'ın gerçek adı Timur Glazkov'dur."],
-  ["siege", 3, "Hibana'nın kod adı Japoncada ne anlama gelir?", "Kıvılcım", "Çiçek", "Gölge", "Yıldırım",
-    "Hibana, Japonya'nın SAT biriminden gelir."],
-  ["siege", 3, "Dokkaebi'nin kod adı Kore folklorunda neyi ifade eder?", "Bir tür cin ya da goblin", "Bir ejderhayı", "Bir savaş tanrısını", "Bir kaplanı",
-    "Dokkaebi, rakiplerin telefonlarını hackleyip yerlerini ortaya çıkarır."],
-  ["siege", 3, "Avustralyalı Mozzie'nin kod adı Avustralya argosunda ne demektir?", "Sivrisinek", "Kanguru", "Örümcek", "Timsah",
-    "Mozzie'nin gerçek adı Max Goose'dur."],
-  ["siege", 3, "Kameralarda görünmez olabilen Güney Koreli Vigil'in geçmişiyle ilgili hangisi doğrudur?", "Çocukken Kuzey Kore'den kaçmıştır", "Eskiden Kingdom için çalışmıştır", "Beyaz Maskeler'den kaçmıştır", "Japonya'da büyümüştür",
-    "Vigil, Dokkaebi ile aynı Güney Kore biriminde görev yapar."],
-  ["siege", 3, "Rainbow Six Extraction'da insanlığın karşısındaki parazit türü yaratıklara ne ad verilir?", "Archæan", "Ceph", "Stalker", "Leviathan",
-    "Extraction, Siege'in Outbreak etkinliğinin hikâyesini devam ettirir."],
-  ["siege", 3, "Rainbow Six Extraction'da parazitle mücadele için Rainbow'un kurduğu ekibin adı nedir?", "REACT", "CBRN", "SHIELD", "Nighthaven",
-    "Ekip, Siege'den tanıdık operatörlerden oluşur."],
-  ["siege", 3, "Kimera paraziti Dünya'ya nasıl gelir?", "Düşen bir Soyuz uzay kapsülüyle", "Bir meteor yağmuruyla", "Bir laboratuvar kazasıyla", "Bir denizaltının getirdiği numuneyle",
-    "Kapsül, Truth or Consequences kasabasının yakınına düşer."],
+  ["siege", 3, "Tom Clancy'nin romanında Team Rainbow'u kuran ve ilk “Six” olan karakter kimdir?", "John Clark", "Jack Ryan", "Harry Pandey", "Mike Baker",
+    "Clark'ın damadı Domingo “Ding” Chavez de romanın önemli kahramanlarındandır.", "Tom Clancy romanı"],
   ["siege", 3, "Siege'in ilk yıllarındaki görevlerde “Six” karakterini hangi ünlü oyuncu seslendirdi?", "Angela Bassett", "Viola Davis", "Halle Berry", "Gina Torres",
-    "Six, oyunun eğitim görevlerinde (Situations) operatörlere brifing verir."],
+    "Six, oyunun eğitim görevlerinde (Situations) operatörlere brifing verir.", "Team Rainbow"],
   ["siege", 3, "Daha sonraki yıllarda Rainbow'un başına geçerek “Six” olan, eski bir doktor ve psikiyatrist kimdir?", "Harry Pandey", "Mike Baker", "Gustave Kateb", "Jordan Trace",
-    "Mike Baker Thatcher'dır, Gustave Kateb Doc'tur, Jordan Trace ise Thermite'tır."],
-  ["siege", 3, "Tachanka'nın kod adı neyi ifade eder?", "At arabasına monte makineli tüfek", "Bir tank modeli", "Rus kahvaltısı", "Sibirya kurdu",
-    "Tachanka, eski sabit makineli tüfeğiyle oyunun en sevilen operatörlerinden biri oldu."],
-  ["siege", 3, "Lion ve Finka, Outbreak döneminde hangi birimle Rainbow'a katıldı?", "CBRN", "GIGN", "Spetsnaz", "GSG 9",
-    "CBRN; kimyasal, biyolojik, radyolojik ve nükleer tehditlere karşı kurulan bir birimdir."]
+    "Mike Baker Thatcher'dır, Gustave Kateb Doc'tur, Jordan Trace ise Thermite'tır.", "Team Rainbow"],
+  ["siege", 3, "Ela ile ablası Zofia arasındaki ilişki nasıl anlatılır?", "Gergin ve rekabetçi", "Çok yakın ve sorunsuz", "Birbirlerinden habersizdirler", "Zofia, Ela'nın komutanıdır",
+    "Ela ailesinden uzaklaşmıştır; Zofia ise kız kardeşini korumaya çalışan abla rolündedir.", "Operatörler"],
+  ["siege", 3, "Kameralarda görünmez olabilen Güney Koreli Vigil'in geçmişiyle ilgili hangisi doğrudur?", "Çocukken Kuzey Kore'den kaçmıştır", "Eskiden Beyaz Maskeler'in üyesiydi", "Japonya'da büyümüştür", "Eskiden Nighthaven'da çalışmıştır",
+    "Vigil'in ERC-7 cihazı onu kameralarda görünmez yapar.", "Operatörler"],
+  ["siege", 3, "Rakiplerinin telefonlarını hackleyen Dokkaebi hangi ülkedendir?", "Güney Kore", "Japonya", "Çin", "Tayvan",
+    "Kod adı Dokkaebi, Kore folklorundaki şakacı cin benzeri yaratıklardan gelir.", "Operatörler"],
+  ["siege", 3, "Elektrikli kalkanıyla bilinen Clash, Rainbow'a katılmadan önce nerede çalışıyordu?", "Londra Emniyet Teşkilatı (Met Police)", "SAS", "MI6", "Kraliyet Donanması",
+    "Clash, oyuna kalkan taşıyan ilk savunmacı olarak geldi.", "Operatörler"],
+  ["siege", 3, "Takım elbisesiyle bilinen Warden, Rainbow'a katılmadan önce nerede görev yapıyordu?", "ABD Gizli Servisi", "FBI", "CIA", "Navy SEAL",
+    "Warden'in akıllı gözlükleri onu flaşlara ve dumana karşı korur.", "Operatörler"],
+  ["siege", 3, "Taylandlı Aruni'yi diğer operatörlerden ayıran fiziksel özellik nedir?", "Protez (mekanik) bir kolu olması", "Kör olması", "Çok uzun boylu olması", "Yüzünü hiç göstermemesi",
+    "Aruni, mekanik koluyla duvarları yumruklayıp delikler açabilir.", "Operatörler"],
+  ["siege", 3, "Kapkan'ın kod adı Rusçada ne anlama gelir?", "Tuzak", "Göz", "Ayı", "Kurt",
+    "Kapkan, kapı ve pencerelere patlayıcı tuzaklar kurar.", "Operatörler"],
+  ["siege", 3, "Hibana'nın kod adı Japoncada ne anlama gelir?", "Kıvılcım", "Çiçek", "Gölge", "Yıldırım",
+    "Hibana'nın gerçek adı Yumiko Imagawa'dır.", "Operatörler"],
+  ["siege", 3, "Avustralyalı Mozzie'nin kod adı Avustralya argosunda ne demektir?", "Sivrisinek", "Kanguru", "Örümcek", "Timsah",
+    "Mozzie'nin gerçek adı Max Goose'dur.", "Operatörler"],
+  ["siege", 3, "Tachanka'nın kod adı neyi ifade eder?", "At arabasına monte makineli tüfek", "Bir tank modeli", "Bir Rus yemeği", "Sibirya kurdu",
+    "Tachanka, eski sabit makineli tüfeğiyle oyunun en sevilen operatörlerinden biri oldu.", "Operatörler"],
+  ["siege", 3, "Ash'in gerçek adı nedir?", "Eliza Cohen", "Yumiko Imagawa", "Monika Weiss", "Elżbieta Bosak",
+    "Monika Weiss IQ'dur, Elżbieta Bosak ise Ela'dır.", "Operatörler"],
+  ["siege", 3, "Kimera paraziti Dünya'ya nasıl gelir?", "Düşen bir Soyuz uzay kapsülüyle", "Bir meteor yağmuruyla", "Bir laboratuvar kazasıyla", "Bir denizaltının getirdiği numuneyle",
+    "Kapsül, Truth or Consequences kasabasının yakınına düşer.", "Outbreak"],
+  ["siege", 3, "Rainbow Six Extraction'da parazitle mücadele için Rainbow'un kurduğu ekibin adı nedir?", "REACT", "CBRN", "ORION", "Nighthaven",
+    "Ekip, Siege'den tanıdık operatörlerden oluşur.", "Rainbow Six Extraction"],
+  ["siege", 3, "Rainbow Six Extraction'da insanlığın karşısındaki parazit kökenli yaratıklara ne ad verilir?", "Archæan", "Spora", "Nekrit", "Hydran",
+    "Extraction, Siege'in Outbreak etkinliğinin hikâyesini devam ettirir.", "Rainbow Six Extraction"],
+  ["siege", 3, "Rainbow Six Extraction'da Archæan'ların yayıldığı yerleri kaplayan siyah, yapışkan maddeye ne denir?", "Sprawl", "Spor", "Kül", "Katran",
+    "Sprawl üzerinde yürümek operatörleri yavaşlatır.", "Rainbow Six Extraction"],
+  ["siege", 3, "Rainbow Six Extraction'da operatörlerin görünümünü taklit edebilen tehlikeli Archæan türü hangisidir?", "Protean", "Smasher", "Tormentor", "Grunt",
+    "Protean'lar, Rainbow operatörlerinin kopyası gibi davranarak onlara saldırır.", "Rainbow Six Extraction"],
+  ["siege", 3, "Rainbow Six Extraction'da kaybolan (MIA) operatörler nasıl kurtarılır?", "Hapsoldukları köpük kozasından çekip çıkarılarak", "Fidye ödenerek", "Bir sonraki görevde kendiliğinden dönerek", "Hiçbir şekilde kurtarılamazlar",
+    "Kurtarılamayan operatörler bir süre görevlere çıkamaz.", "Rainbow Six Extraction"],
+  ["siege", 3, "Rainbow Six Extraction'ın dört bölgesinden biri hangisidir?", "Alaska", "Londra", "Moskova", "Tokyo",
+    "Diğer bölgeler New York, San Francisco ve Truth or Consequences'tır.", "Rainbow Six Extraction"]
 ];
 
-const BANK = RAW.map((r, k) => ({ id: r[0] + '-' + k, g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7] }));
+// Stable id from the question text, so play history survives edits to the bank.
+const hashId = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const BANK = RAW.map(r => ({ id: r[0] + '-' + hashId(r[2]), g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], ctx: r[8] || '' }));
 
 /* ================= Helpers ================= */
 const store = {
@@ -936,7 +1127,7 @@ function freshRun() {
     panel: null, chat: null, call: null, calling: null, result: null, outcome: null, winnings: 0, log: [],
     timeLeft: null, busy: false, newBest: false, climbed: -1 };
 }
-const S = Object.assign({ v: 3, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
+const S = Object.assign({ v: 4, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
 let suspenseTimer = null;
 let clockTimer = null;
 let lastTick = 0;
@@ -944,23 +1135,29 @@ let lastTick = 0;
 function cur() { return S.qs[S.i]; }
 
 /* ================= Run building ================= */
+// Questions never shown come first, then the ones shown longest ago, so nothing
+// repeats until the whole pool for that game and difficulty has been played.
 function buildRun(cat, diff) {
-  const seen = new Set(store.get('seen2', []));
+  const hist = store.get('hist', {});
+  const runNo = (Number(store.get('runs', 0)) || 0) + 1;
+  const age = q => (hist[q.id] || 0) + Math.random() * 0.9;
   const taken = new Set();
   const run = [];
   DIFFS[diff].blocks.forEach(t => {
-    const pool = shuffle(BANK.filter(q => q.t === t && !taken.has(q.id) && (cat === 'mixed' || q.g === cat)));
-    pool.sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0));
+    const pool = BANK.filter(q => q.t === t && !taken.has(q.id) && (cat === 'mixed' || q.g === cat))
+      .map(q => [age(q), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const chosen = cat === 'mixed'
-      ? shuffle(GAMES.map(g => pool.find(q => q.g === g.id)).filter(Boolean))
+      ? GAMES.map(g => pool.find(q => q.g === g.id)).filter(Boolean)
       : pool.slice(0, 5);
+    shuffle(chosen);
     chosen.forEach(q => taken.add(q.id));
     run.push(...chosen);
   });
-  store.set('seen2', store.get('seen2', []).concat(run.map(q => q.id)).slice(-90));
+  store.set('runs', runNo);
+  S.runNo = runNo;
   return run.map(q => {
     const opts = shuffle([q.right].concat(q.wrong));
-    return { id: q.id, g: q.g, t: q.t, q: q.q, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
+    return { id: q.id, g: q.g, t: q.t, ctx: q.ctx, q: q.q, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
   });
 }
 
@@ -974,15 +1171,16 @@ function renderAll() {
 
 function renderStart() {
   const best = store.get('best', {});
+  const hist = store.get('hist', {});
   $('cats').innerHTML = CATS.map(c => {
     const qs = c.id === 'mixed' ? BANK : BANK.filter(q => q.g === c.id);
-    const nh = qs.filter(q => q.t === 3).length;
+    const fresh = qs.filter(q => !hist[q.id]).length;
     const b = best[c.id + ':' + S.diff];
     return '<button type="button" class="cat" role="radio" data-cat="' + c.id + '" aria-checked="' + (S.cat === c.id) + '" style="--c:' + gameColor(c.id) + '">' +
       '<span class="cat-in"><span class="cat-mono">' + c.mono + '</span>' +
       '<span class="cat-name">' + esc(c.name) + '</span>' +
       '<span class="cat-blurb">' + esc(c.blurb) + '</span>' +
-      '<span class="cat-meta">' + qs.length + ' soru · ' + nh + ' zor' + (b ? ' · Rekor <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
+      '<span class="cat-meta">' + qs.length + ' soru · ' + (fresh === qs.length ? 'hepsi yeni' : fresh + ' yeni') + (b ? ' · Rekor <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
   }).join('');
   ['normal', 'hard'].forEach(d => $('diff-' + d).setAttribute('aria-checked', String(S.diff === d)));
   $('diff-note').textContent = DIFFS[S.diff].note;
@@ -1037,9 +1235,11 @@ function renderQuestion() {
   const q = cur();
   $('q-num').textContent = 'Soru ' + (S.i + 1);
   $('q-for').textContent = fmt(PRIZES[S.i]);
-  const chip = $('q-game');
-  chip.textContent = CAT[q.g].name;
-  chip.style.setProperty('--c', gameColor(q.g));
+  $('q-plate').style.setProperty('--gc', gameColor(q.g));
+  $('q-badge').textContent = CAT[q.g].mono;
+  $('q-gname').textContent = CAT[q.g].name;
+  $('q-ctx').textContent = q.ctx;
+  $('q-ctx').hidden = !q.ctx;
   $('q-tier').textContent = TIERS[q.t];
   $('q-text').textContent = q.q;
 }
@@ -1215,7 +1415,8 @@ function renderResult() {
     else if (l.timeout) a = '<span class="no">✗ Süre bitti</span> · Cevap: ' + right;
     else a = '<span class="no">✗ ' + LETTERS[l.picked] + '. ' + esc(q.opts[l.picked]) + '</span> · Cevap: ' + right;
     return '<li class="rc' + (l.ok ? '' : l.walked ? ' walk' : ' miss') + '"><div class="rc-top"><span class="rc-n">S' + (l.i + 1) + ' · ' + fmt(PRIZES[l.i]) + '</span>' +
-      '<span class="chip" style="--c:' + gameColor(q.g) + '">' + esc(CAT[q.g].name) + '</span></div>' +
+      '<span class="chip" style="--c:' + gameColor(q.g) + '">' + esc(CAT[q.g].name) + '</span>' +
+      (q.ctx ? '<span class="rc-ctx">' + esc(q.ctx) + '</span>' : '') + '</div>' +
       '<p class="rc-q">' + esc(q.q) + '</p><p class="rc-a">' + a + '</p></li>';
   }).join('');
 }
@@ -1245,12 +1446,30 @@ function tickClock() {
 }
 
 /* ================= Game flow ================= */
+// Record a question as seen only once it is actually on screen.
+function markShown() {
+  const hist = store.get('hist', {});
+  hist[cur().id] = S.runNo || 1;
+  store.set('hist', hist);
+}
+
+function flagGameSwitch() {
+  const prev = S.i > 0 ? S.qs[S.i - 1].g : null;
+  if (prev === cur().g || reduced) return;
+  const b = $('q-banner');
+  b.classList.remove('swap');
+  void b.offsetWidth;
+  b.classList.add('swap');
+}
+
 function newRun() {
   clearTimeout(suspenseTimer);
   Object.assign(S, freshRun());
   S.qs = buildRun(S.cat, S.diff);
   S.screen = 'game';
   renderAll();
+  markShown();
+  flagGameSwitch();
   startClock();
   window.scrollTo(0, 0);
   $('q-text').focus({ preventScroll: true });
@@ -1317,6 +1536,8 @@ function advance() {
   S.i += 1;
   Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, result: null, timeLeft: null, busy: false, climbed: -1 });
   renderGame();
+  markShown();
+  flagGameSwitch();
   startClock();
   $('q-text').focus({ preventScroll: true });
 }
@@ -1523,7 +1744,7 @@ function start(data) {
   S.timerOn = !!store.get('timer', false);
   S.sound = store.get('sound', true) !== false;
   const snap = data && data.S;
-  if (snap && snap.v === 3 && snap.screen && Array.isArray(snap.qs)) {
+  if (snap && snap.v === 4 && snap.screen && Array.isArray(snap.qs)) {
     Object.assign(S, snap);
     S.cat = validCat(S.cat);
     if (!DIFFS[S.diff]) S.diff = 'normal';

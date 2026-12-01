@@ -50,9 +50,11 @@ Her oyunun kendi teması vardır: renkler, başlık yazı tipi, arka plan deseni
 
 Başlangıç ekranında kategori seçince tema hemen değişir. Karışık modda tema her soruda o sorunun oyununa geçer.
 
+Her temanın dört renkli bir paleti vardır: şık harfleri (A, B, C, D) farklı renklerdedir. Arka planda renk bulutları yavaşça süzülür, soru kartı oyunun renginde parlar. Doğru cevapta konfeti patlar, barajlarda ve milyon sorusunda daha büyüğü.
+
 ## Soru bankası
 
-324 hikâye sorusu: 113'ü zor, 76'sı hikâye kurdu seviyesinde. Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her sorudan sonra kısa bir bilgi notu gösterilir.
+366 soru: 132'si zor, 78'i hikâye kurdu seviyesinde. 35'i **replik sorusu**: ekranda bir karakterin ünlü repliği orijinal İngilizcesiyle ve Türkçe çevirisiyle görünür, sen de kime ait olduğunu bulursun (ör. *“Captain Teemo on duty!”*, *“Get out of my way!”*, *“Wind's howling.”*). Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her cevaptan sonra iki kart açılır: **Bu soru hakkında** kısa bir not ve o oyundan **Rastgele bilgi**. Rastgele bilgiler “Perde arkası”, “Gizli detay”, “Hayran kültürü”, “Rekor”, “Sayılarla” ve “Ses ve müzik” başlıklarıyla gelir ve o oyunun bütün bilgileri gösterilmeden tekrar etmez.
 
 - **Tekrar yok:** Oyun önce hiç görmediğin soruları, sonra en uzun süredir görmediklerini sorar. Bir oyunun bir zorluk seviyesindeki bütün sorular bitmeden aynı soru tekrar gelmez. Kategori kartları, seçili zorlukta kaç soru olduğunu ve kaçının yeni olduğunu gösterir.
 - **Hangi oyun?** Her sorunun üstünde, oyunun renginde bir etiket vardır: oyunun kısaltması, adı ve sorunun ilgili olduğu bölüm (ör. *TW3 · The Witcher 3 · Blood and Wine*, *LoL · League of Legends · Arcane*). Karışık modda oyun değiştiğinde etiket kısa bir animasyonla dikkat çeker.
@@ -62,12 +64,15 @@ Soru eklemek için `index.html` içindeki `RAW` dizisine satır ekle:
 
 ```js
 ["val", 3, "Soru metni?", "Doğru cevap", "Yanlış 1", "Yanlış 2", "Yanlış 3", "Cevaptan sonra gösterilecek bilgi.", "Ajanlar"],
+["val", 2, "Bu replik hangi ajana ait?", "Jett", "Neon", "Raze", "Reyna", "Bilgi notu.", "Replik", "Get out of my way!", "Çekilin yolumdan!"],
 ```
 
 - Oyun kimlikleri: `lol`, `val`, `witcher`, `crysis`, `siege`.
 - Zorluk: `1` (kolay), `2` (orta), `3` (zor) veya `4` (hikâye kurdu).
 - Son alan, sorunun üstündeki etikette görünen bağlamdır (ör. `Arcane`, `Crysis 2`, `Blood and Wine`).
 - Yanlış şıkları sorunun kendi oyunundan seç.
+- Replik sorularında son iki alan replik ve Türkçe çevirisidir.
+- Rastgele bilgiler `FUN` nesnesinde, oyun başına `["etiket", "bilgi"]` satırları olarak durur.
 - Şıklar oyun sırasında karıştırılır.
 
 Kategori ve zorluk başına rekorların ve ayarların tarayıcının yerel depolamasında saklanır.

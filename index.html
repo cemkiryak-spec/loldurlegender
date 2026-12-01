@@ -77,6 +77,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Game themes: each game restyles the whole stage ---------- */
 body {
+  --a1: #8b7dff; --a2: #ff6fb5; --a3: #3fd0ff; --a4: #f4c84f;
   --f-q: var(--f-body);
   --qcut: 18px;
   --floor: 1;
@@ -87,6 +88,7 @@ body {
 }
 /* League of Legends: hextech gold on deep navy, Beaufort-like serif, hexagon pattern */
 body[data-g="lol"] {
+  --a1: #c8aa6e; --a2: #0ac8b9; --a3: #5b9bff; --a4: #b77cff;
   --bg: #010a13; --bg-2: #0a1428; --plate: #0b1a2c; --plate-2: #11263d;
   --line: #3c3014; --line-hi: #785a28; --ink: #f0e6d2; --ink-2: #a8a290; --ink-3: #6e6a5e;
   --gold: #c8aa6e; --gold-2: #f0e6d2; --on-gold: #010a13;
@@ -100,6 +102,7 @@ body[data-g="lol"] {
 body[data-g="lol"] .qplate-in { box-shadow: inset 0 0 0 1px rgba(200, 170, 110, 0.18); }
 /* Valorant: red on off-black navy, tall condensed caps, sharp angled cuts and slashes */
 body[data-g="val"] {
+  --a1: #ff4655; --a2: #ffb86b; --a3: #3ad6c5; --a4: #ece8e1;
   --bg: #0f1923; --bg-2: #16222d; --plate: #1c2a36; --plate-2: #253645;
   --line: #2f4050; --line-hi: #ff4655; --ink: #ece8e1; --ink-2: #b4bcc4; --ink-3: #75828f;
   --gold: #ff4655; --gold-2: #ff8a94; --on-gold: #0f1923;
@@ -113,6 +116,7 @@ body[data-g="val"] {
 body[data-g="val"] .qnum, body[data-g="val"] .qfor, body[data-g="val"] .dock-title { letter-spacing: .06em; font-size: 26px; }
 /* The Witcher 3: parchment ink on charred stone, book serif, silver accent and ember glow */
 body[data-g="witcher"] {
+  --a1: #d7dde3; --a2: #e0563a; --a3: #8fbf6a; --a4: #d9a441;
   --bg: #0d0c0a; --bg-2: #16140f; --plate: #1b1813; --plate-2: #27221a;
   --line: #3a3326; --line-hi: #7a6a4b; --ink: #ece4d0; --ink-2: #b8ad92; --ink-3: #7d745f;
   --gold: #d7dde3; --gold-2: #ffffff; --on-gold: #15130f;
@@ -128,6 +132,7 @@ body[data-g="witcher"] .qtext { font-size: clamp(23px, 2.9vw, 30px); font-weight
 body[data-g="witcher"] .ans-t { font-size: 19px; }
 /* Crysis: nanosuit HUD, green on black, scanlines, corner brackets */
 body[data-g="crysis"] {
+  --a1: #8fe36b; --a2: #3fd8ff; --a3: #e6ff5c; --a4: #2fe0a8;
   --bg: #04080a; --bg-2: #0a1214; --plate: #0c1719; --plate-2: #112427;
   --line: #1c3a36; --line-hi: #3fae7f; --ink: #e1f6ee; --ink-2: #9ccbb9; --ink-3: #5f8676;
   --gold: #8fe36b; --gold-2: #c8ffb0; --on-gold: #04140a;
@@ -148,6 +153,7 @@ body[data-g="crysis"] .qplate-in {
 }
 /* Rainbow Six Siege: tactical blueprint grid, steel blue, condensed type, hazard stripe */
 body[data-g="siege"] {
+  --a1: #4ea3ff; --a2: #f5a524; --a3: #ff6b6b; --a4: #b9c7d6;
   --bg: #0b0f14; --bg-2: #121820; --plate: #18202a; --plate-2: #212b37;
   --line: #2b3746; --line-hi: #4e6a8a; --ink: #e8eef4; --ink-2: #a8b6c4; --ink-3: #6a7a8b;
   --gold: #4ea3ff; --gold-2: #9ccbff; --on-gold: #06121f;
@@ -481,6 +487,78 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
   .life { justify-content: center; }
   .life-lbl { text-align: center; }
 }
+
+/* ---------- Colour layer: four-hue palette per theme ---------- */
+.backdrop::before {
+  content: ""; position: absolute; inset: -15%;
+  background:
+    radial-gradient(34% 30% at 18% 28%, color-mix(in srgb, var(--a1) 30%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 82% 18%, color-mix(in srgb, var(--a2) 26%, transparent), transparent 70%),
+    radial-gradient(32% 30% at 72% 86%, color-mix(in srgb, var(--a3) 22%, transparent), transparent 70%),
+    radial-gradient(26% 24% at 30% 92%, color-mix(in srgb, var(--a4) 16%, transparent), transparent 70%);
+  opacity: .6;
+  animation: aurora 40s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-3%, 2%, 0) scale(1.02); }
+}
+.logo {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 38%, var(--gold) 62%, var(--a2) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo span { color: transparent; }
+.eyebrow { color: var(--a2); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 50%, var(--a2))); }
+.cat-in { background: linear-gradient(140deg, color-mix(in srgb, var(--c) 18%, var(--plate)) 0%, var(--plate) 58%); }
+.cat-mono { text-shadow: 0 0 20px color-mix(in srgb, var(--c) 55%, transparent); }
+#ll-fifty .life-ico { color: var(--a1); box-shadow: inset 0 0 0 1.5px var(--a1); }
+#ll-chat .life-ico { color: var(--a2); box-shadow: inset 0 0 0 1.5px var(--a2); }
+#ll-call .life-ico { color: var(--a3); box-shadow: inset 0 0 0 1.5px var(--a3); }
+.qwrap { filter: drop-shadow(0 10px 28px color-mix(in srgb, var(--gc, var(--gold)) 32%, transparent)); }
+.qplate { background: linear-gradient(135deg, var(--gc), var(--a2) 28%, var(--line) 50%, var(--a3) 76%, var(--gc)); }
+.answers .ans:nth-child(1) { --ak: var(--a1); }
+.answers .ans:nth-child(2) { --ak: var(--a2); }
+.answers .ans:nth-child(3) { --ak: var(--a3); }
+.answers .ans:nth-child(4) { --ak: var(--a4); }
+.ans-l {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 7px;
+  background: color-mix(in srgb, var(--ak) 18%, transparent); color: var(--ak);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ak) 70%, transparent); font-size: 17px;
+}
+.ans:hover:not(:disabled) { --edge: var(--ak); --fill: color-mix(in srgb, var(--ak) 12%, var(--plate)); }
+.ans.is-locked .ans-l, .ans.is-good .ans-l, .ans.is-bad .ans-l { background: rgba(0, 0, 0, 0.18); color: var(--let); box-shadow: none; }
+.rung.current { background: linear-gradient(90deg, var(--gold), color-mix(in srgb, var(--gold) 45%, var(--a2))); }
+.rung.cp .v::after { color: var(--a2); }
+.rung.top .v { background: linear-gradient(90deg, var(--gold), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dock.good { background: linear-gradient(90deg, color-mix(in srgb, var(--good) 14%, var(--bg-2)), color-mix(in srgb, var(--bg-2) 88%, transparent) 70%); }
+.dock.bad { background: linear-gradient(90deg, color-mix(in srgb, var(--bad) 14%, var(--bg-2)), color-mix(in srgb, var(--bg-2) 88%, transparent) 70%); }
+.prize { background: linear-gradient(100deg, var(--gold), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Quote questions */
+.qquote { margin: 0; position: relative; padding-left: 38px; font-family: var(--f-display); font-weight: 700; font-size: clamp(22px, 3vw, 32px); line-height: 1.2; color: var(--gold); text-wrap: balance; }
+.qquote::before { content: "“"; position: absolute; left: 0; top: -.12em; font-family: Georgia, serif; font-size: 2.3em; line-height: 1; color: var(--a2); }
+.qquote-tr { display: block; margin-top: 6px; font-family: var(--f-body); font-weight: 500; font-size: 15px; font-style: italic; color: var(--ink-2); }
+.qplate.has-quote .qtext { font-size: 18px; color: var(--ink-2); font-weight: 600; }
+.rc-quote { color: var(--gold); font-style: italic; }
+
+/* Fact cards after each answer */
+.facts { display: grid; gap: 8px; margin-top: 8px; }
+.fact-card {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: start;
+  padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--fk) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fk) 35%, transparent);
+}
+.fact-ico { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--fk) 22%, transparent); color: var(--fk); }
+.fact-ico svg { width: 17px; height: 17px; }
+.fact-k { font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--fk); }
+.fact-card p { margin: 0; color: var(--ink); font-size: 15px; }
+
+/* Confetti layer */
+.fx { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -562,7 +640,7 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
           <div class="clock" id="clock" hidden><span id="clock-n">30</span></div>
         </div>
         <div id="ll-panel" hidden></div>
-        <div class="qplate" id="q-plate"><div class="qplate-in"><div class="qbanner" id="q-banner"><span class="qbadge" id="q-badge"></span><span class="qgame" id="q-gname"></span><span class="qctx" id="q-ctx"></span></div><p class="qtext" id="q-text" tabindex="-1"></p></div></div>
+        <div class="qwrap"><div class="qplate" id="q-plate"><div class="qplate-in"><div class="qbanner" id="q-banner"><span class="qbadge" id="q-badge"></span><span class="qgame" id="q-gname"></span><span class="qctx" id="q-ctx"></span></div><blockquote class="qquote" id="q-quote" hidden><span id="q-quote-en" lang="en"></span><span class="qquote-tr" id="q-quote-tr" lang="tr"></span></blockquote><p class="qtext" id="q-text" tabindex="-1"></p></div></div></div>
         <div class="answers" id="answers"></div>
         <div class="dock" id="dock" role="status" aria-live="polite"></div>
       </main>
@@ -603,11 +681,11 @@ const DIFFS = {
 };
 
 const GAMES = [
-  { id: 'lol', name: 'League of Legends', mono: 'LoL', blurb: 'Runeterra, şampiyonlar ve Arcane', tagline: "Runeterra'nın hikâyeleri seni bekliyor" },
-  { id: 'val', name: 'Valorant', mono: 'VAL', blurb: "Radiant'lar, Protokol ve Ayna Dünya", tagline: 'Protokol seni göreve çağırıyor' },
-  { id: 'witcher', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri ve Vahşi Av', tagline: "Kıta'da seni yeni bir kontrat bekliyor" },
+  { id: 'lol', lang: 'en', name: 'League of Legends', mono: 'LoL', blurb: 'Runeterra, şampiyonlar ve Arcane', tagline: "Runeterra'nın hikâyeleri seni bekliyor" },
+  { id: 'val', lang: 'en', name: 'Valorant', mono: 'VAL', blurb: "Radiant'lar, Protokol ve Ayna Dünya", tagline: 'Protokol seni göreve çağırıyor' },
+  { id: 'witcher', lang: 'en', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri ve Vahşi Av', tagline: "Kıta'da seni yeni bir kontrat bekliyor" },
   { id: 'crysis', name: 'Crysis serisi', mono: 'CRY', blurb: "Nanosuit, Ceph'ler ve Prophet", tagline: 'Nanosuit aktif, görev başlıyor' },
-  { id: 'siege', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Team Rainbow ve operatörleri', tagline: 'Team Rainbow brifinge hazır' }
+  { id: 'siege', lang: 'en', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Team Rainbow ve operatörleri', tagline: 'Team Rainbow brifinge hazır' }
 ];
 const CATS = [{ id: 'mixed', name: 'Beş oyun birden', mono: '×5', blurb: 'Her aşamada her oyundan bir soru', tagline: 'Oyun hikâyeleri bilgi yarışması' }].concat(GAMES);
 
@@ -665,7 +743,7 @@ const MOOD_LINES = {
   troll: ['{L}... ya da değil', '{L} çünkü öyle istiyorum', 'kesin {L}, güven bana (güvenme)', '{L} yazıp kaçıyorum']
 };
 
-// [oyun, zorluk (1 kolay, 2 orta, 3 zor, 4 hikâye kurdu), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam (oyunun hangi bölümü)]
+// [oyun, zorluk (1 kolay, 2 orta, 3 zor, 4 hikâye kurdu), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam, (replik), (replik çevirisi)]
 const RAW = [
   /* =================== League of Legends =================== */
   ["lol", 1, "Büyünün yasaklandığı ve büyücülerin avlandığı krallık hangisidir?", "Demacia", "Noxus", "Ionia", "Freljord",
@@ -1346,12 +1424,183 @@ const RAW = [
   ["siege", 4, "FBI SWAT operatörü Ash aslen nerede doğmuştur?", "İsrail", "Mısır", "Ürdün", "Lübnan",
     "Ash, Rainbow'un en agresif giriş operatörlerinden biri olarak bilinir.", "Operatörler"],
   ["siege", 4, "Güney Afrikalı Melusi'nin geldiği Inkaba Task Force'un asıl görevi nedir?", "Kaçak avcılıkla mücadele", "Terörle mücadele", "Sınır güvenliği", "Uyuşturucu kaçakçılığıyla mücadele",
-    "Melusi'nin Banshee cihazı, rakipleri yavaşlatan ses dalgaları yayar.", "Operatörler"]
+    "Melusi'nin Banshee cihazı, rakipleri yavaşlatan ses dalgaları yayar.", "Operatörler"],
+  /* =================== REPLİKLER: League of Legends =================== */
+  ["lol", 1, "Bu replik hangi şampiyona ait?", "Teemo", "Tristana", "Corki", "Rumble",
+    "Teemo'nun bu neşeli repliği, sahaya ektiği zehirli mantarlarla tam bir tezat oluşturur.", "Replik", "Captain Teemo on duty!", "Kaptan Teemo göreve hazır!"],
+  ["lol", 1, "Bu replik hangi şampiyona ait?", "Annie", "Lulu", "Gnar", "Nunu",
+    "Annie'nin masum görünen soruları, arkasındaki ateşli öfkeyi gizler.", "Replik", "Have you seen my bear Tibbers?", "Ayım Tibbers'ı gördün mü?"],
+  ["lol", 1, "Bu replik hangi şampiyona ait?", "Draven", "Darius", "Graves", "Jhin",
+    "Draven kendini her şeyin merkezine koyan bir şovmendir; replikleri de hep kendisi hakkındadır.", "Replik", "Welcome to the League of Draven.", "Draven Ligi'ne hoş geldin."],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Jinx", "Vi", "Zeri", "Ziggs",
+    "Jinx'in kaotik repliklerinin çoğu, patlayıcılara duyduğu sevgiyi yansıtır.", "Replik", "Rules are made to be broken... like buildings! Or people!", "Kurallar çiğnenmek içindir... binalar gibi! Ya da insanlar!"],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Yasuo", "Yone", "Irelia", "Master Yi",
+    "Rüzgâr teması, Yasuo'nun hem yeteneklerinde hem de repliklerinde sürekli karşına çıkar.", "Replik", "Death is like the wind; always by my side.", "Ölüm rüzgâr gibidir; hep yanımdadır."],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Zed", "Shen", "Talon", "Kayn",
+    "Zed'in gölgeleri, bu sözü oyunda kelimesi kelimesine gerçeğe dönüştürür.", "Replik", "The unseen blade is the deadliest.", "Görünmeyen kılıç en ölümcül olanıdır."],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Vi", "Jinx", "Caitlyn", "Sevika",
+    "Vi'nin dev Hextech eldivenleri, bu felsefenin en iyi tercümanıdır.", "Replik", "Punch first. Ask questions while punching.", "Önce yumruk. Soruları yumruklarken sorarım."],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Blitzcrank", "Orianna", "Viktor", "Heimerdinger",
+    "Blitzcrank, Zaun'da kendi kendine bilinç kazanan buharla çalışan bir golemdir.", "Replik", "Fired up and ready to serve.", "Ateşlendim, hizmete hazırım."],
+  ["lol", 2, "Bu replik hangi şampiyona ait?", "Ezreal", "Jayce", "Lucian", "Taliyah",
+    "Ezreal'in özgüveni, Shurima'da bulduğu eldiven kadar parlaktır.", "Replik", "Time for a true display of skill!", "Gerçek bir yetenek gösterisinin zamanı!"],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Twisted Fate", "Graves", "Gangplank", "Miss Fortune",
+    "Twisted Fate, kartlarına büyü işleyen usta bir kumarbaz ve dolandırıcıdır.", "Replik", "Lady luck is smiling.", "Şans perisi gülümsüyor."],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Thresh", "Hecarim", "Karthus", "Viego",
+    "Thresh'in kısık, keyifli sesi oyundaki en ürkütücü seslerden biri olarak bilinir.", "Replik", "What delightful agony we shall inflict.", "Ne hoş bir ıstırap yaşatacağız."],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Jhin", "Shaco", "Zed", "Kayn",
+    "Jhin, cinayeti bir sanat eseri gibi gören Ionialı bir seri katildir.", "Replik", "Art requires a certain cruelty.", "Sanat belli bir zalimlik ister."],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Katarina", "Talon", "Darius", "Samira",
+    "Katarina, Noxus'un efsanevi suikastçısı General Du Couteau'nun kızıdır.", "Replik", "Violence solves everything.", "Şiddet her şeyi çözer."],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Jax", "Master Yi", "Fiora", "Tryndamere",
+    "Jax'in efsanevi silahı aslında sıradan bir sokak lambasıdır.", "Replik", "Imagine if I had a real weapon.", "Bir de gerçek bir silahım olsaydı..."],
+  ["lol", 3, "Bu replik hangi şampiyona ait?", "Kindred", "Aphelios", "Yorick", "Karthus",
+    "Kindred, ölümün iki yüzü olan Kuzu ve Kurt'tan oluşur.", "Replik", "Never one without the other.", "Biri olmadan diğeri asla."],
+
+  /* =================== REPLİKLER: Valorant =================== */
+  ["val", 2, "Bu replik hangi ajana ait?", "Jett", "Neon", "Raze", "Reyna",
+    "Hızına yakışır biçimde Jett'in replikleri hep kısa ve kendinden emindir.", "Replik", "Get out of my way!", "Çekilin yolumdan!"],
+  ["val", 2, "Bu replik hangi ajana ait?", "Sage", "Skye", "Astra", "Clove",
+    "Sage bu sözü, düşen bir takım arkadaşını hayata döndürürken söyler.", "Replik", "Your duty is not over.", "Görevin henüz bitmedi."],
+  ["val", 2, "Bu replik hangi ajana ait?", "Raze", "Brimstone", "KAY/O", "Breach",
+    "Raze'in patlayıcı tutkusu, repliklerinin neredeyse hepsine yansır.", "Replik", "Fire in the hole!", "Bomba geliyor!"],
+  ["val", 2, "Bu replik hangi ajana ait?", "Brimstone", "Phoenix", "Viper", "Sova",
+    "Brimstone ultisinde Protokol'ün uydusundan yörüngesel bir saldırı çağırır.", "Replik", "Prepare for hellfire!", "Cehennem ateşine hazırlanın!"],
+  ["val", 2, "Bu replik hangi ajana ait?", "Viper", "Omen", "Reyna", "Astra",
+    "Viper'ın ultisi, alanı zehirli bir bulutla kaplayarak tam da bu “dünyayı” yaratır.", "Replik", "Welcome to my world!", "Dünyama hoş geldiniz!"],
+  ["val", 3, "Bu replik hangi ajana ait?", "Sova", "Fade", "Skye", "Chamber",
+    "Sova, Rus tundralarında büyümüş usta bir iz sürücü ve okçudur.", "Replik", "I am the hunter!", "Avcı benim!"],
+  ["val", 3, "Bu replik hangi ajana ait?", "Killjoy", "Cypher", "Deadlock", "Sage",
+    "Killjoy'un ultisi Lockdown, alandaki rakipleri bir süreliğine tamamen etkisiz bırakabilir.", "Replik", "You should run.", "Kaçsan iyi olur."],
+  ["val", 3, "Bu replik hangi ajana ait?", "Reyna", "Fade", "Phoenix", "Iso",
+    "Reyna'nın ultisi Empress, onu her öldürmeyle güçlenen bir avcıya dönüştürür.", "Replik", "They will cower!", "Korkudan sinecekler!"],
+  ["val", 3, "Bu replik hangi ajana ait?", "Cypher", "Sova", "Fade", "Killjoy",
+    "Cypher bu bilgiyi ultisiyle, düşmüş bir rakibin bedeninden çalar.", "Replik", "I know exactly where you are.", "Tam olarak nerede olduğunu biliyorum."],
+  ["val", 3, "Bu replik hangi ajana ait?", "Breach", "KAY/O", "Raze", "Gekko",
+    "Breach'in ultisi Rolling Thunder, önündeki herkesi havaya fırlatan bir sarsıntı dalgasıdır.", "Replik", "Off your feet!", "Ayaklarınızı yerden kesiyorum!"],
+  ["val", 3, "Bu replik hangi ajana ait?", "Astra", "Harbor", "Omen", "Viper",
+    "Astra'nın ultisi Cosmic Divide, haritayı ikiye bölen kozmik bir duvar oluşturur.", "Replik", "You're divided!", "Bölündünüz!"],
+  ["val", 3, "Bu replik hangi ajana ait?", "Chamber", "Iso", "Cypher", "Yoru",
+    "Chamber ultisinde kendi tasarladığı güçlü keskin nişancı tüfeği Tour De Force'u çıkarır.", "Replik", "You want to play? Let's play.", "Oynamak mı istiyorsun? Hadi oynayalım."],
+
+  /* =================== REPLİKLER: The Witcher 3 =================== */
+  ["witcher", 2, "Bu replik kime ait?", "Geralt", "Vesemir", "Eskel", "Lambert",
+    "Bu kısa replik hayranlar arasında efsaneleşti; sayısız videoya ve şakaya konu oldu.", "Replik", "Wind's howling.", "Rüzgâr uğulduyor."],
+  ["witcher", 2, "Bu şarkıyı Netflix dizisinde kim söyler?", "Jaskier (Dandelion)", "Geralt", "Yennefer", "Priscilla",
+    "Şarkı, dizi yayınlandıktan sonra internette bir fenomene dönüştü.", "Netflix dizisi", "Toss a coin to your Witcher...", "Witcher'ına bir sikke at..."],
+  ["witcher", 3, "Bu replik kime ait?", "Geralt", "Ciri", "Yennefer", "Dandelion",
+    "Geralt bu sözü, madalyonu bir güç noktasının yakınında titrediğinde söyler.", "Replik", "Place of power. Gotta be.", "Güç noktası. Kesin öyle."],
+  ["witcher", 3, "Geralt'ın Kaer Morhen'de söylediği bu ünlü replik kimin hakkındadır?", "Lambert", "Eskel", "Vesemir", "Letho",
+    "Bu replik, hayranların en çok alıntıladığı Geralt sözlerinden biridir.", "Replik", "Lambert, Lambert, what a prick.", "Lambert, Lambert... ne pislik."],
+  ["witcher", 3, "Bu replik kime ait?", "Geralt", "Zoltan", "Vesemir", "Lambert",
+    "Geralt bu tür iğneleyici yorumları dövüşün tam ortasında, canavarlara söylemeyi sever.", "Replik", "Damn, you're ugly.", "Lanet olsun, ne çirkinsin."],
+  ["witcher", 4, "Sapkowski'nin kitaplarındaki bu ünlü söz kime aittir?", "Geralt", "Stregobor", "Yennefer", "Dandelion",
+    "Geralt bu sözü, kendisinden “ehven-i şer”i seçmesi istendiğinde söyler; hikâye Blaviken'de kanla biter.", "Kitaplar ve geçmiş", "Evil is evil. Lesser, greater, middling... it's all the same.", "Kötülük kötülüktür. Küçüğü, büyüğü, orta karar olanı... hepsi aynı."],
+
+  /* =================== REPLİKLER: Crysis =================== */
+  ["crysis", 2, "Bu ses kime ya da neye aittir?", "Nanosuit'in yapay zekâsı", "Prophet", "Psycho", "Hargreave",
+    "Orijinal Crysis'te her mod değişiminde Nanosuit'in sesi duyulur; en çok taklit edilen de bu oldu.", "Replik", "Maximum armor!", "Maksimum zırh!"],
+  ["crysis", 3, "Nanosuit bu sesle hangi moda geçer?", "Güç", "Zırh", "Hız", "Görünmezlik",
+    "Bu modda Nomad, düşmanları ve hatta tavukları bile çok uzağa fırlatabilir.", "Replik", "Maximum strength!", "Maksimum güç!"],
+
+  /* =================== EK: Rainbow Six Siege =================== */
+  ["siege", 2, "Duvarların ardındaki kalp atışlarını algılayan FBI SWAT savunmacısı kimdir?", "Pulse", "Valkyrie", "Jäger", "Smoke",
+    "Pulse, takımına duvarın ardındaki rakiplerin yerini bildiren klasik bir bilgi toplayıcıdır.", "Operatörler"],
+  ["siege", 2, "Uzaktan patlatılan zehirli gaz bidonlarıyla bilinen SAS savunmacısı kimdir?", "Smoke", "Mute", "Thatcher", "Lesion",
+    "Smoke'un gerçek adı James Porter'dır.", "Operatörler"],
+  ["siege", 2, "Sinyal bozucularıyla dronları ve elektronik aygıtları durduran genç SAS savunmacısı kimdir?", "Mute", "Smoke", "Bandit", "Kaid",
+    "Mute'un gerçek adı Mark R. Chandar'dır.", "Operatörler"],
+  ["siege", 2, "Şok dronuyla savunmacıların aygıtlarını yok eden GIGN saldırganı kimdir?", "Twitch", "Lion", "IQ", "Dokkaebi",
+    "Twitch'in gerçek adı Emmanuelle Pichon'dur.", "Operatörler"],
+  ["siege", 3, "Gerçek adı Siu Mei Lin olan Hong Konglu operatör kimdir?", "Ying", "Lesion", "Hibana", "Frost",
+    "Ying'in Candela bombaları, art arda patlayan küçük ışık çakmalarından oluşur.", "Operatörler"],
+  ["siege", 3, "Siege X ile gelen, iki takımın 6'ya 6 savaştığı yeni mod hangisidir?", "Dual Front", "Arcade", "Takım Ölüm Maçı", "Outbreak",
+    "Dual Front'ta iki takım aynı anda hem saldırır hem savunur.", "Siege X"],
+  ["siege", 4, "Thermite aslen hangi ABD eyaletindendir?", "Teksas", "Kaliforniya", "Florida", "Arizona",
+    "Thermite, FBI SWAT'ın sakin ve son derece profesyonel bir saldırganıdır.", "Operatörler"]
 ];
+
+// Rastgele bilgi havuzu: her doğru/yanlış cevaptan sonra sorunun oyunundan biri seçilir. [etiket, bilgi]
+const FUN = {
+  lol: [
+    ['Perde arkası', "League of Legends ilk duyurulduğunda adı “League of Legends: Clash of Fates” idi."],
+    ['Perde arkası', "Arcane'in yapımı yaklaşık altı yıl sürdü."],
+    ['Rekor', "Arcane, 2022'de Emmy'de En İyi Animasyon Programı ödülünü kazandı."],
+    ['Ses ve müzik', "Arcane'in açılış şarkısı “Enemy”, Imagine Dragons ile JID'in ortak şarkısıdır."],
+    ['Hayran kültürü', "K/DA, 2018 Worlds açılışında “POP/STARS” şarkısıyla sahneye çıkan sanal bir K-pop grubudur."],
+    ['Rekor', "Worlds 2017 açılışında, artırılmış gerçeklikle yaratılan dev bir Elder Dragon stadyumun üzerinde uçtu."],
+    ['Sayılarla', "İlk Dünya Şampiyonası'nın toplam ödül havuzu 100.000 dolardı; bugün milyonlarca dolarla ölçülüyor."],
+    ['Hayran kültürü', "Faker'ın gerçek adı Lee Sang-hyeok'tur; hayranları ona “Yenilmez Şeytan Kral” der."],
+    ['Gizli detay', "Poro'lar Howling Abyss'in sevimli maskotlarıdır ve Poro-Snax ile beslenirler."],
+    ['Perde arkası', "Teamfight Tactics, 2019'da League'in içinde bir oyun modu olarak doğdu; bugün telefonda da oynanabiliyor."],
+    ['Rekor', "DRX, 2022'de turnuvaya play-in aşamasından başlayıp Dünya Şampiyonu olan ilk takım oldu."],
+    ['Sayılarla', "League of Legends'ta 170'ten fazla şampiyon var."],
+    ['Gizli detay', "Jinx oyuna 2013'te geldi; Arcane'den tam sekiz yıl önce."],
+    ['Gizli detay', "Jhin'in silahı Whisper dört mermi alır ve dördüncü mermi her zaman kritik vuruştur."],
+    ['Perde arkası', "Riot Games, 2015'ten beri tamamen Tencent'e aittir."]
+  ],
+  val: [
+    ['Sayılarla', "Bir Valorant rauntu 1 dakika 40 saniye sürer."],
+    ['Sayılarla', "Kurulan Spike, 45 saniye sonra patlar."],
+    ['Perde arkası', "Valorant'ın geliştirme sürecindeki kod adı “Project A” idi."],
+    ['Perde arkası', "Riot, Valorant için bilgisayarın çekirdek seviyesinde çalışan Vanguard adlı bir hile karşıtı sistem geliştirdi."],
+    ['Hayran kültürü', "Fade, Valorant kadrosuna katılan ilk Türk ajandır."],
+    ['Rekor', "Valorant Champions 2022 İstanbul'da oynandı ve kupayı Brezilyalı LOUD kaldırdı."],
+    ['Gizli detay', "Haritaların çoğu gerçek yerlerden ilham alır: Ascent İtalya'da, Bind Fas'ta, Haven Bhutan'da, Split Japonya'da geçer."],
+    ['Perde arkası', "Valorant'ın konsol sürümü 2024'te PlayStation 5 ve Xbox Series X|S için çıktı."],
+    ['Gizli detay', "Elderflame silah kaplamaları minik ejderhalar biçimindedir."],
+    ['Gizli detay', "“Ace”, bir oyuncunun rakip takımın beşini de tek rauntta indirmesidir; ekranda özel bir kutlama belirir."],
+    ['Hayran kültürü', "Oyuncular, Sage'in duvarını beklenmedik yüksekliklere tırmanmak için kullanmayı çok sever."],
+    ['Gizli detay', "Jett'in ultisinde bıçaklar, her öldürmede yeniden dolar."]
+  ],
+  witcher: [
+    ['Rekor', "The Witcher 3, 250'den fazla Yılın Oyunu ödülü kazandı."],
+    ['Ses ve müzik', "Priscilla'nın şarkısı “The Wolven Storm”, oyunun farklı dillerdeki sürümlerinde ayrı ayrı seslendirildi."],
+    ['Perde arkası', "Geralt'ı Lehçe sürümde Jacek Rozenek, İngilizcede Doug Cockle seslendirir."],
+    ['Perde arkası', "Oyunun yeni nesil sürümü Aralık 2022'de çıktı ve Netflix dizisinden esinlenen zırhlar ekledi."],
+    ['Rekor', "Blood and Wine, The Game Awards 2016'da En İyi RPG ödülünü aldı."],
+    ['Hayran kültürü', "Roach'un çatılara ve ağaçlara tırmanması, oyunun en sevilen hatalarından biri oldu."],
+    ['Gizli detay', "Geralt'ın sakalı oyun ilerledikçe gerçek zamanlı olarak uzar; berberde kestirebilirsin."],
+    ['Perde arkası', "Sapkowski'nin ilk Witcher öyküsü 1986'da bir dergi yarışması için yazıldı."],
+    ['Hayran kültürü', "Netflix dizisinde Geralt'ı ilk üç sezon Henry Cavill, dördüncü sezonda Liam Hemsworth canlandırdı."],
+    ['Perde arkası', "CD Projekt, DRM'siz oyun mağazası GOG'un da sahibidir."],
+    ['Perde arkası', "Serinin bir sonraki ana oyununda kahraman Geralt değil, Ciri olacak."],
+    ['Gizli detay', "Witcher 3'te güç noktalarını bulmak Geralt'a ek yetenek puanı kazandırır."],
+    ['Hayran kültürü', "Hayranlar, Kaer Morhen'deki sarhoş witcher gecesini oyunun en eğlenceli sahnelerinden biri sayar."],
+    ['Gizli detay', "Gwent kartlarını toplamak, oyunda başlı başına koca bir yan görev zinciridir."]
+  ],
+  crysis: [
+    ['Perde arkası', "Crytek'i 1999'da Türk asıllı Cevat, Avni ve Faruk Yerli kardeşler kurdu."],
+    ['Hayran kültürü', "“But can it run Crysis?” sorusu, yıllarca yeni bilgisayarlar için bir test sözü oldu."],
+    ['Gizli detay', "Crysis Remastered'da en yüksek grafik ayarının adı tam olarak “Can it run Crysis?”tir."],
+    ['Ses ve müzik', "Crysis 2'nin ana temasını Hans Zimmer besteledi."],
+    ['Perde arkası', "Crysis 2'nin hikâyesini bilimkurgu yazarı Richard Morgan yazdı."],
+    ['Perde arkası', "Crysis Warhead, Crytek'in Budapeşte stüdyosunda geliştirildi."],
+    ['Hayran kültürü', "Orijinal Crysis'te Güç modunda tavukları ve kaplumbağaları fırlatmak, oyuncuların en sevdiği eğlencelerdendi."],
+    ['Perde arkası', "Crysis 2, serinin PC ve konsollara aynı anda çıkan ilk oyunuydu."],
+    ['Gizli detay', "Orijinal Crysis'in en yüksek grafik ayarları başlangıçta yalnızca DirectX 10 ile açılabiliyordu."],
+    ['Perde arkası', "Crysis 4, Ocak 2022'de duyuruldu."],
+    ['Gizli detay', "CryEngine ilk kez Far Cry'da kullanıldı; Crysis motorun ikinci sürümünü tanıttı."],
+    ['Hayran kültürü', "Crysis, çıkışından yıllar sonra bile ekran kartı incelemelerinde test oyunu olarak kullanıldı."]
+  ],
+  siege: [
+    ['Gizli detay', "Siege'de duvarları ve zeminleri parçalamayı sağlayan yıkım sisteminin adı RealBlast'tir."],
+    ['Hayran kültürü', "Tachanka, topluluk tarafından yıllarca “Lord Tachanka” diye yüceltildi."],
+    ['Perde arkası', "Operation Health sezonunda yeni operatör yerine tamamen hata düzeltmeye odaklanıldı."],
+    ['Perde arkası', "Six Invitational, 2017'den beri her yıl düzenleniyor."],
+    ['Perde arkası', "Siege X, Haziran 2025'te temel oyunu ücretsiz oynanır hale getirdi."],
+    ['Perde arkası', "Rainbow Six serisinin ilk oyunu 1998'de çıktı."],
+    ['Perde arkası', "Outbreak etkinliği 2018'de yayınlandı ve sonradan Rainbow Six Extraction oyununa dönüştü."],
+    ['Gizli detay', "Her raundun hazırlık evresinde saldırganlar, bina içini küçük dronlarla keşfeder."],
+    ['Gizli detay', "Siege'in ilk günlerinde herkesin kullanabildiği isimsiz operatörlere “Recruit” deniyordu."],
+    ['Gizli detay', "Güçlendirilmiş duvarları yalnızca belirli operatörler ve aygıtlar açabilir."],
+    ['Hayran kültürü', "Siege, çıkışından on yıl sonra bile yeni operatörlerle güncellenmeye devam ediyor."]
+  ]
+};
 
 // Stable id from the question text, so play history survives edits to the bank.
 const hashId = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
-const BANK = RAW.map(r => ({ id: r[0] + '-' + hashId(r[2]), g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], ctx: r[8] || '' }));
+const BANK = RAW.map(r => ({ id: r[0] + '-' + hashId(r[2] + (r[9] || '')), g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], ctx: r[8] || '', quote: r[9] || '', quoteTr: r[10] || '' }));
 
 /* ================= Helpers ================= */
 const store = {
@@ -1368,6 +1617,7 @@ const limitFor = i => (i < 5 ? 30 : i < 10 ? 45 : 0);
 const safeAmount = i => (i >= 10 ? PRIZES[9] : i >= 5 ? PRIZES[4] : 0);
 const gameColor = g => 'var(--c-' + g + ')';
 const bestKey = () => S.cat + ':' + S.diff;
+const langOf = g => (CAT[g] && CAT[g].lang) || 'tr';
 const setTheme = g => { if (document.body.dataset.g !== g) document.body.dataset.g = g; };
 
 /* ================= Sound ================= */
@@ -1430,7 +1680,7 @@ const Snd = (() => {
 /* ================= State ================= */
 function freshRun() {
   return { qs: [], i: 0, phase: 'answering', sel: null, hidden: [], used: { fifty: false, chat: false, call: false },
-    panel: null, chat: null, call: null, calling: null, mateChoices: null, result: null, outcome: null, winnings: 0, log: [],
+    panel: null, chat: null, call: null, calling: null, mateChoices: null, fun: null, result: null, outcome: null, winnings: 0, log: [],
     timeLeft: null, busy: false, newBest: false, climbed: -1 };
 }
 const S = Object.assign({ v: 5, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
@@ -1463,7 +1713,7 @@ function buildRun(cat, diff) {
   S.runNo = runNo;
   return run.map(q => {
     const opts = shuffle([q.right].concat(q.wrong));
-    return { id: q.id, g: q.g, t: q.t, ctx: q.ctx, q: q.q, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
+    return { id: q.id, g: q.g, t: q.t, ctx: q.ctx, q: q.q, quote: q.quote, quoteTr: q.quoteTr, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
   });
 }
 
@@ -1487,7 +1737,7 @@ function renderStart() {
     const b = best[c.id + ':' + S.diff];
     return '<button type="button" class="cat" role="radio" data-cat="' + c.id + '" aria-checked="' + (S.cat === c.id) + '" style="--c:' + gameColor(c.id) + '">' +
       '<span class="cat-in"><span class="cat-mono">' + c.mono + '</span>' +
-      '<span class="cat-name">' + esc(c.name) + '</span>' +
+      '<span class="cat-name" lang="' + langOf(c.id) + '">' + esc(c.name) + '</span>' +
       '<span class="cat-blurb">' + esc(c.blurb) + '</span>' +
       '<span class="cat-meta">' + qs.length + ' soru · ' + (fresh === qs.length ? 'hepsi yeni' : fresh + ' yeni') + (b ? ' · Rekor <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
   }).join('');
@@ -1501,7 +1751,9 @@ function renderClimb() {
   $('climb').innerHTML = PRIZES.map((p, k) => {
     const h = 12 + Math.pow(k / 14, 1.35) * 88;
     const cls = k === 14 ? 'top' : CHECKPOINTS.includes(k) ? 'cp' : '';
-    return '<i class="' + cls + '" style="height:' + h.toFixed(1) + '%"></i>';
+    const mix = Math.round((k / 14) * 100);
+    const bg = k === 14 ? 'linear-gradient(var(--a2), var(--gold))' : 'color-mix(in srgb, var(--a2) ' + mix + '%, var(--a1))';
+    return '<i class="' + cls + '" style="height:' + h.toFixed(1) + '%;background:' + bg + ';opacity:' + (0.45 + k / 28).toFixed(2) + '"></i>';
   }).join('');
 }
 
@@ -1518,7 +1770,7 @@ function renderGame() {
 function renderHud() {
   const c = CAT[S.cat];
   const chip = $('cat-chip');
-  chip.textContent = c.name + ' · ' + DIFFS[S.diff].name;
+  chip.innerHTML = '<span lang="' + langOf(c.id) + '">' + esc(c.name) + '</span> · ' + esc(DIFFS[S.diff].name);
   chip.style.setProperty('--c', gameColor(c.id));
   const canUse = S.phase === 'answering' && !S.busy;
   [['fifty', 'll-fifty'], ['chat', 'll-chat'], ['call', 'll-call']].forEach(([k, id]) => {
@@ -1548,10 +1800,15 @@ function renderQuestion() {
   $('q-plate').style.setProperty('--gc', gameColor(q.g));
   $('q-badge').textContent = CAT[q.g].mono;
   $('q-gname').textContent = CAT[q.g].name;
+  $('q-gname').lang = langOf(q.g);
   $('q-ctx').textContent = q.ctx;
   $('q-ctx').hidden = !q.ctx;
   $('q-tier').textContent = TIERS[q.t];
   $('q-text').textContent = q.q;
+  $('q-quote').hidden = !q.quote;
+  $('q-plate').classList.toggle('has-quote', !!q.quote);
+  $('q-quote-en').textContent = q.quote || '';
+  $('q-quote-tr').textContent = q.quoteTr || '';
 }
 
 function renderAnswers() {
@@ -1626,7 +1883,7 @@ function renderDock() {
     }
     d.className = 'dock ' + cls;
     d.innerHTML = '<div class="dock-body"><p class="dock-title">' + title + '</p><p class="dock-text">' + text + '</p>' +
-      '<p class="fact"><span>Biliyor muydun?</span>' + esc(q.f) + '</p></div>' +
+      factCards(q) + '</div>' +
       '<button type="button" class="btn btn-gold" data-act="next">' + btn + '</button>';
   }
 }
@@ -1733,9 +1990,9 @@ function renderResult() {
     else if (l.timeout) a = '<span class="no">✗ Süre bitti</span> · Cevap: ' + right;
     else a = '<span class="no">✗ ' + LETTERS[l.picked] + '. ' + esc(q.opts[l.picked]) + '</span> · Cevap: ' + right;
     return '<li class="rc' + (l.ok ? '' : l.walked ? ' walk' : ' miss') + '"><div class="rc-top"><span class="rc-n">S' + (l.i + 1) + ' · ' + fmt(PRIZES[l.i]) + '</span>' +
-      '<span class="chip" style="--c:' + gameColor(q.g) + '">' + esc(CAT[q.g].name) + '</span>' +
+      '<span class="chip" lang="' + langOf(q.g) + '" style="--c:' + gameColor(q.g) + '">' + esc(CAT[q.g].name) + '</span>' +
       (q.ctx ? '<span class="rc-ctx">' + esc(q.ctx) + '</span>' : '') + '</div>' +
-      '<p class="rc-q">' + esc(q.q) + '</p><p class="rc-a">' + a + '</p></li>';
+      '<p class="rc-q">' + (q.quote ? '<q class="rc-quote" lang="en">' + esc(q.quote) + '</q> ' : '') + esc(q.q) + '</p><p class="rc-a">' + a + '</p></li>';
   }).join('');
 }
 
@@ -1827,6 +2084,7 @@ function reveal() {
     Snd.wrong();
   }
   renderGame();
+  if (ok) celebrate(S.outcome === 'win' ? 3 : CHECKPOINTS.includes(S.i) ? 2 : 1);
   focusDockButton();
 }
 
@@ -1852,7 +2110,8 @@ function advance() {
   if (S.phase !== 'revealed') return;
   if (S.outcome) { finish(); return; }
   S.i += 1;
-  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, mateChoices: null, result: null, timeLeft: null, busy: false, climbed: -1 });
+  FX.clear();
+  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, mateChoices: null, fun: null, result: null, timeLeft: null, busy: false, climbed: -1 });
   renderGame();
   markShown();
   flagGameSwitch();
@@ -1866,9 +2125,14 @@ function finish() {
   S.newBest = S.winnings > 0 && S.winnings > (best[bestKey()] || 0);
   if (S.newBest) { best[bestKey()] = S.winnings; store.set('best', best); }
   S.screen = 'result';
+  FX.clear();
   renderAll();
   window.scrollTo(0, 0);
   $('r-title').focus({ preventScroll: true });
+  if (S.outcome === 'win') {
+    const r = $('r-prize').getBoundingClientRect();
+    setTimeout(() => FX.burst(r.left + r.width / 2, r.top + r.height / 2, 140, 11), 150);
+  }
 }
 
 function focusDockButton() {
@@ -2030,6 +2294,103 @@ function callMate(id) {
     S.calling = null; S.busy = false;
     renderGame();
   }, reduced ? 300 : m.style === 'speed' ? 600 : 1600);
+}
+
+
+/* ================= Fun facts and confetti ================= */
+const SVG = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+const FACT_ICONS = {
+  note: SVG('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>'),
+  'Perde arkası': SVG('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 7l2 4M12 7l2 4M17 7l2 4"/>'),
+  'Gizli detay': SVG('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  'Hayran kültürü': SVG('<path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>'),
+  'Rekor': SVG('<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>'),
+  'Sayılarla': SVG('<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/>'),
+  'Ses ve müzik': SVG('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
+  spark: SVG('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>')
+};
+
+// A random fact from the question's game, least-recently-shown first so they rarely repeat.
+function pickFun(g) {
+  const list = FUN[g] || [];
+  if (!list.length) return null;
+  const hist = store.get('funHist', {});
+  const n = (Number(store.get('funN', 0)) || 0) + 1;
+  const idx = list.map((f, i) => [(hist[g + i] || 0) + Math.random() * 0.9, i]).sort((a, b) => a[0] - b[0])[0][1];
+  hist[g + idx] = n;
+  store.set('funHist', hist);
+  store.set('funN', n);
+  return { label: list[idx][0], text: list[idx][1] };
+}
+
+function factCards(q) {
+  if (!S.fun) S.fun = pickFun(q.g);
+  const card = (key, icon, label, text) => '<div class="fact-card" style="--fk: var(' + key + ')"><span class="fact-ico">' + icon + '</span>' +
+    '<span class="fact-k">' + esc(label) + '</span><p>' + esc(text) + '</p></div>';
+  return '<div class="facts">' + card('--a3', FACT_ICONS.note, 'Bu soru hakkında', q.f) +
+    (S.fun ? card('--a2', FACT_ICONS[S.fun.label] || FACT_ICONS.spark, 'Rastgele bilgi · ' + S.fun.label, S.fun.text) : '') + '</div>';
+}
+
+const FX = (() => {
+  let cv = null, ctx = null, parts = [], raf = 0;
+  function resize() {
+    const d = window.devicePixelRatio || 1;
+    cv.width = innerWidth * d; cv.height = innerHeight * d;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function ensure() {
+    if (cv) return;
+    cv = document.createElement('canvas');
+    cv.className = 'fx';
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    ctx = cv.getContext('2d');
+    resize();
+    window.addEventListener('resize', resize);
+  }
+  function palette() {
+    const cs = getComputedStyle(document.body);
+    return ['--a1', '--a2', '--a3', '--a4', '--gold'].map(v => cs.getPropertyValue(v).trim()).filter(Boolean);
+  }
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.age < p.life);
+    for (const p of parts) {
+      p.age += 1; p.vx *= 0.985; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p.age / p.life);
+      ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+    if (!raf) ctx.clearRect(0, 0, innerWidth, innerHeight);
+  }
+  return {
+    clear() { parts = []; if (ctx) ctx.clearRect(0, 0, innerWidth, innerHeight); },
+    burst(x, y, n, power) {
+      if (reduced) return;
+      ensure();
+      const cols = palette();
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * power;
+        parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - power * 0.55, g: 0.16 + Math.random() * 0.1,
+          life: 38 + Math.random() * 38, age: 0, w: 4 + Math.random() * 5, h: 6 + Math.random() * 8,
+          r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[i % cols.length] || '#fff' });
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+  };
+})();
+
+// level 1: correct answer, 2: checkpoint, 3: the million.
+function celebrate(level) {
+  const el = document.querySelector('#answers .ans.is-good');
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  FX.burst(r.left + r.width / 2, r.top + r.height / 2, [0, 44, 90, 130][level], [0, 7, 9, 11][level]);
+  if (level === 3) [0.2, 0.5, 0.8].forEach((fx, i) => setTimeout(() => FX.burst(innerWidth * fx, innerHeight * 0.25, 100, 10), 300 + i * 260));
 }
 
 /* ================= Events ================= */

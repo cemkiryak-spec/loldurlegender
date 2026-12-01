@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Cinzel:wght@600;700&family=Bebas+Neue&family=Cormorant+Garamond:wght@600;700&family=Exo+2:wght@600;700;800&family=Saira+Condensed:wght@600;700&display=swap">
 <style>
 /* Layout: esports broadcast stage. HUD bar on top, question and answer plates center stage, prize ladder rail on the right (a pip strip on phones). */
 :root {
@@ -59,10 +59,8 @@ button { font: inherit; color: inherit; }
 
 .backdrop {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  background:
-    radial-gradient(60% 45% at 50% -8%, var(--glow), transparent 70%),
-    radial-gradient(45% 40% at 90% 110%, var(--glow-gold), transparent 70%),
-    var(--bg);
+  background: var(--art), var(--bg);
+  transition: background-color .45s ease;
 }
 .backdrop::after {
   content: ""; position: absolute; left: -20%; right: -20%; bottom: 0; height: 42%;
@@ -74,7 +72,95 @@ button { font: inherit; color: inherit; }
   transform-origin: bottom center;
   -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%);
           mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  opacity: var(--floor);
 }
+
+/* ---------- Game themes: each game restyles the whole stage ---------- */
+body {
+  --f-q: var(--f-body);
+  --qcut: 18px;
+  --floor: 1;
+  --art: radial-gradient(60% 45% at 50% -8%, rgba(124, 112, 255, 0.34), transparent 70%),
+    radial-gradient(45% 40% at 90% 110%, rgba(244, 200, 79, 0.10), transparent 70%);
+  font-synthesis: none;
+  transition: background-color .45s ease, color .45s ease;
+}
+/* League of Legends: hextech gold on deep navy, Beaufort-like serif, hexagon pattern */
+body[data-g="lol"] {
+  --bg: #010a13; --bg-2: #0a1428; --plate: #0b1a2c; --plate-2: #11263d;
+  --line: #3c3014; --line-hi: #785a28; --ink: #f0e6d2; --ink-2: #a8a290; --ink-3: #6e6a5e;
+  --gold: #c8aa6e; --gold-2: #f0e6d2; --on-gold: #010a13;
+  --grid: rgba(200, 170, 110, 0.10); --floor: 0;
+  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --cut: 4px; --qcut: 8px;
+  --art: radial-gradient(70% 50% at 50% -12%, rgba(10, 200, 185, 0.20), transparent 70%),
+    radial-gradient(45% 40% at 90% 110%, rgba(200, 170, 110, 0.14), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32V66' fill='none' stroke='%23c8aa6e' stroke-opacity='.09'/%3E%3C/svg%3E");
+}
+body[data-g="lol"] .qplate-in { box-shadow: inset 0 0 0 1px rgba(200, 170, 110, 0.18); }
+/* Valorant: red on off-black navy, tall condensed caps, sharp angled cuts and slashes */
+body[data-g="val"] {
+  --bg: #0f1923; --bg-2: #16222d; --plate: #1c2a36; --plate-2: #253645;
+  --line: #2f4050; --line-hi: #ff4655; --ink: #ece8e1; --ink-2: #b4bcc4; --ink-3: #75828f;
+  --gold: #ff4655; --gold-2: #ff8a94; --on-gold: #0f1923;
+  --grid: rgba(255, 70, 85, 0.10); --floor: .7;
+  --f-display: "Bebas Neue", "Oswald", Impact, sans-serif;
+  --cut: 16px; --qcut: 26px;
+  --art: linear-gradient(118deg, transparent 0 58%, rgba(255, 70, 85, 0.09) 58% 66%, transparent 66%),
+    repeating-linear-gradient(118deg, rgba(236, 232, 225, 0.025) 0 2px, transparent 2px 26px),
+    radial-gradient(60% 45% at 15% -10%, rgba(255, 70, 85, 0.20), transparent 70%);
+}
+body[data-g="val"] .qnum, body[data-g="val"] .qfor, body[data-g="val"] .dock-title { letter-spacing: .06em; font-size: 26px; }
+/* The Witcher 3: parchment ink on charred stone, book serif, silver accent and ember glow */
+body[data-g="witcher"] {
+  --bg: #0d0c0a; --bg-2: #16140f; --plate: #1b1813; --plate-2: #27221a;
+  --line: #3a3326; --line-hi: #7a6a4b; --ink: #ece4d0; --ink-2: #b8ad92; --ink-3: #7d745f;
+  --gold: #d7dde3; --gold-2: #ffffff; --on-gold: #15130f;
+  --floor: 0;
+  --f-display: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  --f-q: "Cormorant Garamond", Georgia, serif;
+  --cut: 0px; --qcut: 0px;
+  --art: radial-gradient(80% 55% at 50% 120%, rgba(160, 30, 20, 0.30), transparent 70%),
+    radial-gradient(60% 40% at 50% -10%, rgba(215, 221, 227, 0.08), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .86 0 0 0 0 .72 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body[data-g="witcher"] .qtext { font-size: clamp(23px, 2.9vw, 30px); font-weight: 700; line-height: 1.25; }
+body[data-g="witcher"] .ans-t { font-size: 19px; }
+/* Crysis: nanosuit HUD, green on black, scanlines, corner brackets */
+body[data-g="crysis"] {
+  --bg: #04080a; --bg-2: #0a1214; --plate: #0c1719; --plate-2: #112427;
+  --line: #1c3a36; --line-hi: #3fae7f; --ink: #e1f6ee; --ink-2: #9ccbb9; --ink-3: #5f8676;
+  --gold: #8fe36b; --gold-2: #c8ffb0; --on-gold: #04140a;
+  --grid: rgba(143, 227, 107, 0.12); --floor: 1;
+  --f-display: "Exo 2", "Chakra Petch", system-ui, sans-serif;
+  --cut: 10px; --qcut: 14px;
+  --art: repeating-linear-gradient(0deg, rgba(143, 227, 107, 0.035) 0 1px, transparent 1px 3px),
+    radial-gradient(60% 45% at 50% -10%, rgba(94, 230, 255, 0.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32V66' fill='none' stroke='%238fe36b' stroke-opacity='.06'/%3E%3C/svg%3E");
+}
+body[data-g="crysis"] .qplate-in {
+  background:
+    linear-gradient(var(--gold), var(--gold)) top 10px left 10px / 18px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) top 10px left 10px / 2px 18px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom 10px right 10px / 18px 2px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) bottom 10px right 10px / 2px 18px no-repeat,
+    var(--plate);
+}
+/* Rainbow Six Siege: tactical blueprint grid, steel blue, condensed type, hazard stripe */
+body[data-g="siege"] {
+  --bg: #0b0f14; --bg-2: #121820; --plate: #18202a; --plate-2: #212b37;
+  --line: #2b3746; --line-hi: #4e6a8a; --ink: #e8eef4; --ink-2: #a8b6c4; --ink-3: #6a7a8b;
+  --gold: #4ea3ff; --gold-2: #9ccbff; --on-gold: #06121f;
+  --floor: 0;
+  --f-display: "Saira Condensed", "Barlow Condensed", system-ui, sans-serif;
+  --cut: 2px; --qcut: 2px;
+  --art: linear-gradient(rgba(78, 163, 255, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(78, 163, 255, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(rgba(78, 163, 255, 0.10) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(78, 163, 255, 0.10) 1px, transparent 1px) 0 0 / 120px 120px,
+    radial-gradient(55% 45% at 85% -10%, rgba(245, 165, 36, 0.14), transparent 70%);
+}
+body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradient(-45deg, #f5a524 0 10px, transparent 10px 20px) bottom / 100% 3px no-repeat; }
 
 .app {
   position: relative; z-index: 1;
@@ -243,8 +329,8 @@ button { font: inherit; color: inherit; }
 .qbanner.swap .qbadge, .qbanner.swap .qgame { animation: bannerIn .55s cubic-bezier(.2, .8, .2, 1); }
 @keyframes bannerIn { from { transform: translateX(-14px); opacity: .5; } to { transform: none; opacity: 1; } }
 .qplate-in { background: var(--plate); padding: 18px 26px 24px; min-height: 120px; display: grid; gap: 12px; align-content: center; }
-.qplate, .qplate-in { clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
-.qtext { margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.qplate, .qplate-in { clip-path: polygon(var(--qcut) 0, 100% 0, 100% calc(100% - var(--qcut)), calc(100% - var(--qcut)) 100%, 0 100%, 0 var(--qcut)); }
+.qtext { font-family: var(--f-q); margin: 0; font-size: clamp(19px, 2.4vw, 25px); font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .qtext:focus, .result-title:focus { outline: none; }
 
 .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -314,11 +400,13 @@ button { font: inherit; color: inherit; }
 .mates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .mate { appearance: none; cursor: pointer; text-align: left; border: 1.5px solid var(--line-hi); background: var(--plate); padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; transition: background .15s, border-color .15s; }
 .mate:hover { background: var(--plate-2); border-color: var(--gold); }
-.mate-av { width: 34px; height: 34px; flex: none; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; background: var(--bg); color: var(--gold); border-radius: 50%; }
+.mate-av { width: 36px; height: 36px; flex: none; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; background: var(--bg); color: var(--av, var(--gold)); border: 2px solid var(--av, var(--gold)); border-radius: 50%; }
 .mate-txt { display: grid; min-width: 0; line-height: 1.25; }
 .mate-txt b { font-family: var(--f-display); }
 .mate-txt small { color: var(--ink-2); font-size: 13px; }
 .mate-txt small.knows { color: var(--ink-3); }
+.mate-txt small.trait { color: var(--gold); margin-top: 3px; }
+.bubble .pick.neg { color: var(--bad); text-decoration: line-through; }
 .bubble { display: flex; gap: 12px; align-items: flex-start; }
 .bubble p { margin: 0; font-size: 18px; }
 .bubble .pick { color: var(--gold); font-weight: 600; }
@@ -405,7 +493,7 @@ button { font: inherit; color: inherit; }
   <!-- START -->
   <section id="start" class="screen">
     <header class="hero">
-      <p class="eyebrow">Oyun hikâyeleri bilgi yarışması</p>
+      <p class="eyebrow" id="tagline">Oyun hikâyeleri bilgi yarışması</p>
       <h1 class="logo">Efsaneye <span>Tırmanış</span></h1>
       <p class="lede">On beş soru, üç joker ve <b>1.000.000 TL</b> büyük ödül. League of Legends, Valorant, The Witcher 3, Crysis ve Rainbow Six Siege dünyalarından hikâye soruları seni bekliyor.</p>
       <div>
@@ -423,6 +511,7 @@ button { font: inherit; color: inherit; }
         <div class="seg" id="diff" role="radiogroup" aria-labelledby="diff-label">
           <button type="button" role="radio" data-diff="normal" id="diff-normal">Normal</button>
           <button type="button" role="radio" data-diff="hard" id="diff-hard">Zor</button>
+          <button type="button" role="radio" data-diff="kurt" id="diff-kurt">Hikâye Kurdu</button>
         </div>
         <small id="diff-note"></small>
       </div>
@@ -506,34 +595,77 @@ button { font: inherit; color: inherit; }
 const PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
 const CHECKPOINTS = [4, 9];
 const LETTERS = ['A', 'B', 'C', 'D'];
-const TIERS = { 1: 'Kolay soru', 2: 'Orta soru', 3: 'Zor soru' };
+const TIERS = { 1: 'Kolay soru', 2: 'Orta soru', 3: 'Zor soru', 4: 'Hikâye kurdu sorusu' };
 const DIFFS = {
   normal: { name: 'Normal', note: 'Kolaydan zora 15 soru', blocks: [1, 2, 3] },
-  hard: { name: 'Zor', note: 'Orta sorularla başlar, son 10 soru zor', blocks: [2, 3, 3] }
+  hard: { name: 'Zor', note: 'Orta sorularla başlar, son 10 soru zor', blocks: [2, 3, 3] },
+  kurt: { name: 'Hikâye Kurdu', note: '5 zor soru, ardından 10 hikâye kurdu sorusu', blocks: [3, 4, 4] }
 };
 
 const GAMES = [
-  { id: 'lol', name: 'League of Legends', mono: 'LoL', blurb: 'Runeterra, şampiyonlar ve Arcane' },
-  { id: 'val', name: 'Valorant', mono: 'VAL', blurb: "Radiant'lar, Protokol ve Ayna Dünya" },
-  { id: 'witcher', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri ve Vahşi Av' },
-  { id: 'crysis', name: 'Crysis serisi', mono: 'CRY', blurb: "Nanosuit, Ceph'ler ve Prophet" },
-  { id: 'siege', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Team Rainbow ve operatörleri' }
+  { id: 'lol', name: 'League of Legends', mono: 'LoL', blurb: 'Runeterra, şampiyonlar ve Arcane', tagline: "Runeterra'nın hikâyeleri seni bekliyor" },
+  { id: 'val', name: 'Valorant', mono: 'VAL', blurb: "Radiant'lar, Protokol ve Ayna Dünya", tagline: 'Protokol seni göreve çağırıyor' },
+  { id: 'witcher', name: 'The Witcher 3', mono: 'TW3', blurb: 'Geralt, Ciri ve Vahşi Av', tagline: "Kıta'da seni yeni bir kontrat bekliyor" },
+  { id: 'crysis', name: 'Crysis serisi', mono: 'CRY', blurb: "Nanosuit, Ceph'ler ve Prophet", tagline: 'Nanosuit aktif, görev başlıyor' },
+  { id: 'siege', name: 'Rainbow Six Siege', mono: 'R6S', blurb: 'Team Rainbow ve operatörleri', tagline: 'Team Rainbow brifinge hazır' }
 ];
-const CATS = [{ id: 'mixed', name: 'Beş oyun birden', mono: '×5', blurb: 'Her aşamada her oyundan bir soru' }].concat(GAMES);
+const CATS = [{ id: 'mixed', name: 'Beş oyun birden', mono: '×5', blurb: 'Her aşamada her oyundan bir soru', tagline: 'Oyun hikâyeleri bilgi yarışması' }].concat(GAMES);
+
+// Per-game wording for the reveal panel.
+const FLAVOR = {
+  mixed: { ok: 'Doğru', bad: 'Yanlış cevap', win: 'Efsane oldun' },
+  lol: { ok: 'Zafer!', bad: 'Yenilgi', win: "Runeterra'nın efsanesi oldun" },
+  val: { ok: 'Raunt senin!', bad: 'Raunt kaybedildi', win: 'Radiant seviyesine ulaştın' },
+  witcher: { ok: 'Kontrat tamamlandı', bad: 'Kılıcın ıskaladı', win: "Kıta'nın efsanesi oldun" },
+  crysis: { ok: 'Maksimum isabet!', bad: 'Zırh delindi', win: 'Nanosuit efsanesi oldun' },
+  siege: { ok: 'Hedef etkisiz', bad: 'Operatör düştü', win: 'Rainbow efsanesi oldun' }
+};
 const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
 
-const MATES = [
-  { id: 'nova', name: 'Nova', tag: 'Riot oyunları müdavimi', knows: ['lol', 'val'] },
-  { id: 'moss', name: 'Moss', tag: 'RPG hikâye kurdu', knows: ['witcher'] },
-  { id: 'kilo', name: 'Kilo', tag: 'Taktik FPS gazisi', knows: ['crysis', 'siege'] }
+// Phone-a-friend roster. Each call shows three different people; each behaves differently.
+// knows: list of games, 'all', or [] (knows none). col: avatar colour.
+const ROSTER = [
+  { id: 'nova', name: 'Nova', tag: 'Riot oyunları müdavimi', knows: ['lol', 'val'], style: 'expert', col: 'lol', trait: "League ve Valorant'ta çok iyidir" },
+  { id: 'moss', name: 'Moss', tag: 'RPG hikâye kurdu', knows: ['witcher'], style: 'expert', col: 'witcher', trait: 'Witcher kitaplarını üç kez okudu' },
+  { id: 'kilo', name: 'Kilo', tag: 'Taktik FPS gazisi', knows: ['crysis', 'siege'], style: 'expert', col: 'siege', trait: "Crysis ve Siege'de deneyimlidir" },
+  { id: 'defne', name: 'Defne', tag: 'Arcane hayranı', knows: ['lol'], style: 'expert', col: 'lol', trait: "Arcane'i on kez izledi" },
+  { id: 'baris', name: 'Barış', tag: 'Radiant rütbeli oyuncu', knows: ['val'], style: 'confident', col: 'val', trait: 'Hep çok emin konuşur, bazen yanılır' },
+  { id: 'cem', name: 'Cem', tag: 'Hikâye videoları çeken YouTuber', knows: 'all', style: 'lorebuff', col: 'mixed', trait: 'Zor hikâye sorularında parlar' },
+  { id: 'ece', name: 'Ece', tag: 'Temkinli stratejist', knows: 'all', style: 'cautious', col: 'crysis', trait: 'Tek cevap vermez, iki şık söyler' },
+  { id: 'tolga', name: 'Tolga', tag: 'Eleme ustası', knows: 'all', style: 'eliminator', col: 'siege', trait: 'Cevabı söylemez, yanlışları eler' },
+  { id: 'zeynep', name: 'Zeynep', tag: 'Speedrunner', knows: ['crysis', 'witcher'], style: 'speed', col: 'crysis', trait: 'Saniyeler içinde cevaplar, bazen acele eder' },
+  { id: 'mert', name: 'Mert', tag: 'Şakacı kuzen', knows: [], style: 'troll', col: 'val', trait: 'Eğlencelidir ama ciddiye alma' },
+  { id: 'ayla', name: 'Ayla Teyze', tag: 'Oyunlardan anlamayan teyzen', knows: [], style: 'random', col: 'witcher', trait: 'Hiç oynamadı ama içgüdüleri var' },
+  { id: 'kaan', name: 'Kaan', tag: 'Siege turnuva oyuncusu', knows: ['siege'], style: 'expert', col: 'siege', trait: 'Operatörleri ezbere bilir' },
+  { id: 'selin', name: 'Selin', tag: 'Crysis modcusu', knows: ['crysis'], style: 'expert', col: 'crysis', trait: "Crysis'in her köşesini bilir" },
+  { id: 'umut', name: 'Umut', tag: 'Gwent şampiyonu', knows: ['witcher'], style: 'confident', col: 'witcher', trait: 'Fazlasıyla özgüvenlidir' },
+  { id: 'arda', name: 'Arda', tag: 'Valorant koçu', knows: ['val'], style: 'expert', col: 'val', trait: 'Ajanları ve haritaları çok iyi bilir' },
+  { id: 'deniz', name: 'Deniz', tag: 'İnternet kafe işletmecisi', knows: 'all', style: 'general', col: 'mixed', trait: 'Her oyundan biraz bilir' },
+  { id: 'irmak', name: 'Irmak', tag: 'Lore wiki editörü', knows: ['lol', 'witcher'], style: 'lorebuff', col: 'lol', trait: 'Ayrıntılara takıntılıdır' }
 ];
 
+// Ask-the-chat streams. Each poll goes to a different stream with its own crowd.
+const STREAMS = [
+  { id: 'lore', name: 'LoreKazanı', desc: 'Hikâye kurtlarının yayını', mood: 'lore', boost: (g, t) => (t >= 3 ? 1.7 : 1.1) },
+  { id: 'rush', name: 'RadiantRush', desc: 'Rekabetçi oyuncuların yayını', mood: 'comp', boost: g => (g === 'val' || g === 'siege' ? 1.5 : 0.8) },
+  { id: 'kaer', name: 'KaerMorhenTV', desc: 'Witcher hayranlarının yayını', mood: 'fan', boost: g => (g === 'witcher' ? 1.8 : 0.7) },
+  { id: 'pilt', name: 'PiltoverSohbet', desc: 'League ve Arcane sevenlerin yayını', mood: 'fan', boost: g => (g === 'lol' ? 1.8 : 0.7) },
+  { id: 'nano', name: 'NanosuitKulübü', desc: 'Crysis gazilerinin yayını', mood: 'fan', boost: g => (g === 'crysis' ? 1.8 : 0.7) },
+  { id: 'taktik', name: 'TaktikMasası', desc: 'Siege stratejistlerinin yayını', mood: 'comp', boost: g => (g === 'siege' ? 1.8 : 0.75) },
+  { id: 'gece', name: 'GeceYarısıYayını', desc: 'Kalabalık ve dağınık bir sohbet', mood: 'casual', boost: () => 0.85 },
+  { id: 'troll', name: 'TrollTaburu', desc: 'Şakacı izleyiciler, dikkatli ol!', mood: 'troll', boost: () => 0.4 }
+];
 const CHAT_USERS = ['baron_hirsizi', 'spike_kurdum', 'roach_binicisi', 'nanosuit_naci', 'doktor_doc', 'gromp_sever',
-  'gumus_kilic', 'maximum_armor', 'eco_ace', 'gwent_bagimlisi', 'thermite_atan', 'teemo_gorevde'];
-const CHAT_LINES = ['{L} kesin', '{L} bence, güven bana', '{L} ez', 'ben {L} diyorum', '{L} olmak zorunda',
-  'chat bariz {L}', 'hiç fikrim yok... {L}?', '{L} değilse oyunu silerim', 'içimden bir ses {L} diyor'];
+  'gumus_kilic', 'maximum_armor', 'eco_ace', 'gwent_bagimlisi', 'thermite_atan', 'teemo_gorevde', 'kaer_kurdu', 'hextech_hayalet'];
+const MOOD_LINES = {
+  lore: ['{L}, kitapta da böyle geçiyor', "lore'a göre kesin {L}", '{L}. bunun videosunu çekmiştim', 'hikâyeyi bilen {L} der'],
+  comp: ['{L} ez', '{L}, rank maçında öğrendim', 'gg {L}', '{L} yaz geç'],
+  fan: ['{L}! o sahnede ağlamıştım', '{L}, en sevdiğim kısım', 'tabii ki {L}', '{L} değilse oyunu silerim'],
+  casual: ['{L} sanki?', 'hiç fikrim yok... {L}?', 'ben {L} diyorum', 'içimden bir ses {L} diyor'],
+  troll: ['{L}... ya da değil', '{L} çünkü öyle istiyorum', 'kesin {L}, güven bana (güvenme)', '{L} yazıp kaçıyorum']
+};
 
-// [oyun, zorluk (1 kolay, 2 orta, 3 zor), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam (oyunun hangi bölümü)]
+// [oyun, zorluk (1 kolay, 2 orta, 3 zor, 4 hikâye kurdu), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam (oyunun hangi bölümü)]
 const RAW = [
   /* =================== League of Legends =================== */
   ["lol", 1, "Büyünün yasaklandığı ve büyücülerin avlandığı krallık hangisidir?", "Demacia", "Noxus", "Ionia", "Freljord",
@@ -586,7 +718,7 @@ const RAW = [
   ["lol", 2, "Kinkou tarikatının üç üyesi Shen, Akali ve hangi yordle'dır?", "Kennen", "Teemo", "Tristana", "Veigar",
     "Akali daha sonra tarikattan ayrılıp kendi yolunu çizdi.", "Ionia"],
   ["lol", 2, "Yasuo, kimin ölümüyle suçlanarak kaçak durumuna düştü?", "Yaşlı Souma", "Usta Kusho", "Kardeşi Yone", "Irelia",
-    "Kaçışı sırasında kendisini avlamaya gelen kardeşi Yone ile düello etti ve onu öldürdü.", "Ionia"],
+    "Kaçışı sırasında kendisini avlamaya gelen kardeşi Yone ile düello etti ve onu öldürdü; Yone sonradan ölümden döndü.", "Ionia"],
   ["lol", 2, "Gölge Adalar'ı lanetleyen Yıkım (Ruination), hangi kralın ölen karısını geri getirme takıntısıyla başladı?", "Viego", "Thresh", "Hecarim", "Mordekaiser",
     "Yıkım, Gölge Adalar'ı saran kara sisin kaynağıdır.", "Gölge Adalar"],
   ["lol", 2, "Lucian'ın karısı Senna'nın ruhu yıllarca hangi gardiyanın elinde tutsak kaldı?", "Thresh", "Viego", "Karthus", "Yorick",
@@ -739,7 +871,7 @@ const RAW = [
   ["val", 3, "Ortasından ikiye bölünmüş bir Kingdom tesisinde, Santa Fe yakınlarında geçen harita hangisidir?", "Fracture", "Bind", "Sunset", "Haven",
     "Tesis, bir Radianite deneyinin yarattığı yarıkla ikiye bölünmüştür.", "Haritalar"],
   ["val", 3, "Pearl haritası hangi şehrin su altında kalmış Omega Dünya versiyonunda geçer?", "Lizbon", "Porto", "Barselona", "Atina",
-    "Pearl, Omega Dünya'da geçen ilk haritalardan biridir.", "Haritalar"],
+    "Pearl'ün sokakları, okyanus tabanındaki dev bir kubbenin içindedir.", "Haritalar"],
   ["val", 3, "Bir manastırda geçen ve üç Spike bölgesiyle bilinen Haven haritası hangi ülkededir?", "Bhutan", "Nepal", "Hindistan", "Moğolistan",
     "Haven, Bhutan'ın başkenti Thimphu'da geçer.", "Haritalar"],
   ["val", 3, "Hindistan'ın Batı Ghat dağlarında, kayıp bir tapınakta geçen harita hangisidir?", "Lotus", "Haven", "Bind", "Pearl",
@@ -918,7 +1050,7 @@ const RAW = [
   ["crysis", 2, "Crysis 3'te Prophet'i CELL'in elinden kurtaran eski takım arkadaşı kimdir?", "Psycho", "Nomad", "Alcatraz", "Jester",
     "CELL, Psycho'nun Nanosuit'ini zorla üzerinden sökmüştü.", "Crysis 3"],
 
-  ["crysis", 3, "Orijinal Crysis'te Nomad'ın takımından oyunun başında ilk ölen üye kimdir?", "Aztec", "Jester", "Psycho", "Prophet",
+  ["crysis", 4, "Orijinal Crysis'te Nomad'ın takımından oyunun başında ilk ölen üye kimdir?", "Aztec", "Jester", "Psycho", "Prophet",
     "Jester da ilerleyen bölümlerde Ceph'lerin kurbanı olur.", "Crysis"],
   ["crysis", 3, "Orijinal Crysis'te takım lideri Prophet'in başına ne gelir?", "Ceph'ler tarafından kaçırılır", "Kuzey Koreliler tarafından idam edilir", "Adadan ilk kaçan kişi olur", "Nomad'a ihanet eder",
     "Prophet, oyunun sonunda bir Ceph silahıyla geri döner ve adaya geri uçar.", "Crysis"],
@@ -928,7 +1060,7 @@ const RAW = [
     "Ceph'ler uçak gemisine de saldırır ve son savaş güvertede yaşanır.", "Crysis"],
   ["crysis", 3, "Crysis Warhead'de Psycho neyin peşine düşer?", "Kuzey Korelilerin taşıdığı gizemli bir konteynerin", "Kaçırılan Helena'nın", "Kaybolan Prophet'in", "Bir Ceph yumurtasının",
     "Warhead, ilk oyunla eş zamanlı olarak adanın öbür tarafında geçer.", "Crysis Warhead"],
-  ["crysis", 3, "Psycho'nun gerçek adı nedir?", "Michael Sykes", "Jake Dunn", "Laurence Barnes", "Nathan Gould",
+  ["crysis", 4, "Psycho'nun gerçek adı nedir?", "Michael Sykes", "Jake Dunn", "Laurence Barnes", "Nathan Gould",
     "Psycho, Crysis 3'te CELL'e karşı direnişin önemli isimlerinden biridir.", "Seri geneli"],
   ["crysis", 3, "Prophet'in gerçek adı nedir?", "Laurence Barnes", "Jake Dunn", "Michael Sykes", "Nathan Gould",
     "Prophet, Raptor Team'in lideri ve serinin en gizemli karakteridir.", "Seri geneli"],
@@ -936,25 +1068,25 @@ const RAW = [
     "Alcatraz'ın birliği New York'a inerken Ceph saldırısına uğrar ve neredeyse tamamen yok olur.", "Crysis 2"],
   ["crysis", 3, "Crysis 2'nin başında Prophet, zırhını Alcatraz'a verdikten sonra neden canına kıyar?", "Manhattan Virüsü'ne yakalandığı için", "CELL'e esir düşmemek için", "Hargreave'in emriyle", "Nomad'ın ölümüne dayanamadığı için",
     "Bu sahne, Crysis 2'nin ilk dakikalarında yaşanır.", "Crysis 2"],
-  ["crysis", 3, "Crysis 2'de Nanosuit'i yaratan, yüz yaşını aşmış ve yaşam destek ünitesinde hayatta kalan milyarder kimdir?", "Jacob Hargreave", "Karl Ernst Rasch", "Dominic Lockhart", "Nathan Gould",
+  ["crysis", 4, "Crysis 2'de Nanosuit'i yaratan, yüz yaşını aşmış ve yaşam destek ünitesinde hayatta kalan milyarder kimdir?", "Jacob Hargreave", "Karl Ernst Rasch", "Dominic Lockhart", "Nathan Gould",
     "Hargreave, Ceph'lere karşı insanlığın silahı olarak Nanosuit'i tasarlamıştı.", "Crysis 2"],
-  ["crysis", 3, "Crysis 2'de Hargreave'in Alcatraz'ı yönlendirdiği, şirketinin merkezi olan bina hangisidir?", "Prism", "Liberty Tower", "Crynet Plaza", "Hargreave Kulesi",
+  ["crysis", 4, "Crysis 2'de Hargreave'in Alcatraz'ı yönlendirdiği, şirketinin merkezi olan bina hangisidir?", "Prism", "Liberty Tower", "Crynet Plaza", "Hargreave Kulesi",
     "Hargreave, binanın içinden Alcatraz'ı kendi planları için yönlendirmeye çalışır.", "Crysis 2"],
   ["crysis", 3, "Crysis 2'de Alcatraz'ı ele geçirmek için büyük bir güç seferber eden CELL komutanı kimdir?", "Dominic Lockhart", "General Kyong", "Jacob Hargreave", "Karl Ernst Rasch",
     "Lockhart, Nanosuit'i ne pahasına olursa olsun ele geçirmek ister.", "Crysis 2"],
   ["crysis", 3, "Crysis 2'de Ceph'lerin şehrin ortasından yükselttiği ve virüsü yayan dev yapılara ne denir?", "Kule (Spire)", "Kubbe", "Kovan", "Ağ",
-    "Alcatraz'ın son hamlesi, Central Park'taki dev Ceph kulesinde yaşanır.", "Crysis 2"],
+    "Bu kuleler, Manhattan Virüsü'nü şehrin dört bir yanına yayar.", "Crysis 2"],
   ["crysis", 3, "Crysis 2'nin sonunda Alcatraz, Ceph'leri yok etmek için neyi kullanır?", "Ceph'lerden geliştirilen biyolojik bir silahı", "Bir nükleer bombayı", "Hargreave'in uydusunu", "Dev bir EMP'yi",
-    "Alcatraz, Central Park'ta bu silahı yayarak salgını tersine çevirir.", "Crysis 2"],
+    "Alcatraz bu silahla salgını tersine çevirir.", "Crysis 2"],
   ["crysis", 3, "Crysis 3'te CELL'e karşı savaşan direnişin üyesi ve Psycho'nun sevgilisi kimdir?", "Claire Fontanelli", "Helena Rosenthal", "Tara Strickland", "Rachel Lockhart",
     "Claire, Prophet'in Ceph'le olan tuhaf bağı yüzünden ona kolay kolay güvenmez.", "Crysis 3"],
   ["crysis", 3, "Crysis 3'te Prophet'in yok etmeye çalıştığı Ceph liderine ne ad verilir?", "Alpha Ceph", "Ceph Overlord", "Kovan Kraliçesi", "Usta (The Master)",
     "Alpha Ceph, tüm Ceph ağını yöneten varlıktır.", "Crysis 3"],
-  ["crysis", 3, "Crysis 3'te ortaya çıkan, Hargreave'in eski iş ortağı olan karakter kimdir?", "Karl Ernst Rasch", "Nathan Gould", "Dominic Lockhart", "Laurence Barnes",
+  ["crysis", 4, "Crysis 3'te ortaya çıkan, Hargreave'in eski iş ortağı olan karakter kimdir?", "Karl Ernst Rasch", "Nathan Gould", "Dominic Lockhart", "Laurence Barnes",
     "Nanosuit'i geliştiren şirketin adı Hargreave-Rasch Biomedical'dır.", "Crysis 3"],
   ["crysis", 3, "Crysis 3'te CELL'in dünya üzerindeki gücünün asıl kaynağı nedir?", "Ceph'lerden elde ettiği enerji", "Nükleer santralleri", "Petrol rezervleri", "Uzay asansörleri",
     "CELL bu enerjiyle dünyayı kendisine bağımlı hale getirmiştir.", "Crysis 3"],
-  ["crysis", 3, "Crysis 3'te Prophet'in “bedeni” hakkındaki rahatsız edici gerçek nedir?", "Zırhın içinde artık yalnızca onun bilinci yaşar", "Bedeni dondurularak saklanmaktadır", "Aslında bir klondur", "Tamamen bir Ceph'e dönüşmüştür",
+  ["crysis", 4, "Crysis 3'te Prophet'in “bedeni” hakkındaki rahatsız edici gerçek nedir?", "Zırhın içinde artık yalnızca onun bilinci yaşar", "Bedeni dondurularak saklanmaktadır", "Aslında bir klondur", "Tamamen bir Ceph'e dönüşmüştür",
     "Prophet, insanlığını korumak için hem Ceph'lerle hem de kendi içindeki değişimle savaşır.", "Crysis 3"],
 
   /* =================== Rainbow Six Siege =================== */
@@ -1000,19 +1132,19 @@ const RAW = [
   ["siege", 2, "Lion ve Finka, Outbreak döneminde hangi birimle Rainbow'a katıldı?", "CBRN", "GIGN", "Spetsnaz", "GSG 9",
     "CBRN; kimyasal, biyolojik, radyolojik ve nükleer tehditlere karşı kurulan bir birimdir.", "Outbreak"],
 
-  ["siege", 3, "Tom Clancy'nin romanında Team Rainbow'u kuran ve ilk “Six” olan karakter kimdir?", "John Clark", "Jack Ryan", "Harry Pandey", "Mike Baker",
-    "Clark'ın damadı Domingo “Ding” Chavez de romanın önemli kahramanlarındandır.", "Tom Clancy romanı"],
-  ["siege", 3, "Siege'in ilk yıllarındaki görevlerde “Six” karakterini hangi ünlü oyuncu seslendirdi?", "Angela Bassett", "Viola Davis", "Halle Berry", "Gina Torres",
+  ["siege", 4, "Tom Clancy'nin romanında Team Rainbow'u kuran ve ilk “Six” olan karakter kimdir?", "John Clark", "Jack Ryan", "Harry Pandey", "Mike Baker",
+    "Clark, Tom Clancy'nin Jack Ryan evreninin en ünlü karakterlerinden biridir.", "Tom Clancy romanı"],
+  ["siege", 4, "Siege'in ilk yıllarındaki görevlerde “Six” karakterini hangi ünlü oyuncu seslendirdi?", "Angela Bassett", "Viola Davis", "Halle Berry", "Gina Torres",
     "Six, oyunun eğitim görevlerinde (Situations) operatörlere brifing verir.", "Team Rainbow"],
-  ["siege", 3, "Daha sonraki yıllarda Rainbow'un başına geçerek “Six” olan, eski bir doktor ve psikiyatrist kimdir?", "Harry Pandey", "Mike Baker", "Gustave Kateb", "Jordan Trace",
+  ["siege", 4, "Daha sonraki yıllarda Rainbow'un başına geçerek “Six” olan, eski bir doktor ve psikiyatrist kimdir?", "Harry Pandey", "Mike Baker", "Gustave Kateb", "Jordan Trace",
     "Mike Baker Thatcher'dır, Gustave Kateb Doc'tur, Jordan Trace ise Thermite'tır.", "Team Rainbow"],
-  ["siege", 3, "Ela ile ablası Zofia arasındaki ilişki nasıl anlatılır?", "Gergin ve rekabetçi", "Çok yakın ve sorunsuz", "Birbirlerinden habersizdirler", "Zofia, Ela'nın komutanıdır",
+  ["siege", 4, "Ela ile ablası Zofia arasındaki ilişki nasıl anlatılır?", "Gergin ve rekabetçi", "Çok yakın ve sorunsuz", "Birbirlerinden habersizdirler", "Zofia, Ela'nın komutanıdır",
     "Ela ailesinden uzaklaşmıştır; Zofia ise kız kardeşini korumaya çalışan abla rolündedir.", "Operatörler"],
-  ["siege", 3, "Kameralarda görünmez olabilen Güney Koreli Vigil'in geçmişiyle ilgili hangisi doğrudur?", "Çocukken Kuzey Kore'den kaçmıştır", "Eskiden Beyaz Maskeler'in üyesiydi", "Japonya'da büyümüştür", "Eskiden Nighthaven'da çalışmıştır",
+  ["siege", 4, "Kameralarda görünmez olabilen Güney Koreli Vigil'in geçmişiyle ilgili hangisi doğrudur?", "Çocukken Kuzey Kore'den kaçmıştır", "Eskiden Beyaz Maskeler'in üyesiydi", "Japonya'da büyümüştür", "Eskiden Nighthaven'da çalışmıştır",
     "Vigil'in ERC-7 cihazı onu kameralarda görünmez yapar.", "Operatörler"],
   ["siege", 3, "Rakiplerinin telefonlarını hackleyen Dokkaebi hangi ülkedendir?", "Güney Kore", "Japonya", "Çin", "Tayvan",
     "Kod adı Dokkaebi, Kore folklorundaki şakacı cin benzeri yaratıklardan gelir.", "Operatörler"],
-  ["siege", 3, "Elektrikli kalkanıyla bilinen Clash, Rainbow'a katılmadan önce nerede çalışıyordu?", "Londra Emniyet Teşkilatı (Met Police)", "SAS", "MI6", "Kraliyet Donanması",
+  ["siege", 4, "Elektrikli kalkanıyla bilinen Clash, Rainbow'a katılmadan önce nerede çalışıyordu?", "Londra Emniyet Teşkilatı (Met Police)", "SAS", "MI6", "Kraliyet Donanması",
     "Clash, oyuna kalkan taşıyan ilk savunmacı olarak geldi.", "Operatörler"],
   ["siege", 3, "Takım elbisesiyle bilinen Warden, Rainbow'a katılmadan önce nerede görev yapıyordu?", "ABD Gizli Servisi", "FBI", "CIA", "Navy SEAL",
     "Warden'in akıllı gözlükleri onu flaşlara ve dumana karşı korur.", "Operatörler"],
@@ -1028,7 +1160,7 @@ const RAW = [
     "Tachanka, eski sabit makineli tüfeğiyle oyunun en sevilen operatörlerinden biri oldu.", "Operatörler"],
   ["siege", 3, "Ash'in gerçek adı nedir?", "Eliza Cohen", "Yumiko Imagawa", "Monika Weiss", "Elżbieta Bosak",
     "Monika Weiss IQ'dur, Elżbieta Bosak ise Ela'dır.", "Operatörler"],
-  ["siege", 3, "Kimera paraziti Dünya'ya nasıl gelir?", "Düşen bir Soyuz uzay kapsülüyle", "Bir meteor yağmuruyla", "Bir laboratuvar kazasıyla", "Bir denizaltının getirdiği numuneyle",
+  ["siege", 4, "Kimera paraziti Dünya'ya nasıl gelir?", "Düşen bir Soyuz uzay kapsülüyle", "Bir meteor yağmuruyla", "Bir laboratuvar kazasıyla", "Bir denizaltının getirdiği numuneyle",
     "Kapsül, Truth or Consequences kasabasının yakınına düşer.", "Outbreak"],
   ["siege", 3, "Rainbow Six Extraction'da parazitle mücadele için Rainbow'un kurduğu ekibin adı nedir?", "REACT", "CBRN", "ORION", "Nighthaven",
     "Ekip, Siege'den tanıdık operatörlerden oluşur.", "Rainbow Six Extraction"],
@@ -1036,12 +1168,185 @@ const RAW = [
     "Extraction, Siege'in Outbreak etkinliğinin hikâyesini devam ettirir.", "Rainbow Six Extraction"],
   ["siege", 3, "Rainbow Six Extraction'da Archæan'ların yayıldığı yerleri kaplayan siyah, yapışkan maddeye ne denir?", "Sprawl", "Spor", "Kül", "Katran",
     "Sprawl üzerinde yürümek operatörleri yavaşlatır.", "Rainbow Six Extraction"],
-  ["siege", 3, "Rainbow Six Extraction'da operatörlerin görünümünü taklit edebilen tehlikeli Archæan türü hangisidir?", "Protean", "Smasher", "Tormentor", "Grunt",
+  ["siege", 4, "Rainbow Six Extraction'da operatörlerin görünümünü taklit edebilen tehlikeli Archæan türü hangisidir?", "Protean", "Smasher", "Tormentor", "Grunt",
     "Protean'lar, Rainbow operatörlerinin kopyası gibi davranarak onlara saldırır.", "Rainbow Six Extraction"],
   ["siege", 3, "Rainbow Six Extraction'da kaybolan (MIA) operatörler nasıl kurtarılır?", "Hapsoldukları köpük kozasından çekip çıkarılarak", "Fidye ödenerek", "Bir sonraki görevde kendiliğinden dönerek", "Hiçbir şekilde kurtarılamazlar",
     "Kurtarılamayan operatörler bir süre görevlere çıkamaz.", "Rainbow Six Extraction"],
   ["siege", 3, "Rainbow Six Extraction'ın dört bölgesinden biri hangisidir?", "Alaska", "Londra", "Moskova", "Tokyo",
-    "Diğer bölgeler New York, San Francisco ve Truth or Consequences'tır.", "Rainbow Six Extraction"]
+    "Diğer bölgeler New York, San Francisco ve Truth or Consequences'tır.", "Rainbow Six Extraction"],
+  /* =================== EK: League of Legends =================== */
+  ["lol", 3, "Jinx'in köpekbalığı ağzı biçimindeki roketatarının adı nedir?", "Fishbones", "Pow-Pow", "Zapper", "Chomper",
+    "Pow-Pow ise Jinx'in sevgili minigun'ıdır.", "Arcane"],
+  ["lol", 3, "Arcane'de Powder'ın bombası, Vi ile Powder'ın hangi iki ağabeyi gibi gördüğü çocuğun ölümüne yol açtı?", "Mylo ve Claggor", "Ekko ve Benzo", "Jayce ve Viktor", "Marcus ve Deckard",
+    "Bu trajedi, Powder'ın Jinx'e dönüşümünün başlangıcıdır.", "Arcane"],
+  ["lol", 3, "Kinkou tarikatının asıl görevi nedir?", "Maddi dünya ile Ruhlar Âlemi arasındaki dengeyi korumak", "Noxus'u yıkmak", "Ionia'nın hükümdarını korumak", "Darkin silahlarını saklamak",
+    "Shen, bu denge uğruna duygularını bastırmayı seçmiştir.", "Ionia"],
+  ["lol", 3, "Nunu, yeti dostu Willump'la birlikte Freljord'da kimi aramaktadır?", "Annesini", "Babasını", "Kayıp kardeşini", "Anivia'yı",
+    "Nunu ve Willump'ın maceraları, Freljord'un en sevilen masallarındandır.", "Freljord"],
+  ["lol", 3, "Miss Fortune'un gerçek adı nedir?", "Sarah Fortune", "Sarah Felix", "Sarah Crownguard", "Sarah Medarda",
+    "Miss Fortune, Bilgewater'ın en ünlü ödül avcısı kaptanıdır.", "Bilgewater"],
+  ["lol", 3, "Graves'in yanından ayırmadığı pompalı tüfeğin adı nedir?", "Destiny", "Mercy", "Vengeance", "Fortune",
+    "Graves'in unvanı “The Outlaw” (Kanun Kaçağı)'dır.", "Bilgewater"],
+  ["lol", 3, "Zoe, Targon'un hangi Yön'üdür?", "Alacakaranlık", "Güneş", "Ay", "Savaş",
+    "Zoe, Targon'un en yaramaz ve en öngörülemez Yön'üdür.", "Targon"],
+  ["lol", 3, "Veigar'ı kötülüğe iten geçmişindeki olay nedir?", "Noxus zindanlarında yıllarca tutsak kalması", "Bandle City'den sürülmesi", "Bir Darkin'e dönüşmesi", "Teemo'nun ihaneti",
+    "Karanlıkta geçen bu yıllar, Veigar'ı “Tiny Master of Evil”e dönüştürdü.", "Bandle City"],
+
+  ["lol", 4, "Viego'nun Yıkım'dan önce hükümdarı olduğu krallığın adı nedir?", "Camavor", "Helia", "Icathia", "Rakkor",
+    "Viego, tahta beklenmedik bir şekilde çıkmış genç ve dengesiz bir kraldı.", "Gölge Adalar"],
+  ["lol", 4, "Gölge Adalar, Yıkım'dan önce hangi adla biliniyordu?", "Kutsanmış Adalar", "Ölü Adalar", "Gümüş Adalar", "Sis Adaları",
+    "Adalar, iyileştirici Kutsama Suları ve büyük bilgi şehri Helia ile ünlüydü.", "Gölge Adalar"],
+  ["lol", 4, "Hiçlik'i Runeterra'ya getiren isyanı başlatan ve sonunda yok olan şehir hangisidir?", "Icathia", "Camavor", "Helia", "Nerimazeth",
+    "Icathia, Shurima'ya karşı ayaklanırken Hiçlik'in kapılarını açtı.", "Hiçlik"],
+  ["lol", 4, "Darkin'ler, yozlaşmadan önce kimdi?", "Shurima'nın Yüceltilmiş savaşçıları", "Targon'un Yönleri", "Noxus'un ilk generalleri", "Hiçlik'in yaratıkları",
+    "Bu ordu, Icathia'da Hiçlik'e karşı savaştıktan sonra yozlaşarak Darkin'e dönüştü.", "Shurima"],
+  ["lol", 4, "Ryze'ın ustası olan ve Rün Savaşları sırasında yaşamını yitiren büyücü kimdir?", "Tyrus", "Zilean", "Karma", "Ezreal",
+    "Ryze, ustasının ölümünden sonra Dünya Rünleri'ni saklamayı kendine görev edindi.", "Runeterra"],
+  ["lol", 4, "Demacia hangi felaketten kaçan mülteciler tarafından kuruldu?", "Rün Savaşları", "Yıkım", "Icathia'nın düşüşü", "Shurima'nın çöküşü",
+    "Büyüye duydukları korku, petricite ile çevrili bir krallık kurmalarına yol açtı.", "Demacia"],
+  ["lol", 4, "Sylas'ın isyanı sırasında hayatını kaybeden Demacia kralı kimdir?", "Jarvan III", "Jarvan IV", "Jarvan I", "Tianna Crownguard",
+    "Kralın ölümü Demacia'yı büyük bir krize sürükledi.", "Demacia"],
+  ["lol", 4, "Demacia ordusunda yüksek rütbeli olan, Garen ile Lux'ın halası kimdir?", "Tianna Crownguard", "Fiora Laurent", "Shyvana", "Quinn",
+    "Crownguard ailesi kuşaklardır Demacia ordusunda üst düzey görevler üstlenir.", "Demacia"],
+  ["lol", 4, "Swain'in Noxus'u yönettiği üç kişilik konseyin adı nedir?", "Trifarix", "Kara Gül", "Noxtoraa", "Ölümsüz Burç",
+    "Konseyde Swain vizyonu, Darius ise gücü temsil eder.", "Noxus"],
+  ["lol", 4, "Mordekaiser, çok eski zamanlarda bugün hangi imparatorluğun bulunduğu topraklarda hüküm süren demir bir tirandı?", "Noxus", "Demacia", "Shurima", "Camavor",
+    "Noxus'un başkentindeki devasa Ölümsüz Burç, onun döneminden kalmadır.", "Noxus"],
+  ["lol", 4, "Yone'nun yüzüne yapışan maske aslında nedir?", "Bir Azakana (maskeli iblis)", "Bir Darkin", "Bir Hiçlik yaratığı", "Bir Lunari kalıntısı",
+    "Yone, ölümden döndükten sonra Ruhlar Âlemi'nde Azakana'ları avlamaya başladı.", "Ionia"],
+  ["lol", 4, "Lissandra'nın gizlice hizmet ettiği, buzun altında bekleyen kadim varlıklar kimlerdir?", "Gözcüler (The Watchers)", "Darkin'ler", "Targon'un Yönleri", "Freljord'un yarı tanrıları",
+    "Gözcüler, Hiçlik'le bağlantılı korkunç varlıklardır.", "Freljord"],
+  ["lol", 4, "Braum'un dev kalkanı aslında nedir?", "Bir hazine kasasının kapısı", "Bir trol kralının kalkanı", "Ornn'un dövdüğü bir kalkan", "Donmuş bir şelale parçası",
+    "Freljord masallarında Braum'un bu kapıyı nasıl edindiği çok farklı şekillerde anlatılır.", "Freljord"],
+  ["lol", 4, "Gölge Adalar'ın Kara Sisi'ne karşı savaşan kadim örgütün adı nedir?", "Işığın Muhafızları (Sentinels of Light)", "Kinkou", "Kara Gül", "Büyü Avcıları",
+    "Lucian, Senna ve Akshan da bu örgütün üyeleridir.", "Gölge Adalar"],
+  ["lol", 4, "Miss Fortune'un havaya uçurduğu Gangplank'in amiral gemisinin adı nedir?", "Dead Pool", "Syren", "Leviathan", "Black Hand",
+    "Miss Fortune'un kendi gemisinin adı ise Syren'dir.", "Bilgewater"],
+  ["lol", 4, "Pyke, hangi deniz canavarını avlarken mürettebatı tarafından ölüme terk edildi?", "Bir jaull balığını", "Bir krakeni", "Bir leviathanı", "Nagakabouros'u",
+    "Ölümden dönen Pyke, onu terk edenlerden başlayarak listesindekileri avlar.", "Bilgewater"],
+  ["lol", 4, "Yıldız Dövücü Aurelion Sol, binlerce yıl boyunca Targon'a neyle esir tutuldu?", "Büyülü bir taçla", "Petricite zincirlerle", "Thresh'in feneriyle", "Bir Darkin kılıcıyla",
+    "Aurelion Sol, kendisini köleleştiren Targon'a karşı derin bir öfke duyar.", "Targon"],
+  ["lol", 4, "Kayle ile Morgana'nın annesi olan, Targon'un Adalet Yönü kimdir?", "Mihira", "Avarosa", "Isolde", "Tianna",
+    "Kayle annesinin yolunu izlerken Morgana ölümlülerin yanında durmayı seçti.", "Targon"],
+  ["lol", 4, "Arcane'de Silco'nun yaralı gözünün ardındaki hikâye nedir?", "Vander'ın onu kirli nehirde boğmaya çalışması", "Powder'ın bombası", "Singed'in bir deneyi", "Bir Piltover muhafızının kurşunu",
+    "Bu ihanet, Silco'nun Vander'a duyduğu nefretin kaynağıdır.", "Arcane"],
+  ["lol", 4, "Arcane'de Caitlyn'in Piltover Konseyi üyesi olan annesi kimdir?", "Cassandra Kiramman", "Grayson", "Mel Medarda", "Ambessa Medarda",
+    "Kiramman ailesi Piltover'ın en köklü soylularındandır.", "Arcane"],
+  ["lol", 4, "Arcane'de Vander'la gizli bir anlaşması bulunan, Piltover'ın eski şerifi kimdir?", "Grayson", "Marcus", "Cassandra Kiramman", "Sevika",
+    "Grayson'ın ölümünden sonra şerifliğe Marcus geçti.", "Arcane"],
+  ["lol", 4, "Arcane'de Vander'ın işlettiği, alt şehrin toplanma yeri olan barın adı nedir?", "The Last Drop", "Gri Kuyu", "Hextech Meyhanesi", "Ateşböceği",
+    "Bar, Zaun halkı için hem sığınak hem de buluşma noktasıydı.", "Arcane"],
+  ["lol", 4, "Arcane'de Ateşböcekleri'nin gizli sığınağının merkezinde ne vardır?", "Dev bir ağaç", "Bir şelale", "Eski bir maden ocağı", "Batık bir hava gemisi",
+    "Ekko, bu sığınağı Zaun'un kayıp çocukları için bir yuvaya dönüştürmüştü.", "Arcane"],
+  ["lol", 4, "Arcane'in ikinci sezonunda Mel'in büyü yeteneğini kontrol altına almaya çalışan gizli Noxus örgütü hangisidir?", "Kara Gül", "Trifarix", "Işığın Muhafızları", "Ateşböcekleri",
+    "Mel'in kendi büyü yeteneği ikinci sezonda ortaya çıkar.", "Arcane"],
+  ["lol", 4, "Arcane'in ikinci sezonunda Viktor'un insanlığı “kusursuzlaştırma” vizyonuna ne ad verilir?", "Görkemli Evrim (Glorious Evolution)", "Büyük Uyanış", "Hextech Devrimi", "Altın Çağ",
+    "Bu kavram, oyundaki Viktor'un hikâyesinden gelir.", "Arcane"],
+
+  /* =================== EK: Valorant =================== */
+  ["val", 3, "Split haritası hangi şehirde geçer?", "Tokyo", "Seul", "Şanghay", "Hong Kong",
+    "Split'in dikey yapısı, şehrin gökdelenleriyle birleşen dar sokaklardan oluşur.", "Haritalar"],
+  ["val", 3, "Işınlayıcılarıyla bilinen Bind haritası hangi ülkede geçer?", "Fas", "Mısır", "Tunus", "Cezayir",
+    "Bind'de Spike bölgeleri arasında tek yönlü ışınlayıcılar vardır.", "Haritalar"],
+  ["val", 3, "Sunset haritası hangi şehrin sokaklarında geçer?", "Los Angeles", "Miami", "Las Vegas", "San Diego",
+    "Sunset, Gekko'nun memleketinde geçer.", "Haritalar"],
+
+  ["val", 4, "KAY/O, Protokol'e nereden gelmiştir?", "Olası bir gelecekten", "Omega Dünya'dan", "Kingdom'ın laboratuvarından", "Sova'nın atölyesinden",
+    "KAY/O'nun geldiği gelecekte Radiant'larla savaş çok farklı bir yöne gitmişti.", "Ajanlar"],
+  ["val", 4, "Omega Dünya'da geçen ilk Valorant haritası hangisidir?", "Pearl", "Lotus", "Fracture", "Sunset",
+    "Pearl, su altında kalmış bir Lizbon'da geçer.", "Haritalar"],
+  ["val", 4, "Tejo'nun adı hangi ülkenin geleneksel sporundan gelir?", "Kolombiya", "Meksika", "Şili", "Peru",
+    "Tejo, uzaktan güdümlü füzeler ve keşif ekipmanıyla savaşan Kolombiyalı bir ajandır.", "Ajanlar"],
+  ["val", 4, "Gerçek adı Amir El Amari olan ajan kimdir?", "Cypher", "Chamber", "Iso", "Harbor",
+    "Cypher, kimliğini maskesinin ardında saklayan bir bilgi simsarıdır.", "Ajanlar"],
+  ["val", 4, "Reyna'nın gerçek adı nedir?", "Zyanya Mondragón", "Tayane Alves", "Sabine Callas", "Efia Danso",
+    "Tayane Alves Raze'in, Sabine Callas Viper'ın, Efia Danso ise Astra'nın gerçek adıdır.", "Ajanlar"],
+  ["val", 4, "Gerçek adı Kirra Foster olan ajan kimdir?", "Skye", "Astra", "Neon", "Deadlock",
+    "Avustralyalı Skye, Tazmanya kaplanı Trailblazer gibi yaratıklarla savaşır.", "Ajanlar"],
+  ["val", 4, "Yoru'nun gerçek adı nedir?", "Ryo Kiritani", "Hiro Tanaka", "Kenji Sato", "Daichi Mori",
+    "Yoru, boyutlar arasında yarıklar açabilen bir Japon ajandır.", "Ajanlar"],
+  ["val", 4, "Gerçek adı Varun Batra olan ajan kimdir?", "Harbor", "Iso", "Cypher", "Gekko",
+    "Harbor, Hindistan kıyılarından gelen ve suyu yöneten bir ajandır.", "Ajanlar"],
+  ["val", 4, "Sova'nın gerçek adı nedir?", "Sasha Novikov", "Erik Torsten", "Liam Byrne", "Aleksei Volkov",
+    "Erik Torsten Breach'in, Liam Byrne ise Brimstone'un gerçek adıdır.", "Ajanlar"],
+  ["val", 4, "Sage'in gerçek adı nedir?", "Wei Ling Ying", "Li Zhao Yu", "Mei Lin", "Zhang Xiu",
+    "Sage, Protokol'ün ilk ajanlarından biridir.", "Ajanlar"],
+  ["val", 4, "Gerçek adı Efia Danso olan ajan kimdir?", "Astra", "Skye", "Neon", "Fade",
+    "Ganalı Astra, kozmik enerjiyi kontrol eden bir Radiant'tır.", "Ajanlar"],
+
+  /* =================== EK: The Witcher 3 =================== */
+  ["witcher", 3, "Ciri'nin kaderini Geralt'a bağlayan kadim gelenek nedir?", "Sürpriz Kanunu (Law of Surprise)", "Kan Yemini", "Witcher Andı", "Elf Kehaneti",
+    "Geralt, Duny'nin hayatını kurtarınca karşılığında “evde beklemediği şeyi” istedi: bu Ciri'ydi.", "Kitaplar ve geçmiş"],
+  ["witcher", 3, "Geralt'ın bağ evinin adı “Corvo Bianco” ne anlama gelir?", "Beyaz Kuzgun", "Beyaz Kurt", "Kırmızı Şarap", "Gümüş Kılıç",
+    "İsim, Geralt'ın “Beyaz Kurt” lakabını hatırlatan bir kelime oyunudur.", "Blood and Wine"],
+  ["witcher", 3, "Oyunun başında Emhyr, Geralt'ı hangi şehirdeki sarayında kabul eder?", "Vizima", "Novigrad", "Oxenfurt", "Cintra",
+    "Vizima, işgal altındaki Temeria'nın başkentidir.", "Ana hikâye"],
+  ["witcher", 3, "Oyunun başında, Beyaz Bahçe'de Geralt'ın avladığı ilk büyük canavar nedir?", "Bir griffin", "Bir ejderha", "Bir kurt adam", "Bir leshen",
+    "Bu av, Geralt'ın Vesemir'le birlikte yürüttüğü ilk görevlerdendir.", "Ana hikâye"],
+  ["witcher", 3, "Ciri'nin doğduğu ve Nilfgaard'ın ilk büyük işgaline uğrayan krallık hangisidir?", "Cintra", "Temeria", "Aedirn", "Redania",
+    "Ciri'nin anneannesi Kraliçe Calanthe, “Cintra'nın Dişi Aslanı” olarak bilinirdi.", "Kitaplar ve geçmiş"],
+
+  ["witcher", 4, "Geralt'ın annesi kimdir?", "Visenna", "Nenneke", "Tissaia de Vries", "Calanthe",
+    "Visenna, Geralt'ı çocukken Kaer Morhen'e bırakan bir şifacı büyücüydü.", "Kitaplar ve geçmiş"],
+  ["witcher", 4, "Ellander'deki Melitele Tapınağı'nın başrahibesi olan, Geralt'ın eski dostu kimdir?", "Nenneke", "Visenna", "Tissaia de Vries", "Iola",
+    "Ciri de bir dönem bu tapınakta eğitim görmüştü.", "Kitaplar ve geçmiş"],
+  ["witcher", 4, "Ciri'nin kitaplarda “Falka” adıyla bir süre katıldığı genç haydut çetesinin adı nedir?", "Fareler (The Rats)", "Kuzgunlar", "Kurtlar", "Tilkiler",
+    "Ciri bu çetedeyken Mistle adlı bir kızla yakınlaştı.", "Kitaplar ve geçmiş"],
+  ["witcher", 4, "Geralt ile Yennefer'in ilk kez tanıştığı, cin olayının yaşandığı şehir hangisidir?", "Rinde", "Vengerberg", "Novigrad", "Blaviken",
+    "Dandelion'ın başına gelen bir cin kazası, ikisini bir araya getirdi.", "Kitaplar ve geçmiş"],
+  ["witcher", 4, "Beyaz Ayaz'ı ve Kadim Kan'ı önceden haber veren ünlü kehanetin sahibi elf kâhin kimdir?", "Ithlinne", "Lara Dorren", "Francesca Findabair", "Ida Emean",
+    "Ithlinne'nin kehaneti, Vahşi Av'ın Ciri'yi neden istediğini açıklar.", "Witcher dünyası"],
+  ["witcher", 4, "Kaer Morhen'in eski görkemini yitirmesine ve çoğu witcher'ın ölmesine yol açan olay neydi?", "Bağnaz bir kalabalığın kaleye saldırısı", "Bir ejderha saldırısı", "Vahşi Av'ın ilk baskını", "Nilfgaard kuşatması",
+    "Bu yüzden Geralt'ın döneminde yalnızca bir avuç Kurt Okulu witcher'ı kalmıştır.", "Kaer Morhen"],
+  ["witcher", 4, "Witcher 2'nin kötüsü olan ve Witcher 3'te de karşına çıkabilen Letho hangi witcher okulundandır?", "Engerek Okulu", "Kedi Okulu", "Grifon Okulu", "Ayı Okulu",
+    "Letho, Witcher 2'de kralları öldüren “Kral Katili” witcher'dı.", "Witcher dünyası"],
+  ["witcher", 4, "Kitapların sonunda Geralt'ın bir dirgenle ağır yaralandığı olay nedir?", "Rivya'daki pogrom", "Blaviken katliamı", "Sodden Savaşı", "Kaer Morhen baskını",
+    "Bu olayın ardından yaşananlar, oyunlarda devam eden hikâyenin başlangıcıdır.", "Kitaplar ve geçmiş"],
+  ["witcher", 4, "Blood and Wine'da Regis'le birlikte yardım istemeye gittiğin en kadim yüksek vampir kimdir?", "Görünmeyen Kadim (Unseen Elder)", "Orianna", "Dettlaff", "Khagmar",
+    "Görünmeyen Kadim, Tesham Mutna adlı kadim harabelerde yaşar.", "Blood and Wine"],
+  ["witcher", 4, "Syanna, çocukken neden sarayın gözünden düşüp uzaklaştırıldı?", "Kara Güneş tutulması sırasında doğduğu için lanetli sayıldığından", "Bir vampirle anlaştığı için", "Kraliyet hazinesini çaldığı için", "Kardeşini zehirlemeye kalktığı için",
+    "“Kara Güneş Laneti” inancı, Sapkowski'nin kitaplarından da tanıdık bir temadır.", "Blood and Wine"],
+  ["witcher", 4, "Novigrad'da Geralt'a yardım eden, istediği kişinin kılığına girebilen doppler kimdir?", "Dudu Biberveldt", "Zoltan Chivay", "Francis Bedlam", "Ewald Borsodi",
+    "Dudu, Novigrad'da dopplerlere karşı başlatılan avdan saklanmaktadır.", "Novigrad"],
+  ["witcher", 4, "Velen'de Ciri'nin izlerini sürmende sana yardım eden, sesini kaybetmiş küçük orman ruhu (godling) kimdir?", "Johnny", "Sara", "Lubberkin", "Gran",
+    "Johnny, bataklıkta Ciri'yle karşılaşmış ve ona yardım etmişti.", "Velen"],
+  ["witcher", 4, "Hjalmar'ın Undvik adasında alt etmeye çalıştığı dev yaratık nedir?", "Buz Devi", "Bir kraken", "Bir leshen", "Bir ejderha",
+    "Bu av, Hjalmar'ın Skellige tahtına adaylığını güçlendirir.", "Skellige"],
+  ["witcher", 4, "Skellige'de Freya tapınağının bulunduğu ada hangisidir?", "Hindarsfjall", "Undvik", "Spikeroog", "Faroe",
+    "Freya, Skellige halkının bereket ve güzellik tanrıçasıdır.", "Skellige"],
+  ["witcher", 4, "Velen'de Crones'un hapsettiği ve serbest kalırsa yetimleri kurtaracağını vaat eden ruh nerede yaşar?", "Fısıldayan Tepe (Whispering Hillock)", "Kel Dağ", "Crookback Bataklığı", "Fyke Adası",
+    "Ruhu serbest bırakmak ya da yok etmek, Baron'un hikâyesinin sonunu derinden etkiler.", "Velen"],
+  ["witcher", 4, "Hangisi, Ciri'nin witcher olarak yoluna devam ettiği sonu etkileyen seçimlerden biridir?", "Kaer Morhen'de onunla kar topu oynamak", "Roach'a yeni bir eyer almak", "Gwent turnuvasını kazanmak", "Kanlı Baron'u kurtarmak",
+    "Ciri'nin kendi kararlarını vermesine izin vermek, iyi sonların anahtarıdır.", "Ana hikâye"],
+
+  /* =================== EK: Crysis =================== */
+  ["crysis", 3, "Orijinal Crysis'te havada süzülüp askerleri kaçıran, kalamar biçimli Ceph birimlerine ne denir?", "Scout", "Pinger", "Grunt", "Mastermind",
+    "Prophet'i kaçıran da bu birimlerden biriydi.", "Crysis"],
+  ["crysis", 3, "Crysis 2'nin final savaşı New York'un neresinde geçer?", "Central Park", "Times Meydanı", "Brooklyn Köprüsü", "Wall Street",
+    "Alcatraz, parkın ortasındaki dev Ceph kulesine ulaşmak zorundadır.", "Crysis 2"],
+
+  ["crysis", 4, "Crysis 3'te Liberty Dome'un enerji çekirdeğini koruyan yapay zekâ sisteminin adı nedir?", "System X", "Prism", "Crynet Core", "Alpha Net",
+    "Sistemin gücünün kaynağı, Prophet'in yüzleşmek zorunda kaldığı rahatsız edici bir gerçektir.", "Crysis 3"],
+  ["crysis", 4, "Crysis 2'de Ceph'lerin üç bacaklı, ses dalgalarıyla saldıran dev savaş makinesine ne denir?", "Pinger", "Hunter", "Scout", "Mastermind",
+    "Orijinal Crysis'teki dev Ceph yürüteci ise “Hunter” olarak bilinir.", "Crysis 2"],
+  ["crysis", 4, "Crysis hikâyesine göre Hargreave ile Rasch, Ceph teknolojisiyle ilk kez hangi tarihi olayın yerinde karşılaştı?", "Tunguska olayı (1908)", "Roswell olayı (1947)", "Lingshan kazısı (2020)", "Manhattan salgını (2023)",
+    "Hargreave'in olağanüstü uzun ömrü de bu karşılaşmaya bağlanır.", "Seri geneli"],
+  ["crysis", 4, "Orijinal Crysis'te Kuzey Kore ordusunun Nomad'a karşı kullandığı en tehlikeli askerler kimlerdir?", "Kendi Nanosuit'lerini giyen elit askerler", "Ceph'lerle anlaşan paralı askerler", "Robot askerler", "Mutasyona uğramış askerler",
+    "Bu askerler de görünmez olabilir ve Nomad gibi hızla hareket edebilir.", "Crysis"],
+
+  /* =================== EK: Rainbow Six Siege =================== */
+  ["siege", 4, "Tom Clancy'nin romanlarında Domingo “Ding” Chavez, John Clark'ın nesi olur?", "Damadı", "Oğlu", "Kardeşi", "Ezeli rakibi",
+    "Ding, Rainbow'un en güvenilir saha liderlerinden biridir.", "Tom Clancy romanı"],
+  ["siege", 4, "Siege'deki Hereford Base haritası, gerçekte hangi birimin İngiltere'deki merkezine dayanır?", "SAS", "GIGN", "FBI SWAT", "Spetsnaz",
+    "Hereford, uzun yıllar SAS'ın merkezi olarak bilinmiştir.", "Team Rainbow"],
+  ["siege", 4, "Gerçek adı Taina Pereira olan operatör kimdir?", "Caveira", "Mira", "Ela", "Valkyrie",
+    "Caveira, sorgulama yeteneğiyle Siege'in en ürkütücü savunmacılarından biridir.", "Operatörler"],
+  ["siege", 4, "Gerçek adı Tina Lin Tsang olan Kanadalı operatör kimdir?", "Frost", "Ying", "Hibana", "Dokkaebi",
+    "Frost'un Welcome Mat tuzağı, rakipleri yere sererek savunmasız bırakır.", "Operatörler"],
+  ["siege", 4, "FBI SWAT operatörü Ash aslen nerede doğmuştur?", "İsrail", "Mısır", "Ürdün", "Lübnan",
+    "Ash, Rainbow'un en agresif giriş operatörlerinden biri olarak bilinir.", "Operatörler"],
+  ["siege", 4, "Güney Afrikalı Melusi'nin geldiği Inkaba Task Force'un asıl görevi nedir?", "Kaçak avcılıkla mücadele", "Terörle mücadele", "Sınır güvenliği", "Uyuşturucu kaçakçılığıyla mücadele",
+    "Melusi'nin Banshee cihazı, rakipleri yavaşlatan ses dalgaları yayar.", "Operatörler"]
 ];
 
 // Stable id from the question text, so play history survives edits to the bank.
@@ -1063,6 +1368,7 @@ const limitFor = i => (i < 5 ? 30 : i < 10 ? 45 : 0);
 const safeAmount = i => (i >= 10 ? PRIZES[9] : i >= 5 ? PRIZES[4] : 0);
 const gameColor = g => 'var(--c-' + g + ')';
 const bestKey = () => S.cat + ':' + S.diff;
+const setTheme = g => { if (document.body.dataset.g !== g) document.body.dataset.g = g; };
 
 /* ================= Sound ================= */
 const Snd = (() => {
@@ -1124,10 +1430,10 @@ const Snd = (() => {
 /* ================= State ================= */
 function freshRun() {
   return { qs: [], i: 0, phase: 'answering', sel: null, hidden: [], used: { fifty: false, chat: false, call: false },
-    panel: null, chat: null, call: null, calling: null, result: null, outcome: null, winnings: 0, log: [],
+    panel: null, chat: null, call: null, calling: null, mateChoices: null, result: null, outcome: null, winnings: 0, log: [],
     timeLeft: null, busy: false, newBest: false, climbed: -1 };
 }
-const S = Object.assign({ v: 4, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
+const S = Object.assign({ v: 5, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
 let suspenseTimer = null;
 let clockTimer = null;
 let lastTick = 0;
@@ -1172,8 +1478,11 @@ function renderAll() {
 function renderStart() {
   const best = store.get('best', {});
   const hist = store.get('hist', {});
+  const tiers = new Set(DIFFS[S.diff].blocks);
+  setTheme(S.cat);
+  $('tagline').textContent = CAT[S.cat].tagline;
   $('cats').innerHTML = CATS.map(c => {
-    const qs = c.id === 'mixed' ? BANK : BANK.filter(q => q.g === c.id);
+    const qs = (c.id === 'mixed' ? BANK : BANK.filter(q => q.g === c.id)).filter(q => tiers.has(q.t));
     const fresh = qs.filter(q => !hist[q.id]).length;
     const b = best[c.id + ':' + S.diff];
     return '<button type="button" class="cat" role="radio" data-cat="' + c.id + '" aria-checked="' + (S.cat === c.id) + '" style="--c:' + gameColor(c.id) + '">' +
@@ -1182,7 +1491,7 @@ function renderStart() {
       '<span class="cat-blurb">' + esc(c.blurb) + '</span>' +
       '<span class="cat-meta">' + qs.length + ' soru · ' + (fresh === qs.length ? 'hepsi yeni' : fresh + ' yeni') + (b ? ' · Rekor <b>' + fmt(b) + '</b>' : '') + '</span></span></button>';
   }).join('');
-  ['normal', 'hard'].forEach(d => $('diff-' + d).setAttribute('aria-checked', String(S.diff === d)));
+  Object.keys(DIFFS).forEach(d => $('diff-' + d).setAttribute('aria-checked', String(S.diff === d)));
   $('diff-note').textContent = DIFFS[S.diff].note;
   $('opt-timer').checked = S.timerOn;
   $('opt-sound').checked = S.sound;
@@ -1235,6 +1544,7 @@ function renderQuestion() {
   const q = cur();
   $('q-num').textContent = 'Soru ' + (S.i + 1);
   $('q-for').textContent = fmt(PRIZES[S.i]);
+  setTheme(q.g);
   $('q-plate').style.setProperty('--gc', gameColor(q.g));
   $('q-badge').textContent = CAT[q.g].mono;
   $('q-gname').textContent = CAT[q.g].name;
@@ -1291,18 +1601,18 @@ function renderDock() {
     if (S.result === 'correct') {
       cls = 'good';
       if (S.outcome === 'win') {
-        title = 'Efsane oldun';
+        title = (FLAVOR[S.cat] || FLAVOR.mixed).win;
         text = '15 sorunun hepsini bildin ve ' + fmt(PRIZES[14]) + ' kazandın.';
         btn = 'Ödülünü al';
       } else {
-        title = 'Doğru';
+        title = (FLAVOR[q.g] || FLAVOR.mixed).ok;
         text = CHECKPOINTS.includes(S.i)
           ? 'Baraj geçildi! ' + fmt(PRIZES[S.i]) + ' artık ne olursa olsun senin.'
           : fmt(PRIZES[S.i]) + ' kasada. Sıradaki soru ' + fmt(PRIZES[S.i + 1]) + ' değerinde.';
         btn = 'Sonraki soru';
       }
     } else if (S.result === 'wrong') {
-      cls = 'bad'; title = 'Yanlış cevap';
+      cls = 'bad'; title = (FLAVOR[q.g] || FLAVOR.mixed).bad;
       text = 'Doğru cevap ' + right + ' olacaktı. ' + fmt(S.winnings) + ' ile ayrılıyorsun.';
       btn = 'Sonuçları gör';
     } else if (S.result === 'timeout') {
@@ -1355,11 +1665,12 @@ function renderPanel() {
   el.hidden = false;
   if (S.panel === 'chat') {
     if (!S.chat) {
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor</h3><span class="muted">Yayın oylanıyor<span class="dots"></span></span></div></div>';
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor</h3><span class="muted">Bir yayına bağlanılıyor<span class="dots"></span></span></div></div>';
       return;
     }
     const c = S.chat;
-    el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor</h3><span class="muted">' + c.viewers.toLocaleString('tr-TR') + ' izleyici oy verdi</span></div>' +
+    const st = STREAMS.find(s => s.id === c.stream) || STREAMS[0];
+    el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Sohbete Sor · ' + esc(st.name) + '</h3><span class="muted">' + esc(st.desc) + ' · ' + c.viewers.toLocaleString('tr-TR') + ' izleyici oy verdi</span></div>' +
       '<div class="poll">' + [0, 1, 2, 3].map(k => {
         const gone = S.hidden.includes(k) && !(c.pct[k] > 0);
         const p = c.pct[k] || 0;
@@ -1375,19 +1686,25 @@ function renderPanel() {
       }));
     }
   } else if (S.panel === 'call') {
+    const av = m => '<span class="mate-av" aria-hidden="true" style="--av:' + gameColor(m.col) + '">' + esc(m.name[0]) + '</span>';
     if (S.call) {
-      const m = MATES.find(x => x.id === S.call.mate);
-      const answer = '<b class="pick">' + LETTERS[S.call.k] + ': ' + esc(cur().opts[S.call.k]) + '</b>';
+      const m = mateById(S.call.mate);
+      const tag = k => '<b class="pick' + (S.call.neg ? ' neg' : '') + '">' + LETTERS[k] + ': ' + esc(cur().opts[k]) + '</b>';
+      const said = esc(S.call.text)
+        .replace('{A}', S.call.picks[0] != null ? tag(S.call.picks[0]) : '')
+        .replace('{B}', S.call.picks[1] != null ? tag(S.call.picks[1]) : '');
       el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3><span class="muted">' + esc(m.name) + ' · ' + esc(m.tag) + '</span></div>' +
-        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p><span class="who">' + esc(m.name) + ' diyor ki</span>' + esc(S.call.text).replace('{A}', answer) + '</p></div></div>';
+        '<div class="bubble">' + av(m) + '<p><span class="who">' + esc(m.name) + ' diyor ki</span>' + said + '</p></div></div>';
     } else if (S.calling) {
-      const m = MATES.find(x => x.id === S.calling);
+      const m = mateById(S.calling);
       el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3></div>' +
-        '<div class="bubble"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span><p>' + esc(m.name) + ' aranıyor<span class="dots"></span></p></div></div>';
+        '<div class="bubble">' + av(m) + '<p>' + esc(m.name) + ' aranıyor<span class="dots"></span></p></div></div>';
     } else {
-      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3><span class="muted">Kimi aramak istersin? Bazı oyunları diğerlerinden daha iyi biliyorlar.</span></div>' +
-        '<div class="mates">' + MATES.map(m => '<button type="button" class="mate" data-mate="' + m.id + '"><span class="mate-av" aria-hidden="true">' + m.name[0] + '</span>' +
-          '<span class="mate-txt"><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small><small class="knows">' + m.knows.map(g => esc(CAT[g].name)).join(' · ') + '</small></span></button>').join('') + '</div></div>';
+      const people = (S.mateChoices || []).map(mateById).filter(Boolean);
+      el.innerHTML = '<div class="panel"><div class="panel-head"><h3>Takım Arkadaşını Ara</h3><span class="muted">Bu sefer bu üç kişiye ulaşabildin. Her biri farklı biri; kartlarını oku, seçimini yap.</span></div>' +
+        '<div class="mates">' + people.map(m => '<button type="button" class="mate" data-mate="' + m.id + '">' + av(m) +
+          '<span class="mate-txt"><b>' + esc(m.name) + '</b><small>' + esc(m.tag) + '</small><small class="knows">Bildiği: ' + esc(knowsLabel(m)) + '</small>' +
+          '<small class="trait">' + esc(m.trait) + '</small></span></button>').join('') + '</div></div>';
     }
   }
 }
@@ -1395,6 +1712,7 @@ function renderPanel() {
 function renderResult() {
   const c = CAT[S.cat];
   const n = S.i + 1;
+  setTheme(S.cat);
   $('r-eyebrow').textContent = c.name + ' · ' + DIFFS[S.diff].name + ' mod';
   $('r-title').textContent = S.outcome === 'win' ? 'Merdivenin tepesine çıktın'
     : S.outcome === 'walk' ? n + '. soruda çekildin'
@@ -1534,7 +1852,7 @@ function advance() {
   if (S.phase !== 'revealed') return;
   if (S.outcome) { finish(); return; }
   S.i += 1;
-  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, result: null, timeLeft: null, busy: false, climbed: -1 });
+  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, mateChoices: null, result: null, timeLeft: null, busy: false, climbed: -1 });
   renderGame();
   markShown();
   flagGameSwitch();
@@ -1570,13 +1888,23 @@ function useFifty() {
   renderGame();
 }
 
-function makePoll(q) {
+function pickStream() {
+  const last = store.get('lastStreams', []);
+  const pool = STREAMS.filter(s => !last.includes(s.id));
+  const s = pick(pool.length ? pool : STREAMS);
+  store.set('lastStreams', last.concat(s.id).slice(-3));
+  return s;
+}
+
+function makePoll(q, stream) {
+  stream = stream || pickStream();
   const vis = [0, 1, 2, 3].filter(k => !S.hidden.includes(k));
   const w = {};
   vis.forEach(k => { w[k] = 4 + Math.random() * 16; });
   const t = q.t;
-  w[q.ans] += [0, 64, 38, 20][t] * (0.75 + Math.random() * 0.5);
-  if ((t === 3 && Math.random() < 0.3) || (t === 2 && Math.random() < 0.1)) {
+  w[q.ans] += [0, 64, 38, 20, 14][t] * stream.boost(q.g, t) * (0.75 + Math.random() * 0.5);
+  const decoyChance = stream.mood === 'troll' ? 0.65 : t >= 3 ? 0.3 : t === 2 ? 0.1 : 0;
+  if (Math.random() < decoyChance) {
     const decoys = vis.filter(k => k !== q.ans);
     if (decoys.length) w[pick(decoys)] += 22 + Math.random() * 14;
   }
@@ -1589,12 +1917,79 @@ function makePoll(q) {
   const ranked = vis.slice().sort((a, b) => pct[b] - pct[a]);
   const users = shuffle(CHAT_USERS.slice());
   const lineLetters = [ranked[0], ranked[0], pick(vis)];
+  const moodLines = shuffle(MOOD_LINES[stream.mood].slice());
   const lines = lineLetters.map((k, idx) => ({
     user: users[idx],
     g: GAMES[(idx + Math.floor(Math.random() * 5)) % 5].id,
-    text: pick(CHAT_LINES).replace(/\{L\}/g, LETTERS[k])
+    text: moodLines[idx % moodLines.length].replace(/\{L\}/g, LETTERS[k])
   }));
-  return { pct: pct, viewers: 600 + Math.floor(Math.random() * 4200), lines: lines, animated: false };
+  const big = stream.mood === 'casual' || stream.mood === 'troll';
+  return { stream: stream.id, pct: pct, viewers: (big ? 2500 : 400) + Math.floor(Math.random() * (big ? 6000 : 2600)), lines: lines, animated: false };
+}
+
+const mateById = id => ROSTER.find(m => m.id === id);
+const knowsLabel = m => (m.knows === 'all' ? 'Her oyundan biraz' : m.knows.length ? m.knows.map(g => CAT[g].name).join(' · ') : 'Hiçbir oyun');
+
+// Three people per call: never the same three as last time, and at least one who knows this game.
+function pickMates(q) {
+  const last = new Set(store.get('lastMates', []));
+  const knowsG = m => m.knows === 'all' || m.knows.includes(q.g);
+  let pool = ROSTER.filter(m => !last.has(m.id));
+  if (pool.length < 3) pool = ROSTER.slice();
+  const first = shuffle(pool.filter(knowsG))[0] || pick(pool);
+  const rest = shuffle(pool.filter(m => m !== first)).slice(0, 2);
+  const chosen = shuffle([first].concat(rest)).map(m => m.id);
+  store.set('lastMates', chosen);
+  return chosen;
+}
+
+// What a persona says depends on who they are, whether they know this game, and how hard the question is.
+function mateAnswer(m, q) {
+  const vis = [0, 1, 2, 3].filter(k => !S.hidden.includes(k));
+  const wrong = shuffle(vis.filter(k => k !== q.ans));
+  const knows = m.knows === 'all' ? null : m.knows.includes(q.g);
+  const t = q.t;
+  const table = {
+    expert: knows ? [0, 0.97, 0.93, 0.85, 0.72] : [0, 0.72, 0.5, 0.33, 0.25],
+    lorebuff: knows === false ? [0, 0.6, 0.5, 0.45, 0.4] : [0, 0.74, 0.8, 0.88, 0.86],
+    confident: knows ? [0, 0.88, 0.72, 0.56, 0.45] : [0, 0.5, 0.38, 0.28, 0.25],
+    speed: knows ? [0, 0.95, 0.85, 0.7, 0.55] : [0, 0.6, 0.45, 0.32, 0.25],
+    general: [0, 0.88, 0.68, 0.5, 0.35],
+    cautious: knows === false ? [0, 0.8, 0.65, 0.55, 0.5] : [0, 0.97, 0.9, 0.82, 0.72],
+    troll: [0, 0.35, 0.3, 0.25, 0.25],
+    random: [0, 0.3, 0.28, 0.26, 0.25]
+  };
+  if (m.style === 'eliminator') {
+    const n = t <= 2 && wrong.length >= 2 ? 2 : 1;
+    const picks = wrong.slice(0, Math.min(n, wrong.length));
+    return { picks: picks, neg: true, text: picks.length === 2 ? 'Cevabı söylemem ama şunu bilirim: {A} değil, {B} de değil.' : 'Tek bildiğim şu: {A} kesinlikle değil.' };
+  }
+  const acc = (table[m.style] || table.general)[t];
+  if (m.style === 'cautious') {
+    const hit = Math.random() < acc || wrong.length < 2;
+    const pair = hit ? [q.ans, wrong[0]] : [wrong[0], wrong[1]];
+    return { picks: shuffle(pair.filter(k => k != null)), text: 'Tek bir şık söyleyemem ama ya {A} ya da {B}. Gerisi kesin değil.' };
+  }
+  const k = Math.random() < acc || !wrong.length ? q.ans : wrong[0];
+  let text;
+  if (m.style === 'expert') {
+    text = knows
+      ? ['', 'Kolay! Cevap {A}, kilitle gitsin.', 'Bence cevap {A}. Gayet eminim.', 'Zor soru ama {A} olduğunu düşünüyorum.', 'Bunu ancak gerçek bir hikâye kurdu bilir... Bence {A}.'][t]
+      : 'Benim oyunum değil ama {A} diyorum.';
+  } else if (m.style === 'lorebuff') {
+    text = t >= 3 ? 'İşte benim sorum! Cevap {A}, hiç şüphem yok.' : 'Bu kadar basit soruyu bana mı soruyorsun? {A}... galiba.';
+  } else if (m.style === 'confident') {
+    text = 'Kesinlikle {A}! Yüzde yüz eminim, düşünme bile.';
+  } else if (m.style === 'speed') {
+    text = 'Hızlı söylüyorum: {A}. Kapatıyorum, rekor denemem var!';
+  } else if (m.style === 'troll') {
+    text = '{A}. Ya da değil. Kim bilir? Eğlenceli olan da bu!';
+  } else if (m.style === 'random') {
+    text = 'Yavrum, bunlar ne biçim isimler? Hadi {A} de, içimden öyle geliyor.';
+  } else {
+    text = 'Kafede herkes bu oyunları konuşur; bence {A}.';
+  }
+  return { picks: [k], text: text };
 }
 
 function useChat() {
@@ -1614,6 +2009,7 @@ function useChat() {
 function useCall() {
   if (S.used.call || S.phase !== 'answering' || S.busy) return;
   S.used.call = true; S.panel = 'call'; S.call = null; S.calling = null;
+  S.mateChoices = pickMates(cur());
   Snd.life();
   renderGame();
   const first = document.querySelector('#ll-panel .mate');
@@ -1622,27 +2018,18 @@ function useCall() {
 
 function callMate(id) {
   if (S.panel !== 'call' || S.call || S.calling) return;
-  const m = MATES.find(x => x.id === id);
-  if (!m) return;
+  const m = mateById(id);
+  if (!m || !(S.mateChoices || []).includes(id)) return;
   S.calling = id; S.busy = true;
   Snd.ring();
   renderGame();
   const qi = S.i;
   setTimeout(() => {
     if (S.i !== qi || S.screen !== 'game') return;
-    const q = cur();
-    const knows = m.knows.includes(q.g);
-    const acc = (knows ? [0, 0.97, 0.88, 0.74] : [0, 0.8, 0.56, 0.34])[q.t];
-    const vis = [0, 1, 2, 3].filter(k => !S.hidden.includes(k));
-    const wrong = vis.filter(k => k !== q.ans);
-    const k = Math.random() < acc || !wrong.length ? q.ans : pick(wrong);
-    const lines = knows
-      ? ['Bu kolay. Cevap {A}, kilitle gitsin.', 'Bence cevap {A}. Oldukça eminim.', 'Zor bir soru. Bence {A}, yüzde 70 eminim.']
-      : ['Ana oyunum değil ama galiba {A}.', 'Açıkçası tahminim {A}.', 'Hiç bilmiyorum, kusura bakma. Seçmem gerekse... {A}?'];
-    S.call = { mate: id, k: k, text: lines[q.t - 1] };
+    S.call = Object.assign({ mate: id }, mateAnswer(m, cur()));
     S.calling = null; S.busy = false;
     renderGame();
-  }, reduced ? 300 : 1600);
+  }, reduced ? 300 : m.style === 'speed' ? 600 : 1600);
 }
 
 /* ================= Events ================= */
@@ -1675,7 +2062,9 @@ $('diff').addEventListener('click', e => {
 $('diff').addEventListener('keydown', e => {
   if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
   e.preventDefault();
-  S.diff = S.diff === 'normal' ? 'hard' : 'normal';
+  const keys = Object.keys(DIFFS);
+  const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+  S.diff = keys[(keys.indexOf(S.diff) + step + keys.length) % keys.length];
   store.set('diff', S.diff);
   renderStart();
   $('diff-' + S.diff).focus({ preventScroll: true });
@@ -1744,7 +2133,7 @@ function start(data) {
   S.timerOn = !!store.get('timer', false);
   S.sound = store.get('sound', true) !== false;
   const snap = data && data.S;
-  if (snap && snap.v === 4 && snap.screen && Array.isArray(snap.qs)) {
+  if (snap && snap.v === 5 && snap.screen && Array.isArray(snap.qs)) {
     Object.assign(S, snap);
     S.cat = validCat(S.cat);
     if (!DIFFS[S.diff]) S.diff = 'normal';

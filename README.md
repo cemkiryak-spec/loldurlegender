@@ -2,24 +2,29 @@
 
 **League of Legends**, **Valorant**, **The Witcher 3**, **Crysis** serisi ve **Rainbow Six Siege** oyunlarının hikâyeleri, karakterleri ve dünyaları üzerine bir bilgi yarışması oyunu.
 
-Zorlaşan 12 soruyu cevaplayarak 1.000 TL'den 1.000.000 TL'ye uzanan ödül merdivenini tırman. Bir sunucu her anı yorumlar, doğru cevaplar alkış ve konfetiyle kutlanır, yarışma sonunda ödülün bir çek olarak verilir.
+Adım adım zorlaşan 15 soruyu cevaplayarak 1.000 TL'den 1.000.000 TL'ye uzanan ödül merdivenini tırman. Bir sunucu her anı yorumlar, doğru cevaplar alkış ve konfetiyle kutlanır, yarışma sonunda ödülün bir çek olarak verilir.
 
 ### Ödül merdiveni
 
 | Soru | Ödül | |
 | --- | --- | --- |
 | 1 | 1.000 TL | |
-| 2 | 2.500 TL | **1. baraj** |
-| 3 | 5.000 TL | |
-| 4 | 7.500 TL | |
-| 5 | 10.000 TL | |
-| 6 | 20.000 TL | |
-| 7 | 30.000 TL | **2. baraj** · Çift Cevap jokeri açılır |
-| 8 | 50.000 TL | |
-| 9 | 100.000 TL | |
-| 10 | 250.000 TL | |
-| 11 | 500.000 TL | |
-| 12 | 1.000.000 TL | Büyük ödül |
+| 2 | 2.000 TL | **1. baraj** |
+| 3 | 3.000 TL | |
+| 4 | 5.000 TL | |
+| 5 | 7.500 TL | |
+| 6 | 12.500 TL | |
+| 7 | 20.000 TL | **2. baraj** · Çift Cevap jokeri açılır |
+| 8 | 30.000 TL | |
+| 9 | 50.000 TL | |
+| 10 | 75.000 TL | |
+| 11 | 125.000 TL | |
+| 12 | 200.000 TL | |
+| 13 | 300.000 TL | |
+| 14 | 500.000 TL | |
+| 15 | 1.000.000 TL | Büyük ödül |
+
+Her basamak ödülü yaklaşık 1,5–2 kat büyütür.
 
 ## Nasıl oynanır
 
@@ -27,11 +32,12 @@ Zorlaşan 12 soruyu cevaplayarak 1.000 TL'den 1.000.000 TL'ye uzanan ödül merd
 
 - **Kategori:** beş oyun birden ya da tek bir oyun.
 - **Zorluk:**
-  - **Normal:** 4 kolay, 4 orta, 4 zor soru.
-  - **Zor:** 4 orta soruyla başlar, son 8 soru zor.
-  - **Hikâye Kurdu:** 4 zor soruyla başlar, ardından seriyi en ince ayrıntısına kadar bilenlere yönelik 8 hikâye kurdu sorusu gelir.
+  - **Normal:** 3 kolay, 4 orta, 5 zor ve son olarak 3 hikâye kurdu sorusu.
+  - **Zor:** 3 orta, 6 zor ve 6 hikâye kurdu sorusu.
+  - **Hikâye Kurdu:** 5 zor soruyla başlar, ardından seriyi en ince ayrıntısına kadar bilenlere yönelik 10 hikâye kurdu sorusu gelir.
+  - Her modda sorular adım adım zorlaşır; hiçbir soru bir öncekinden kolay olmaz. Soru numarasının yanındaki dört çubuklu gösterge, o sorunun zorluğunu gösterir.
 - **Son karar:** bir şıkka tıkla, sonra tekrar tıkla ya da **Son kararım** düğmesine bas. Klavyede **A–D** (veya **1–4**) şık seçer, **Enter** kilitler.
-- **Baraj soruları:** 2. soruyu (2.500 TL) ve 7. soruyu (30.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.
+- **Baraj soruları:** 2. soruyu (2.000 TL) ve 7. soruyu (20.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.
 - **Çekilme:** cevabını kilitlemeden önce kazandığın parayla yarışmadan çekilebilirsin.
 - **Süre sınırı (isteğe bağlı):** 1–2. sorular 30 sn, 3–7. sorular 45 sn, ikinci barajdan sonra süre yok.
 
@@ -72,7 +78,7 @@ Her temanın dört renkli bir paleti vardır: şık harfleri (A, B, C, D) farkl�
 
 ## Soru bankası
 
-408 soru: 144'ü zor, 78'i hikâye kurdu seviyesinde. Soru türleri:
+425 soru: 145'i zor, 93'ü hikâye kurdu seviyesinde. Soru türleri:
 
 - **Klasik hikâye soruları:** karakterler, olaylar, dünyalar.
 - **Replik:** bir karakterin ünlü repliği orijinal İngilizcesiyle ve Türkçe çevirisiyle görünür, kime ait olduğunu bulursun (ör. *“Captain Teemo on duty!”*, *“Wind's howling.”*).

@@ -2,7 +2,24 @@
 
 **League of Legends**, **Valorant**, **The Witcher 3**, **Crysis** serisi ve **Rainbow Six Siege** oyunlarının hikâyeleri, karakterleri ve dünyaları üzerine bir bilgi yarışması oyunu.
 
-Zorlaşan 15 soruyu cevaplayarak 100 TL'den 1.000.000 TL'ye uzanan ödül merdivenini tırman.
+Zorlaşan 12 soruyu cevaplayarak 1.000 TL'den 1.000.000 TL'ye uzanan ödül merdivenini tırman. Bir sunucu her anı yorumlar, doğru cevaplar alkış ve konfetiyle kutlanır, yarışma sonunda ödülün bir çek olarak verilir.
+
+### Ödül merdiveni
+
+| Soru | Ödül | |
+| --- | --- | --- |
+| 1 | 1.000 TL | |
+| 2 | 2.500 TL | **1. baraj** |
+| 3 | 5.000 TL | |
+| 4 | 7.500 TL | |
+| 5 | 10.000 TL | |
+| 6 | 20.000 TL | |
+| 7 | 30.000 TL | **2. baraj** · Çift Cevap jokeri açılır |
+| 8 | 50.000 TL | |
+| 9 | 100.000 TL | |
+| 10 | 250.000 TL | |
+| 11 | 500.000 TL | |
+| 12 | 1.000.000 TL | Büyük ödül |
 
 ## Nasıl oynanır
 
@@ -10,18 +27,19 @@ Zorlaşan 15 soruyu cevaplayarak 100 TL'den 1.000.000 TL'ye uzanan ödül merdiv
 
 - **Kategori:** beş oyun birden ya da tek bir oyun.
 - **Zorluk:**
-  - **Normal:** 5 kolay, 5 orta, 5 zor soru.
-  - **Zor:** 5 orta soruyla başlar, son 10 soru zor.
-  - **Hikâye Kurdu:** 5 zor soruyla başlar, ardından seriyi en ince ayrıntısına kadar bilenlere yönelik 10 hikâye kurdu sorusu gelir.
+  - **Normal:** 4 kolay, 4 orta, 4 zor soru.
+  - **Zor:** 4 orta soruyla başlar, son 8 soru zor.
+  - **Hikâye Kurdu:** 4 zor soruyla başlar, ardından seriyi en ince ayrıntısına kadar bilenlere yönelik 8 hikâye kurdu sorusu gelir.
 - **Son karar:** bir şıkka tıkla, sonra tekrar tıkla ya da **Son kararım** düğmesine bas. Klavyede **A–D** (veya **1–4**) şık seçer, **Enter** kilitler.
-- **Baraj soruları:** 5. soruyu (1.000 TL) ve 10. soruyu (32.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.
+- **Baraj soruları:** 2. soruyu (2.500 TL) ve 7. soruyu (30.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.
 - **Çekilme:** cevabını kilitlemeden önce kazandığın parayla yarışmadan çekilebilirsin.
-- **Süre sınırı (isteğe bağlı):** 1–5. sorular 30 sn, 6–10. sorular 45 sn, 11–15. sorularda süre yok.
+- **Süre sınırı (isteğe bağlı):** 1–2. sorular 30 sn, 3–7. sorular 45 sn, ikinci barajdan sonra süre yok.
 
 ### Jokerler (her biri bir kez)
 
 | Joker | Ne yapar |
 | --- | --- |
+| Çift Cevap (ekstra) | 7. soruyu geçince açılır. Kullandığın soruda ilk tahminin yanlışsa o şık elenir ve bir hakkın daha olur. Aktifken diğer jokerler ve çekilme kapalıdır. |
 | Yarı Yarıya | İki yanlış şıkkı siler. |
 | Sohbete Sor | Her seferinde farklı bir yayına sorar. Hikâye kanalı zor sorularda iyidir, hayran yayınları kendi oyunlarında güçlüdür, trol izleyiciler ise seni yanıltabilir. |
 | Takım Arkadaşını Ara | 17 kişilik bir listeden her seferinde farklı üç kişi gelir. Kartlarında kim olduklarını, hangi oyunu bildiklerini ve nasıl davrandıklarını görürsün. |
@@ -54,7 +72,14 @@ Her temanın dört renkli bir paleti vardır: şık harfleri (A, B, C, D) farkl�
 
 ## Soru bankası
 
-366 soru: 132'si zor, 78'i hikâye kurdu seviyesinde. 35'i **replik sorusu**: ekranda bir karakterin ünlü repliği orijinal İngilizcesiyle ve Türkçe çevirisiyle görünür, sen de kime ait olduğunu bulursun (ör. *“Captain Teemo on duty!”*, *“Get out of my way!”*, *“Wind's howling.”*). Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her cevaptan sonra iki kart açılır: **Bu soru hakkında** kısa bir not ve o oyundan **Rastgele bilgi**. Rastgele bilgiler “Perde arkası”, “Gizli detay”, “Hayran kültürü”, “Rekor”, “Sayılarla” ve “Ses ve müzik” başlıklarıyla gelir ve o oyunun bütün bilgileri gösterilmeden tekrar etmez.
+408 soru: 144'ü zor, 78'i hikâye kurdu seviyesinde. Soru türleri:
+
+- **Klasik hikâye soruları:** karakterler, olaylar, dünyalar.
+- **Replik:** bir karakterin ünlü repliği orijinal İngilizcesiyle ve Türkçe çevirisiyle görünür, kime ait olduğunu bulursun (ör. *“Captain Teemo on duty!”*, *“Wind's howling.”*).
+- **Ben kimim?:** bir karakter kendini birinci ağızdan anlatır, sen kim olduğunu tahmin edersin.
+- **Boşluğu doldur:** bir replikteki eksik kelimeyi bulursun.
+- **Hangi oyun?:** yalnızca karışık modda; ekrandaki isim (Roach, Spike, Liberty Dome…) hangi oyunun dünyasına ait?
+ Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her cevaptan sonra iki kart açılır: **Bu soru hakkında** kısa bir not ve o oyundan **Rastgele bilgi**. Rastgele bilgiler “Perde arkası”, “Gizli detay”, “Hayran kültürü”, “Rekor”, “Sayılarla” ve “Ses ve müzik” başlıklarıyla gelir ve o oyunun bütün bilgileri gösterilmeden tekrar etmez.
 
 - **Tekrar yok:** Oyun önce hiç görmediğin soruları, sonra en uzun süredir görmediklerini sorar. Bir oyunun bir zorluk seviyesindeki bütün sorular bitmeden aynı soru tekrar gelmez. Kategori kartları, seçili zorlukta kaç soru olduğunu ve kaçının yeni olduğunu gösterir.
 - **Hangi oyun?** Her sorunun üstünde, oyunun renginde bir etiket vardır: oyunun kısaltması, adı ve sorunun ilgili olduğu bölüm (ör. *TW3 · The Witcher 3 · Blood and Wine*, *LoL · League of Legends · Arcane*). Karışık modda oyun değiştiğinde etiket kısa bir animasyonla dikkat çeker.
@@ -67,11 +92,11 @@ Soru eklemek için `index.html` içindeki `RAW` dizisine satır ekle:
 ["val", 2, "Bu replik hangi ajana ait?", "Jett", "Neon", "Raze", "Reyna", "Bilgi notu.", "Replik", "Get out of my way!", "Çekilin yolumdan!"],
 ```
 
-- Oyun kimlikleri: `lol`, `val`, `witcher`, `crysis`, `siege`.
+- Oyun kimlikleri: `lol`, `val`, `witcher`, `crysis`, `siege`; yalnızca karışık modda çıkan “Hangi oyun?” soruları için `mixed`.
 - Zorluk: `1` (kolay), `2` (orta), `3` (zor) veya `4` (hikâye kurdu).
 - Son alan, sorunun üstündeki etikette görünen bağlamdır (ör. `Arcane`, `Crysis 2`, `Blood and Wine`).
 - Yanlış şıkları sorunun kendi oyunundan seç.
-- Replik sorularında son iki alan replik ve Türkçe çevirisidir.
+- Replik, bilmece ve boşluk sorularında sonraki alanlar sırasıyla gösterilecek metin, Türkçe çevirisi (yoksa boş) ve metnin dilidir (`en` ya da `tr`). Boşluk `____` ile yazılır.
 - Rastgele bilgiler `FUN` nesnesinde, oyun başına `["etiket", "bilgi"]` satırları olarak durur.
 - Şıklar oyun sırasında karıştırılır.
 

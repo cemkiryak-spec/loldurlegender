@@ -559,6 +559,57 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
 /* Confetti layer */
 .fx { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
 
+
+/* Host bubble */
+.host { display: flex; align-items: flex-start; gap: 10px; }
+.host-av { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-display); font-weight: 700; color: var(--on-gold); background: linear-gradient(135deg, var(--gold), var(--a2)); box-shadow: 0 0 18px color-mix(in srgb, var(--a2) 40%, transparent); }
+.host p { margin: 0; padding: 8px 14px; border-radius: 4px 14px 14px 14px; background: color-mix(in srgb, var(--bg-2) 86%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a2) 35%, transparent); font-size: 16px; color: var(--ink); min-width: 0; }
+.host p b { display: block; font-family: var(--f-display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--a2); margin-bottom: 1px; }
+.host.pop p { animation: hostIn .35s ease-out; }
+@keyframes hostIn { from { transform: translateY(4px); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* Extra lifeline */
+.life.locked { opacity: .45; }
+.life.locked .life-ico { color: var(--ink-3) !important; box-shadow: inset 0 0 0 1.5px var(--ink-3) !important; }
+#ll-dd .life-ico { color: var(--a4); box-shadow: inset 0 0 0 1.5px var(--a4); font-size: 12px; }
+.life.fresh { animation: freshGlow 1.4s ease-in-out 4; }
+@keyframes freshGlow { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--a4) 55%, transparent); } }
+.life.active { border-color: var(--a4); background: color-mix(in srgb, var(--a4) 20%, var(--plate)); opacity: 1; }
+.life.active::after { display: none; }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 60;
+  padding: 12px 22px; border-radius: 12px; font-family: var(--f-display); font-weight: 700; letter-spacing: .04em; font-size: 17px;
+  color: var(--on-gold); background: linear-gradient(135deg, var(--gold), var(--a4)); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+  animation: toastIn .4s ease-out; max-width: calc(100vw - 32px); text-align: center;
+}
+@keyframes toastIn { from { transform: translate(-50%, -14px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+/* Suspense: the other answers dim while one is locked */
+.answers.tense .ans:not(.is-locked) { opacity: .35; transition: opacity .3s; }
+.ans.is-struck { --edge: var(--bad); --fill: color-mix(in srgb, var(--bad) 18%, var(--plate)); --txt: var(--ink-3); opacity: .7; }
+.ans.is-struck .ans-t { text-decoration: line-through; }
+
+/* Question kinds */
+.qquote.riddle { font-family: var(--f-q); font-weight: 500; font-size: clamp(18px, 2.2vw, 22px); color: var(--ink); line-height: 1.45; font-style: italic; }
+.qquote.term { font-size: clamp(30px, 4.4vw, 46px); }
+.qquote .blank { display: inline-block; min-width: 3.4em; height: .9em; vertical-align: -.05em; border-bottom: 3px solid var(--a2); }
+.qmeta .chip-baraj { --c: var(--a2); }
+
+/* Prize cheque */
+.cheque {
+  width: min(540px, 100%); margin-top: 4px; padding: 16px 18px 14px; border-radius: 12px; position: relative; overflow: hidden;
+  color: #2a2414; background: linear-gradient(135deg, #f7efd9, #ecdfbd); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4); display: grid; gap: 10px;
+}
+.cheque::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(-45deg, rgba(120, 100, 60, 0.06) 0 6px, transparent 6px 12px); }
+.cq-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--f-display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: #6b5a2e; }
+.cq-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px dashed rgba(107, 90, 46, 0.5); padding-bottom: 6px; }
+.cq-k { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #85723f; }
+.cq-amount { font-family: var(--f-display); font-weight: 700; font-size: 28px; color: #2a2414; font-variant-numeric: tabular-nums; }
+.cq-note { font-size: 15px; color: #3a3220; }
+.cq-sign { justify-self: end; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 700; font-size: 22px; color: #3a3220; border-top: 1px solid rgba(58, 50, 32, 0.4); padding: 2px 6px 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -566,6 +617,7 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" hidden></div>
 <div class="app" lang="tr">
 
   <!-- START -->
@@ -573,10 +625,10 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
     <header class="hero">
       <p class="eyebrow" id="tagline">Oyun hikâyeleri bilgi yarışması</p>
       <h1 class="logo">Efsaneye <span>Tırmanış</span></h1>
-      <p class="lede">On beş soru, üç joker ve <b>1.000.000 TL</b> büyük ödül. League of Legends, Valorant, The Witcher 3, Crysis ve Rainbow Six Siege dünyalarından hikâye soruları seni bekliyor.</p>
+      <p class="lede">On iki soru, üç joker, yolda kazanılan bir ekstra joker ve <b>1.000.000 TL</b> büyük ödül. League of Legends, Valorant, The Witcher 3, Crysis ve Rainbow Six Siege dünyalarından hikâye soruları seni bekliyor.</p>
       <div>
         <div class="climb" id="climb" aria-hidden="true"></div>
-        <div class="climb-labels" aria-hidden="true"><span>100 TL</span><span>1.000 TL</span><span>32.000 TL</span><span>1 Milyon</span></div>
+        <div class="climb-labels" aria-hidden="true"><span>1.000 TL</span><span>2.500 TL baraj</span><span>30.000 TL baraj</span><span>1 Milyon</span></div>
       </div>
     </header>
 
@@ -596,7 +648,7 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
       <label class="toggle" for="opt-timer">
         <input type="checkbox" id="opt-timer">
         <span class="sw" aria-hidden="true"></span>
-        <span class="toggle-txt"><b>Süre sınırı</b><small>1–5: 30 sn · 6–10: 45 sn</small></span>
+        <span class="toggle-txt"><b>Süre sınırı</b><small>1–2: 30 sn · 3–7: 45 sn · sonrası süresiz</small></span>
       </label>
       <label class="toggle" for="opt-sound">
         <input type="checkbox" id="opt-sound">
@@ -608,7 +660,8 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
 
     <ul class="rules">
       <li><b>Jokerler</b>Yarı Yarıya iki yanlış şıkkı siler. Sohbete Sor, yayındaki izleyicileri oylatır. Takım Arkadaşını Ara ile oyunlardan birinde usta bir arkadaşını ararsın.</li>
-      <li><b>Baraj soruları</b>5. soruyu (1.000 TL) ve 10. soruyu (32.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.</li>
+      <li><b>Baraj soruları</b>2. soruyu (2.500 TL) ve 7. soruyu (30.000 TL) geçersen, sonradan yanlış yapsan bile o para senindir.</li>
+      <li><b>Ekstra joker</b>7. soruyu geçince Çift Cevap jokeri açılır: ilk tahminin yanlışsa bir hakkın daha olur.</li>
       <li><b>Çekilme</b>Cevabını kilitlemeden önce istediğin an, kazandığın parayla yarışmadan çekilebilirsin.</li>
     </ul>
   </section>
@@ -624,6 +677,7 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
         <button class="life" id="ll-fifty" type="button"><span class="life-ico" aria-hidden="true">%50</span><span class="life-lbl">Yarı Yarıya</span></button>
         <button class="life" id="ll-chat" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="life-lbl">Sohbete Sor</span></button>
         <button class="life" id="ll-call" type="button"><span class="life-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="life-lbl">Takım Arkadaşını Ara</span></button>
+        <button class="life locked" id="ll-dd" type="button" title="7. soruyu geçince açılır"><span class="life-ico" aria-hidden="true">2×</span><span class="life-lbl">Çift Cevap</span></button>
       </div>
       <div class="hud-right">
         <button class="btn btn-ghost" id="btn-walk" type="button">Çekil</button>
@@ -636,9 +690,11 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
         <div class="qmeta">
           <span class="qnum" id="q-num">Soru 1</span>
           <span class="qfor" id="q-for">100 TL</span>
+          <span class="chip chip-baraj" id="q-baraj" hidden>Baraj sorusu</span>
           <span class="qtier" id="q-tier"></span>
           <div class="clock" id="clock" hidden><span id="clock-n">30</span></div>
         </div>
+        <div class="host" id="host"><span class="host-av" aria-hidden="true">S</span><p><b>Sunucu</b><span id="host-line"></span></p></div>
         <div id="ll-panel" hidden></div>
         <div class="qwrap"><div class="qplate" id="q-plate"><div class="qplate-in"><div class="qbanner" id="q-banner"><span class="qbadge" id="q-badge"></span><span class="qgame" id="q-gname"></span><span class="qctx" id="q-ctx"></span></div><blockquote class="qquote" id="q-quote" hidden><span id="q-quote-en" lang="en"></span><span class="qquote-tr" id="q-quote-tr" lang="tr"></span></blockquote><p class="qtext" id="q-text" tabindex="-1"></p></div></div></div>
         <div class="answers" id="answers"></div>
@@ -655,6 +711,12 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
       <h2 class="result-title" id="r-title" tabindex="-1"></h2>
       <p class="prize" id="r-prize"></p>
       <p class="result-sub" id="r-sub"></p>
+      <div class="cheque" id="cheque" aria-label="Ödül çeki">
+        <div class="cq-top"><span>Efsaneye Tırmanış · Ödül çeki</span><span id="cq-date"></span></div>
+        <div class="cq-row"><span class="cq-k">Ödenecek tutar</span><span class="cq-amount" id="cq-amount"></span></div>
+        <div class="cq-row"><span class="cq-k">Açıklama</span><span class="cq-note" id="cq-note"></span></div>
+        <span class="cq-sign">Sunucu</span>
+      </div>
       <div class="row">
         <button class="btn btn-gold" id="btn-again" type="button">Tekrar oyna</button>
         <button class="btn btn-ghost" id="btn-menu" type="button">Kategori değiştir</button>
@@ -670,14 +732,18 @@ body[data-g="siege"] .hud { border-bottom: 0; background: repeating-linear-gradi
 'use strict';
 
 /* ================= Data ================= */
-const PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
-const CHECKPOINTS = [4, 9];
+// 12 questions with checkpoints on the 2nd and 7th question; steady growth to the million.
+const PRIZES = [1000, 2500, 5000, 7500, 10000, 20000, 30000, 50000, 100000, 250000, 500000, 1000000];
+const CHECKPOINTS = [1, 6];
+const LAST = PRIZES.length - 1;
+const BLOCK = PRIZES.length / 3;
+const DD_AFTER = CHECKPOINTS[1];
 const LETTERS = ['A', 'B', 'C', 'D'];
 const TIERS = { 1: 'Kolay soru', 2: 'Orta soru', 3: 'Zor soru', 4: 'Hikâye kurdu sorusu' };
 const DIFFS = {
-  normal: { name: 'Normal', note: 'Kolaydan zora 15 soru', blocks: [1, 2, 3] },
-  hard: { name: 'Zor', note: 'Orta sorularla başlar, son 10 soru zor', blocks: [2, 3, 3] },
-  kurt: { name: 'Hikâye Kurdu', note: '5 zor soru, ardından 10 hikâye kurdu sorusu', blocks: [3, 4, 4] }
+  normal: { name: 'Normal', note: 'Kolaydan zora 12 soru', blocks: [1, 2, 3] },
+  hard: { name: 'Zor', note: 'Orta sorularla başlar, son 8 soru zor', blocks: [2, 3, 3] },
+  kurt: { name: 'Hikâye Kurdu', note: '4 zor soru, ardından 8 hikâye kurdu sorusu', blocks: [3, 4, 4] }
 };
 
 const GAMES = [
@@ -743,7 +809,7 @@ const MOOD_LINES = {
   troll: ['{L}... ya da değil', '{L} çünkü öyle istiyorum', 'kesin {L}, güven bana (güvenme)', '{L} yazıp kaçıyorum']
 };
 
-// [oyun, zorluk (1 kolay, 2 orta, 3 zor, 4 hikâye kurdu), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam, (replik), (replik çevirisi)]
+// [oyun, zorluk (1 kolay, 2 orta, 3 zor, 4 hikâye kurdu), soru, doğru, yanlış, yanlış, yanlış, bilgi, bağlam, (replik/bilmece), (çeviri), (dil)]
 const RAW = [
   /* =================== League of Legends =================== */
   ["lol", 1, "Büyünün yasaklandığı ve büyücülerin avlandığı krallık hangisidir?", "Demacia", "Noxus", "Ionia", "Freljord",
@@ -1517,7 +1583,96 @@ const RAW = [
   ["siege", 3, "Siege X ile gelen, iki takımın 6'ya 6 savaştığı yeni mod hangisidir?", "Dual Front", "Arcade", "Takım Ölüm Maçı", "Outbreak",
     "Dual Front'ta iki takım aynı anda hem saldırır hem savunur.", "Siege X"],
   ["siege", 4, "Thermite aslen hangi ABD eyaletindendir?", "Teksas", "Kaliforniya", "Florida", "Arizona",
-    "Thermite, FBI SWAT'ın sakin ve son derece profesyonel bir saldırganıdır.", "Operatörler"]
+    "Thermite, FBI SWAT'ın sakin ve son derece profesyonel bir saldırganıdır.", "Operatörler"],
+  /* =================== BEN KİMİM? =================== */
+  ["lol", 1, "Ben kimim?", "Teemo", "Tristana", "Lulu", "Corki",
+    "Teemo'nun mantarları, oyunun en çok sinir bozan tuzakları arasında sayılır.", "Ben kimim?", "Bandle City'nin en neşeli izcisiyim. Görünmez olur, yollara zehirli mantarlar bırakırım.", "", "tr"],
+  ["lol", 2, "Ben kimim?", "Vi", "Jinx", "Caitlyn", "Sevika",
+    "Vi'nin dev eldivenleri, Piltover'ın Hextech teknolojisiyle çalışır.", "Ben kimim?", "Zaun'da büyüdüm. Dev eldivenlerimle konuşurum ve kayıp kız kardeşimi yıllarca aradım.", "", "tr"],
+  ["lol", 2, "Ben kimim?", "Azir", "Nasus", "Xerath", "Renekton",
+    "Azir'in kumdan askerleri, yeniden kurmak istediği imparatorluğun sembolüdür.", "Ben kimim?", "Bir zamanlar Shurima'nın imparatoruydum. Kölem bana ihanet etti; binlerce yıl sonra kumdan bir orduyla geri döndüm.", "", "tr"],
+  ["lol", 3, "Ben kimim?", "Heimerdinger", "Viktor", "Jayce", "Ziggs",
+    "Heimerdinger, Piltover'ın en saygın mucitlerinden biridir.", "Ben kimim?", "Piltover'ın en yaşlı ve en ünlü mucidiyim. Yüzyıllardır yaşıyorum ve öğrencilerimi Hextech'in tehlikelerine karşı uyarıyorum.", "", "tr"],
+  ["lol", 3, "Ben kimim?", "Lux", "Sona", "Kayle", "Quinn",
+    "Lux'ın büyü yeteneği, büyünün yasak olduğu Demacia'da yıllarca bir sır olarak kaldı.", "Ben kimim?", "Demacia'nın en saygın ailelerinden birinden geliyorum ama bir sırrım var: ışığı büküp büyü yapabiliyorum.", "", "tr"],
+  ["lol", 3, "Ben kimim?", "Jhin", "Zed", "Shaco", "Kayn",
+    "Jhin'in tam adı Khada Jhin'dir.", "Ben kimim?", "Cinayeti bir sanat eseri gibi görürüm. Her şey benim için dört sayısı etrafında döner.", "", "tr"],
+  ["val", 2, "Ben kimim?", "KAY/O", "Killjoy", "Deadlock", "Cypher",
+    "KAY/O, Protokol'e katılan ilk robot ajandır.", "Ben kimim?", "Ben bir savaş makinesiyim. Radiant'ların gücünü bastırmak için yaratıldım; bıçağım yetenekleri susturur.", "", "tr"],
+  ["val", 2, "Ben kimim?", "Gekko", "Neon", "Skye", "Raze",
+    "Gekko'nun yaratığı Wingman, Spike'ı onun yerine kurabilir ya da imha edebilir.", "Ben kimim?", "Los Angeles sokaklarında büyüdüm. Savaşta küçük yaratık dostlarım bana yardım eder.", "", "tr"],
+  ["val", 3, "Ben kimim?", "Deadlock", "Killjoy", "Sage", "Viper",
+    "Deadlock'ın GravNet bombası, yakaladığı rakipleri çömelmeye zorlar.", "Ben kimim?", "Norveç'ten geldim. Nanotel ağlarımla düşmanlarımı yakalar, bölgeyi kapatırım.", "", "tr"],
+  ["val", 3, "Ben kimim?", "Yoru", "Omen", "Iso", "Chamber",
+    "Yoru'nun ultisi Dimensional Drift, onu başka bir boyuta geçirerek görünmez yapar.", "Ben kimim?", "Japonya'dan geldim. Gerçekliğin içinde yarıklar açar, düşmanlarımın arkasına başka bir boyuttan geçerim.", "", "tr"],
+  ["val", 3, "Ben kimim?", "Tejo", "Sova", "Fade", "Breach",
+    "Tejo'nun ultisi Armageddon, seçtiği bir hat boyunca art arda patlamalar yağdırır.", "Ben kimim?", "Protokol'e yaşlı ama son derece tecrübeli bir istihbarat uzmanı olarak katıldım. Güdümlü füzelerim düşmanlarımı saklandıkları yerde bulur.", "", "tr"],
+  ["witcher", 2, "Ben kimim?", "Dandelion", "Zoltan", "Priscilla", "Shani",
+    "Dandelion'ın Lehçe adı Jaskier'dir ve “düğün çiçeği” anlamına gelir.", "Ben kimim?", "Ozanım, şairim, meyhanelerin müdavimiyim. Geralt'ın maceralarını şarkılara döker, Novigrad'da bir kabare işletirim.", "", "tr"],
+  ["witcher", 2, "Ben kimim?", "Ciri", "Yennefer", "Triss", "Keira",
+    "Ciri'nin güçleri, onu zamanda ve dünyalar arasında yolculuk edebilen biri yapar.", "Ben kimim?", "Hem prensesim hem witcher. Kanımdaki güçle dünyalar arasında yolculuk edebilirim; peşimdeki süvariler bu gücü istiyor.", "", "tr"],
+  ["witcher", 3, "Ben kimim?", "Emiel Regis", "Dettlaff", "Orianna", "Avallac'h",
+    "Regis, yüksek bir vampir olmasına rağmen yıllardır kan içmeyen bir şifacıdır.", "Ben kimim?", "Yüksek bir vampirim ama kan içmem; bitki çayı ve uzun sohbetler severim. Geralt'ın eski dostuyum.", "", "tr"],
+  ["witcher", 3, "Ben kimim?", "Lambert", "Eskel", "Vesemir", "Letho",
+    "Lambert, Kaer Morhen'in en genç ve en asi witcher'ıdır.", "Ben kimim?", "Kaer Morhen'de yetişmiş, alaycı ve asi bir witcher'ım. Büyücülere pek güvenmem ama Velen'de birine kalbimi kaptırabilirim.", "", "tr"],
+  ["crysis", 2, "Ben kimim?", "Prophet", "Nomad", "Psycho", "Alcatraz",
+    "Prophet, serinin üç ana oyununun hepsinde hikâyenin merkezinde yer alır.", "Ben kimim?", "Nomad'ın takım lideriydim. Ceph'ler beni kaçırdı; yıllar sonra bir Nanosuit'in içinde yeniden doğdum.", "", "tr"],
+  ["crysis", 3, "Ben kimim?", "Alcatraz", "Nomad", "Prophet", "Psycho",
+    "Alcatraz, oyun boyunca tek kelime etmeyen sessiz bir kahramandır.", "Ben kimim?", "New York'ta ölmek üzereyken bana bir Nanosuit verildi. Herkes beni başka biri sanıyor ama ben tek kelime etmiyorum.", "", "tr"],
+  ["siege", 2, "Ben kimim?", "Montagne", "Blitz", "Clash", "Blackbeard",
+    "Montagne'ın Le Roc kalkanı tamamen açıldığında neredeyse bütün bedenini korur.", "Ben kimim?", "Fransız GIGN'den geldim. Uzayan dev kalkanımın ardında bir duvar gibi ilerlerim.", "", "tr"],
+  ["siege", 2, "Ben kimim?", "Blitz", "Montagne", "Jäger", "IQ",
+    "Blitz'in kalkanındaki flaşlar, yakındaki rakipleri birkaç saniyeliğine kör eder.", "Ben kimim?", "Alman GSG 9'dan geldim. Kalkanımdaki flaşlarla rakiplerimi kör ederim.", "", "tr"],
+  ["siege", 3, "Ben kimim?", "Lesion", "Ying", "Ela", "Kapkan",
+    "Lesion'un Gu mayınları neredeyse görünmezdir; basan rakip yavaşlar ve hasar alır.", "Ben kimim?", "Hong Kong'dan geldim. Yerlere sakladığım zehirli dikenler rakiplerimi yavaşlatır.", "", "tr"],
+  ["siege", 3, "Ben kimim?", "Echo", "Hibana", "Mozzie", "Twitch",
+    "Echo'nun dronu Yokai, adını Japon folklorundaki doğaüstü varlıklardan alır.", "Ben kimim?", "Japon SAT'tan geldim. Tavana yapışan dronumla rakiplerimi sersemletirim.", "", "tr"],
+
+  /* =================== BOŞLUĞU DOLDUR =================== */
+  ["lol", 2, "Boşluğa hangi kelime gelir?", "trust", "love", "fear", "know",
+    "Bu, Ahri'nin klasik repliklerinden biridir.", "Boşluğu doldur", "Don't you ____ me?", "", "en"],
+  ["lol", 3, "Boşluğa hangi kelime gelir?", "beginning", "end", "journey", "answer",
+    "Bu replik, ölümü bir başlangıç olarak gören Karthus'a aittir.", "Boşluğu doldur", "Death is only the ____.", "", "en"],
+  ["lol", 2, "Rammus'un en ünlü, tek kelimelik repliği hangisidir?", "“OK.”", "“Roll!”", "“Hmph.”", "“Yes.”",
+    "Rammus neredeyse her şeye “OK.” diye cevap verdiği için bu replik efsaneleşti.", "Replik"],
+
+  /* =================== HANGİ OYUN? (yalnızca karışık mod) =================== */
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "The Witcher 3", "Valorant", "Crysis", "Rainbow Six Siege",
+    "Roach, Geralt'ın sahip olduğu her ata verdiği isimdir.", "Hangi oyun?", "Roach", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "Valorant", "Rainbow Six Siege", "Crysis", "League of Legends",
+    "Spike, Valorant'ta saldırganların kurduğu cihazdır.", "Hangi oyun?", "Spike", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "Crysis", "Rainbow Six Siege", "Valorant", "The Witcher 3",
+    "Nanosuit, Crysis kahramanlarının insanüstü güç veren zırhıdır.", "Hangi oyun?", "Nanosuit", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "League of Legends", "Valorant", "The Witcher 3", "Crysis",
+    "Summoner's Rift, League'in klasik 5v5 haritasıdır.", "Hangi oyun?", "Summoner's Rift", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "Rainbow Six Siege", "Crysis", "Valorant", "League of Legends",
+    "Team Rainbow, Siege'deki operatörlerin bağlı olduğu birimdir.", "Hangi oyun?", "Team Rainbow", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "The Witcher 3", "League of Legends", "Valorant", "Rainbow Six Siege",
+    "Gwent, Witcher dünyasının sevilen kart oyunudur.", "Hangi oyun?", "Gwent", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "League of Legends", "The Witcher 3", "Crysis", "Valorant",
+    "Piltover, Arcane'de de gördüğümüz “ilerleme şehri”dir.", "Hangi oyun?", "Piltover", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "The Witcher 3", "League of Legends", "Rainbow Six Siege", "Crysis",
+    "Kaer Morhen, witcher'ların eğitildiği dağ kalesidir.", "Hangi oyun?", "Kaer Morhen", "", "en"],
+  ["mixed", 1, "Bu isim hangi oyunun dünyasına ait?", "Crysis", "Valorant", "League of Legends", "The Witcher 3",
+    "Ceph'ler, Crysis serisinin kalamarı andıran uzaylılarıdır.", "Hangi oyun?", "Ceph", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "The Witcher 3", "League of Legends", "Valorant", "Crysis",
+    "Toussaint, Blood and Wine genişlemesinin güneşli şarap diyarıdır.", "Hangi oyun?", "Toussaint", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Valorant", "League of Legends", "Crysis", "Rainbow Six Siege",
+    "Radianite, Valorant evreninin gizemli enerji kaynağıdır.", "Hangi oyun?", "Radianite", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Crysis", "Valorant", "Rainbow Six Siege", "The Witcher 3",
+    "Liberty Dome, Crysis 3'te New York'u saran dev kubbedir.", "Hangi oyun?", "Liberty Dome", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "League of Legends", "Valorant", "Crysis", "Rainbow Six Siege",
+    "Hextech, Piltover'da büyüyle teknolojiyi birleştiren icattır.", "Hangi oyun?", "Hextech", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Rainbow Six Siege", "Valorant", "Crysis", "The Witcher 3",
+    "Nighthaven, Kali'nin kurduğu özel askeri şirkettir.", "Hangi oyun?", "Nighthaven", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Valorant", "League of Legends", "The Witcher 3", "Crysis",
+    "Omega Dünya, Valorant hikâyesindeki ayna dünyadır.", "Hangi oyun?", "Omega Dünya", "", "tr"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Crysis", "Rainbow Six Siege", "Valorant", "League of Legends",
+    "CELL, Crysis 2 ve 3'teki acımasız özel askeri şirkettir.", "Hangi oyun?", "CELL", "", "en"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "Rainbow Six Siege", "Crysis", "The Witcher 3", "Valorant",
+    "Beyaz Maskeler, Siege'in ilk yıllarındaki terör örgütüdür.", "Hangi oyun?", "Beyaz Maskeler", "", "tr"],
+  ["mixed", 2, "Bu isim hangi oyunun dünyasına ait?", "League of Legends", "The Witcher 3", "Valorant", "Rainbow Six Siege",
+    "Vastaya'lar, Ahri gibi yarı insan yarı hayvan büyülü varlıklardır.", "Hangi oyun?", "Vastaya", "", "en"]
 ];
 
 // Rastgele bilgi havuzu: her doğru/yanlış cevaptan sonra sorunun oyunundan biri seçilir. [etiket, bilgi]
@@ -1600,7 +1755,7 @@ const FUN = {
 
 // Stable id from the question text, so play history survives edits to the bank.
 const hashId = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
-const BANK = RAW.map(r => ({ id: r[0] + '-' + hashId(r[2] + (r[9] || '')), g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], ctx: r[8] || '', quote: r[9] || '', quoteTr: r[10] || '' }));
+const BANK = RAW.map(r => ({ id: r[0] + '-' + hashId(r[2] + (r[9] || '')), g: r[0], t: r[1], q: r[2], right: r[3], wrong: [r[4], r[5], r[6]], f: r[7], ctx: r[8] || '', quote: r[9] || '', quoteTr: r[10] || '', quoteLang: r[11] || (r[10] ? 'en' : 'tr') }));
 
 /* ================= Helpers ================= */
 const store = {
@@ -1613,8 +1768,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const limitFor = i => (i < 5 ? 30 : i < 10 ? 45 : 0);
-const safeAmount = i => (i >= 10 ? PRIZES[9] : i >= 5 ? PRIZES[4] : 0);
+const limitFor = i => (i <= CHECKPOINTS[0] ? 30 : i <= CHECKPOINTS[1] ? 45 : 0);
+const safeAmount = i => { const c = CHECKPOINTS.filter(k => k < i).pop(); return c == null ? 0 : PRIZES[c]; };
 const gameColor = g => 'var(--c-' + g + ')';
 const bestKey = () => S.cat + ':' + S.diff;
 const langOf = g => (CAT[g] && CAT[g].lang) || 'tr';
@@ -1671,6 +1826,23 @@ const Snd = (() => {
     correct() { [523, 659, 784, 1047].forEach((f, k) => tone(f, 0.26, { type: 'triangle', vol: 0.1, at: k * 0.08 })); },
     wrong() { tone(220, 0.55, { type: 'sawtooth', vol: 0.07, slide: 80 }); tone(233, 0.55, { type: 'square', vol: 0.035, slide: 84 }); },
     life() { whoosh(0.45, 0.09); tone(880, 0.14, { type: 'sine', vol: 0.05, at: 0.1, slide: 1400 }); },
+    applause(secs) {
+      const c = ac(); if (!c) return;
+      const t0 = c.currentTime;
+      const n = Math.floor(secs * 45);
+      for (let i = 0; i < n; i++) {
+        const at = Math.random() * secs;
+        const len = 0.025 + Math.random() * 0.05;
+        const buf = c.createBuffer(1, Math.floor(c.sampleRate * len), c.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / d.length, 2);
+        const src = c.createBufferSource(); src.buffer = buf;
+        const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1200 + Math.random() * 2600; f.Q.value = 0.8;
+        const g = c.createGain(); g.gain.value = 0.03 + 0.09 * Math.sin(Math.PI * at / secs);
+        src.connect(f); f.connect(g); g.connect(c.destination);
+        src.start(t0 + at);
+      }
+    },
     tick() { tone(1250, 0.05, { type: 'square', vol: 0.035 }); },
     ring() { [0, 0.18].forEach(a => tone(1100, 0.12, { type: 'sine', vol: 0.05, at: a })); },
     win() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, k) => tone(f, 0.32, { type: 'triangle', vol: 0.1, at: k * 0.13 })); }
@@ -1679,11 +1851,12 @@ const Snd = (() => {
 
 /* ================= State ================= */
 function freshRun() {
-  return { qs: [], i: 0, phase: 'answering', sel: null, hidden: [], used: { fifty: false, chat: false, call: false },
+  return { qs: [], i: 0, phase: 'answering', sel: null, hidden: [], struck: [], used: { fifty: false, chat: false, call: false, dd: false },
+    ddUnlocked: false, dd: null, host: '',
     panel: null, chat: null, call: null, calling: null, mateChoices: null, fun: null, result: null, outcome: null, winnings: 0, log: [],
     timeLeft: null, busy: false, newBest: false, climbed: -1 };
 }
-const S = Object.assign({ v: 5, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
+const S = Object.assign({ v: 6, screen: 'start', cat: 'mixed', diff: 'normal', timerOn: false, sound: true }, freshRun());
 let suspenseTimer = null;
 let clockTimer = null;
 let lastTick = 0;
@@ -1698,13 +1871,21 @@ function buildRun(cat, diff) {
   const runNo = (Number(store.get('runs', 0)) || 0) + 1;
   const age = q => (hist[q.id] || 0) + Math.random() * 0.9;
   const taken = new Set();
+  const used = {};
   const run = [];
   DIFFS[diff].blocks.forEach(t => {
     const pool = BANK.filter(q => q.t === t && !taken.has(q.id) && (cat === 'mixed' || q.g === cat))
       .map(q => [age(q), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    const chosen = cat === 'mixed'
-      ? GAMES.map(g => pool.find(q => q.g === g.id)).filter(Boolean)
-      : pool.slice(0, 5);
+    let chosen;
+    if (cat === 'mixed') {
+      const groups = shuffle(GAMES.map(g => g.id).concat('mixed'))
+        .filter(g => pool.some(q => q.g === g) && !(g === 'mixed' && used.mixed))
+        .sort((a, b) => (used[a] || 0) - (used[b] || 0));
+      chosen = groups.slice(0, BLOCK).map(g => pool.find(q => q.g === g));
+      chosen.forEach(q => { used[q.g] = (used[q.g] || 0) + 1; });
+    } else {
+      chosen = pool.slice(0, BLOCK);
+    }
     shuffle(chosen);
     chosen.forEach(q => taken.add(q.id));
     run.push(...chosen);
@@ -1713,7 +1894,7 @@ function buildRun(cat, diff) {
   S.runNo = runNo;
   return run.map(q => {
     const opts = shuffle([q.right].concat(q.wrong));
-    return { id: q.id, g: q.g, t: q.t, ctx: q.ctx, q: q.q, quote: q.quote, quoteTr: q.quoteTr, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
+    return { id: q.id, g: q.g, t: q.t, ctx: q.ctx, q: q.q, quote: q.quote, quoteTr: q.quoteTr, quoteLang: q.quoteLang, f: q.f, opts: opts, ans: opts.indexOf(q.right) };
   });
 }
 
@@ -1749,11 +1930,11 @@ function renderStart() {
 
 function renderClimb() {
   $('climb').innerHTML = PRIZES.map((p, k) => {
-    const h = 12 + Math.pow(k / 14, 1.35) * 88;
-    const cls = k === 14 ? 'top' : CHECKPOINTS.includes(k) ? 'cp' : '';
-    const mix = Math.round((k / 14) * 100);
-    const bg = k === 14 ? 'linear-gradient(var(--a2), var(--gold))' : 'color-mix(in srgb, var(--a2) ' + mix + '%, var(--a1))';
-    return '<i class="' + cls + '" style="height:' + h.toFixed(1) + '%;background:' + bg + ';opacity:' + (0.45 + k / 28).toFixed(2) + '"></i>';
+    const h = 12 + Math.pow(k / LAST, 1.35) * 88;
+    const cls = k === LAST ? 'top' : CHECKPOINTS.includes(k) ? 'cp' : '';
+    const mix = Math.round((k / LAST) * 100);
+    const bg = k === LAST ? 'linear-gradient(var(--a2), var(--gold))' : 'color-mix(in srgb, var(--a2) ' + mix + '%, var(--a1))';
+    return '<i class="' + cls + '" style="height:' + h.toFixed(1) + '%;background:' + bg + ';opacity:' + (0.45 + k / (LAST * 2)).toFixed(2) + '"></i>';
   }).join('');
 }
 
@@ -1772,14 +1953,22 @@ function renderHud() {
   const chip = $('cat-chip');
   chip.innerHTML = '<span lang="' + langOf(c.id) + '">' + esc(c.name) + '</span> · ' + esc(DIFFS[S.diff].name);
   chip.style.setProperty('--c', gameColor(c.id));
-  const canUse = S.phase === 'answering' && !S.busy;
+  const canUse = S.phase === 'answering' && !S.busy && !S.dd;
+  const dd = $('ll-dd');
+  dd.classList.toggle('locked', !S.ddUnlocked);
+  dd.classList.toggle('used', S.used.dd && !S.dd);
+  dd.classList.toggle('active', !!S.dd);
+  dd.disabled = !S.ddUnlocked || S.used.dd || !canUse;
+  dd.title = S.ddUnlocked ? 'Yanlış cevap verirsen bir hakkın daha olur' : (DD_AFTER + 1) + '. soruyu geçince açılır';
+  dd.setAttribute('aria-label', 'Çift Cevap' + (!S.ddUnlocked ? ' (' + (DD_AFTER + 1) + '. soruyu geçince açılır)' : S.dd ? ' (aktif)' : S.used.dd ? ' (kullanıldı)' : ''));
   [['fifty', 'll-fifty'], ['chat', 'll-chat'], ['call', 'll-call']].forEach(([k, id]) => {
     const b = $(id);
     b.classList.toggle('used', S.used[k]);
     b.disabled = S.used[k] || !canUse;
     b.setAttribute('aria-label', b.querySelector('.life-lbl').textContent + (S.used[k] ? ' (kullanıldı)' : ''));
   });
-  $('btn-walk').disabled = !(S.phase === 'answering' && !S.busy);
+  $('btn-walk').disabled = !(S.phase === 'answering' && !S.busy && !S.dd);
+  renderHost();
   renderMute();
 }
 
@@ -1805,25 +1994,32 @@ function renderQuestion() {
   $('q-ctx').hidden = !q.ctx;
   $('q-tier').textContent = TIERS[q.t];
   $('q-text').textContent = q.q;
-  $('q-quote').hidden = !q.quote;
+  $('q-baraj').hidden = !CHECKPOINTS.includes(S.i);
+  const qq = $('q-quote');
+  qq.hidden = !q.quote;
+  qq.className = 'qquote' + (q.ctx === 'Ben kimim?' ? ' riddle' : q.ctx === 'Hangi oyun?' ? ' term' : '');
   $('q-plate').classList.toggle('has-quote', !!q.quote);
-  $('q-quote-en').textContent = q.quote || '';
+  $('q-quote-en').lang = q.quoteLang || 'en';
+  $('q-quote-en').innerHTML = esc(q.quote || '').replace('____', '<span class="blank" aria-label="boşluk"></span>');
   $('q-quote-tr').textContent = q.quoteTr || '';
 }
 
 function renderAnswers() {
   const q = cur();
   const showAnswer = S.phase === 'revealed';
+  $('answers').classList.toggle('tense', S.phase === 'locked');
   $('answers').innerHTML = q.opts.map((t, k) => {
     const gone = S.hidden.includes(k);
+    const struck = (S.struck || []).includes(k);
     const cls = ['ans'];
     if (gone) cls.push('is-gone');
+    if (struck && S.phase !== 'revealed') cls.push('is-struck');
     if (S.phase === 'locked' && S.sel === k) cls.push('is-locked');
     else if (showAnswer && k === q.ans) cls.push('is-good');
     else if (showAnswer && S.sel === k && S.result === 'wrong') cls.push('is-bad');
     else if (showAnswer) cls.push('is-dim');
     else if (S.sel === k) cls.push('is-sel');
-    const disabled = gone || S.phase !== 'answering' || S.busy;
+    const disabled = gone || struck || S.phase !== 'answering' || S.busy;
     return '<button type="button" class="' + cls.join(' ') + '" data-ans="' + k + '"' + (disabled ? ' disabled' : '') +
       ' aria-label="' + LETTERS[k] + ': ' + esc(gone ? 'elendi' : t) + '"' + (S.sel === k ? ' aria-pressed="true"' : '') + '>' +
       '<span class="ans-in"><span class="ans-l">' + LETTERS[k] + '</span><span class="ans-t">' + esc(t) + '</span></span></button>';
@@ -1859,11 +2055,13 @@ function renderDock() {
       cls = 'good';
       if (S.outcome === 'win') {
         title = (FLAVOR[S.cat] || FLAVOR.mixed).win;
-        text = '15 sorunun hepsini bildin ve ' + fmt(PRIZES[14]) + ' kazandın.';
+        text = PRIZES.length + ' sorunun hepsini bildin ve ' + fmt(PRIZES[LAST]) + ' kazandın.';
         btn = 'Ödülünü al';
       } else {
         title = (FLAVOR[q.g] || FLAVOR.mixed).ok;
-        text = CHECKPOINTS.includes(S.i)
+        text = S.i === DD_AFTER
+          ? 'Baraj geçildi! ' + fmt(PRIZES[S.i]) + ' artık senin. Üstelik yeni bir joker kazandın: Çift Cevap!'
+          : CHECKPOINTS.includes(S.i)
           ? 'Baraj geçildi! ' + fmt(PRIZES[S.i]) + ' artık ne olursa olsun senin.'
           : fmt(PRIZES[S.i]) + ' kasada. Sıradaki soru ' + fmt(PRIZES[S.i + 1]) + ' değerinde.';
         btn = 'Sonraki soru';
@@ -1890,10 +2088,10 @@ function renderDock() {
 
 function renderLadder() {
   const html = [];
-  for (let k = 14; k >= 0; k--) {
+  for (let k = LAST; k >= 0; k--) {
     const cls = ['rung'];
     if (CHECKPOINTS.includes(k)) cls.push('cp');
-    if (k === 14) cls.push('top');
+    if (k === LAST) cls.push('top');
     const passed = k < S.i || (k === S.i && S.result === 'correct');
     if (k === S.i && S.result !== 'correct') cls.push('current');
     else if (passed) cls.push('done');
@@ -1979,7 +2177,10 @@ function renderResult() {
   const correct = S.log.filter(l => l.ok).length;
   const lifelines = Object.values(S.used).filter(Boolean).length;
   const best = store.get('best', {})[bestKey()] || 0;
-  $('r-sub').innerHTML = '15 sorudan ' + correct + ' doğru · ' + lifelines + '/3 joker kullanıldı · ' +
+  $('cq-date').textContent = new Date().toLocaleDateString('tr-TR');
+  $('cq-amount').textContent = fmt(S.winnings);
+  $('cq-note').textContent = (S.outcome === 'win' ? 'Büyük ödül' : S.outcome === 'walk' ? n + '. soruda çekildi' : n + '. soruda elendi') + ' · ' + c.name + ' · ' + DIFFS[S.diff].name;
+  $('r-sub').innerHTML = PRIZES.length + ' sorudan ' + correct + ' doğru · ' + lifelines + '/' + (3 + (S.ddUnlocked ? 1 : 0)) + ' joker kullanıldı · ' +
     (S.newBest ? '<b>Bu kategoride yeni rekor!</b>' : 'Rekor: ' + fmt(best));
   $('recap').innerHTML = S.log.map(l => {
     const q = S.qs[l.i];
@@ -2043,6 +2244,8 @@ function newRun() {
   S.qs = buildRun(S.cat, S.diff);
   S.screen = 'game';
   renderAll();
+  say(S.i === LAST ? 'last' : CHECKPOINTS.includes(S.i) ? 'baraj' : 'start');
+  renderHost(true);
   markShown();
   flagGameSwitch();
   startClock();
@@ -2051,9 +2254,11 @@ function newRun() {
 }
 
 function choose(k) {
-  if (S.phase !== 'answering' || S.busy || S.hidden.includes(k)) return;
+  if (S.phase !== 'answering' || S.busy || S.hidden.includes(k) || (S.struck || []).includes(k)) return;
   if (S.sel === k) { lockIn(); return; }
   S.sel = k;
+  say('pick');
+  renderHost();
   Snd.select();
   renderAnswers();
   renderDock();
@@ -2062,7 +2267,8 @@ function choose(k) {
 function lockIn() {
   if (S.phase !== 'answering' || S.sel == null || S.busy) return;
   S.phase = 'locked';
-  const ms = reduced ? 500 : Math.min(2800, 1100 + S.i * 120);
+  say('lock');
+  const ms = reduced ? 500 : Math.min(3000, 1200 + S.i * 160);
   Snd.lock(ms);
   renderGame();
   suspenseTimer = setTimeout(reveal, ms);
@@ -2071,16 +2277,33 @@ function lockIn() {
 function reveal() {
   const q = cur();
   const ok = S.sel === q.ans;
+  // Çift Cevap: the first wrong guess is struck out and the player answers again.
+  if (!ok && S.dd === 'armed') {
+    S.dd = 'second';
+    S.struck = (S.struck || []).concat(S.sel);
+    S.sel = null;
+    S.phase = 'answering';
+    say('ddMiss');
+    Snd.wrong();
+    renderGame();
+    return;
+  }
+  S.dd = null;
   S.log.push({ i: S.i, picked: S.sel, ok: ok });
   S.phase = 'revealed';
   stopClock();
   if (ok) {
     S.result = 'correct';
     S.climbed = S.i;
-    if (S.i === 14) { S.outcome = 'win'; S.winnings = PRIZES[14]; Snd.win(); }
-    else Snd.correct();
+    if (S.i === LAST) { S.outcome = 'win'; S.winnings = PRIZES[LAST]; Snd.win(); Snd.applause(3); say('win'); }
+    else { Snd.correct(); Snd.applause(CHECKPOINTS.includes(S.i) ? 2 : 1.2); say(CHECKPOINTS.includes(S.i) ? 'barajOk' : 'ok'); }
+    if (S.i === DD_AFTER && !S.ddUnlocked) {
+      S.ddUnlocked = true;
+      setTimeout(() => { toast('Yeni joker kazandın: Çift Cevap!'); const b = $('ll-dd'); b.classList.add('fresh'); setTimeout(() => b.classList.remove('fresh'), 6000); }, 700);
+    }
   } else {
     S.result = 'wrong'; S.outcome = 'wrong'; S.winnings = safeAmount(S.i);
+    say('bad');
     Snd.wrong();
   }
   renderGame();
@@ -2092,6 +2315,7 @@ function timeOut() {
   if (S.phase !== 'answering') return;
   S.log.push({ i: S.i, picked: null, ok: false, timeout: true });
   S.phase = 'revealed'; S.result = 'timeout'; S.outcome = 'timeout'; S.winnings = safeAmount(S.i);
+  say('time');
   Snd.wrong();
   renderGame();
   focusDockButton();
@@ -2101,6 +2325,7 @@ function walkAway() {
   S.log.push({ i: S.i, picked: null, ok: false, walked: true });
   S.phase = 'revealed'; S.result = 'walk'; S.outcome = 'walk';
   S.winnings = S.i > 0 ? PRIZES[S.i - 1] : 0;
+  say('walk');
   stopClock();
   renderGame();
   focusDockButton();
@@ -2111,8 +2336,10 @@ function advance() {
   if (S.outcome) { finish(); return; }
   S.i += 1;
   FX.clear();
-  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, mateChoices: null, fun: null, result: null, timeLeft: null, busy: false, climbed: -1 });
+  Object.assign(S, { phase: 'answering', sel: null, hidden: [], panel: null, chat: null, call: null, calling: null, mateChoices: null, fun: null, result: null, timeLeft: null, busy: false, climbed: -1, struck: [], dd: null });
   renderGame();
+  say(S.i === LAST ? 'last' : CHECKPOINTS.includes(S.i) ? 'baraj' : 'start');
+  renderHost(true);
   markShown();
   flagGameSwitch();
   startClock();
@@ -2142,7 +2369,8 @@ function focusDockButton() {
 
 /* ================= Lifelines ================= */
 function useFifty() {
-  if (S.used.fifty || S.phase !== 'answering' || S.busy) return;
+  if (S.used.fifty || S.phase !== 'answering' || S.busy || S.dd) return;
+  say('fifty');
   const q = cur();
   const wrong = shuffle([0, 1, 2, 3].filter(k => k !== q.ans && !S.hidden.includes(k)));
   S.hidden = S.hidden.concat(wrong.slice(0, 2));
@@ -2211,7 +2439,7 @@ function pickMates(q) {
 function mateAnswer(m, q) {
   const vis = [0, 1, 2, 3].filter(k => !S.hidden.includes(k));
   const wrong = shuffle(vis.filter(k => k !== q.ans));
-  const knows = m.knows === 'all' ? null : m.knows.includes(q.g);
+  const knows = m.knows === 'all' ? null : q.g === 'mixed' ? true : m.knows.includes(q.g);
   const t = q.t;
   const table = {
     expert: knows ? [0, 0.97, 0.93, 0.85, 0.72] : [0, 0.72, 0.5, 0.33, 0.25],
@@ -2257,7 +2485,8 @@ function mateAnswer(m, q) {
 }
 
 function useChat() {
-  if (S.used.chat || S.phase !== 'answering' || S.busy) return;
+  if (S.used.chat || S.phase !== 'answering' || S.busy || S.dd) return;
+  say('chat');
   S.used.chat = true; S.busy = true; S.panel = 'chat'; S.chat = null;
   Snd.life();
   renderGame();
@@ -2271,7 +2500,8 @@ function useChat() {
 }
 
 function useCall() {
-  if (S.used.call || S.phase !== 'answering' || S.busy) return;
+  if (S.used.call || S.phase !== 'answering' || S.busy || S.dd) return;
+  say('call');
   S.used.call = true; S.panel = 'call'; S.call = null; S.calling = null;
   S.mateChoices = pickMates(cur());
   Snd.life();
@@ -2296,6 +2526,58 @@ function callMate(id) {
   }, reduced ? 300 : m.style === 'speed' ? 600 : 1600);
 }
 
+
+
+/* ================= Host, toast, Çift Cevap ================= */
+const HOST = {
+  start: ['{n}. soru, {p} değerinde. Dikkatle oku!', 'Geldik {n}. soruya. Ödülümüz {p}.', 'Şimdi {p} için soruyoruz...', 'Hazırsan {n}. soru geliyor; ödül {p}.', 'Seyirciler sessiz, soru ekranda: {p} için!'],
+  baraj: ['Dikkat, bu bir baraj sorusu! Bilirsen {p} artık senin.', 'Baraj sorusundayız. Doğru cevap verirsen {p} garanti.'],
+  last: ['Ve büyük an! Bir milyon lira için son soru...', 'Merdivenin tepesindeyiz. Nefesler tutuldu...'],
+  pick: ['{L} diyorsun... Son kararın mı?', '{L} mi? Emin misin?', '{L}... İçinden geldiği gibi mi?', '{L} dedin. Kilitliyor muyuz?'],
+  lock: ['{L} kilitlendi. Bakalım doğru mu...', 'Kararını verdin: {L}. Heyecan dorukta...', '{L}... Ekranlara bakalım.'],
+  ok: ['Tebrikler, doğru cevap!', 'Evet! Harika gidiyorsun.', 'Doğru! Seyirciler ayakta.', 'İşte bu! {p} kasada.'],
+  barajOk: ['Baraj geçildi! {p} artık hiçbir şekilde elinden alınamaz.', 'Muhteşem! Barajı geçtin, {p} cebinde.'],
+  bad: ['Ah, çok yazık...', 'Maalesef doğru cevap {R} olacaktı.', 'Üzgünüm, bu sefer olmadı.'],
+  time: ['Süre doldu! Ne yazık ki cevap veremedin.'],
+  walkAsk: ['Çekilmek mi istiyorsun? Acele etme, iyi düşün.'],
+  walk: ['Çekilmek de bir cesarettir. Doğru karar mıydı, birazdan göreceğiz.'],
+  fifty: ['Bilgisayardan iki yanlış şıkkı kaldırmasını istiyoruz...', 'Yarı Yarıya! İki şık gidiyor...'],
+  chat: ['Bakalım yayındakiler ne düşünüyor.', 'Sohbet ekranını açıyoruz!'],
+  call: ['Telefon hattımız hazır. Kimi arıyoruz?', 'Hatlar açık, bir arkadaşını arayabilirsin.'],
+  dd: ['Çift Cevap aktif! İlk tahminin yanlışsa bir hakkın daha var.'],
+  ddMiss: ['İlk tahmin yanlış ama Çift Cevap seni kurtardı! Bir hakkın daha var.'],
+  win: ['İnanılmaz! Merdivenin tepesindesin, büyük ödül senin!']
+};
+function say(kind) {
+  const q = cur();
+  const line = pick(HOST[kind] || ['']);
+  S.host = line.replace('{n}', S.i + 1).replace('{p}', fmt(PRIZES[S.i]))
+    .replace('{L}', S.sel != null ? LETTERS[S.sel] : '')
+    .replace('{R}', q ? LETTERS[q.ans] + ': ' + q.opts[q.ans] : '');
+}
+function renderHost(pop) {
+  const h = $('host');
+  if (!h) return;
+  $('host-line').textContent = S.host || '';
+  h.hidden = !S.host;
+  if (pop && !reduced) { h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
+}
+let toastTimer = 0;
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+function useDD() {
+  if (!S.ddUnlocked || S.used.dd || S.phase !== 'answering' || S.busy || S.dd) return;
+  S.used.dd = true;
+  S.dd = 'armed';
+  say('dd');
+  Snd.life();
+  renderGame();
+}
 
 /* ================= Fun facts and confetti ================= */
 const SVG = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
@@ -2324,7 +2606,7 @@ function pickFun(g) {
 }
 
 function factCards(q) {
-  if (!S.fun) S.fun = pickFun(q.g);
+  if (!S.fun) S.fun = pickFun(FUN[q.g] ? q.g : pick(GAMES).id);
   const card = (key, icon, label, text) => '<div class="fact-card" style="--fk: var(' + key + ')"><span class="fact-ico">' + icon + '</span>' +
     '<span class="fact-k">' + esc(label) + '</span><p>' + esc(text) + '</p></div>';
   return '<div class="facts">' + card('--a3', FACT_ICONS.note, 'Bu soru hakkında', q.f) +
@@ -2461,9 +2743,11 @@ $('ll-panel').addEventListener('click', e => {
 $('ll-fifty').addEventListener('click', useFifty);
 $('ll-chat').addEventListener('click', useChat);
 $('ll-call').addEventListener('click', useCall);
+$('ll-dd').addEventListener('click', useDD);
 $('btn-walk').addEventListener('click', () => {
-  if (S.phase !== 'answering' || S.busy) return;
+  if (S.phase !== 'answering' || S.busy || S.dd) return;
   S.phase = 'walk-confirm';
+  say('walkAsk');
   renderGame();
   const y = document.querySelector('#dock [data-act="walk-no"]');
   if (y) y.focus({ preventScroll: true });
@@ -2494,7 +2778,7 @@ function start(data) {
   S.timerOn = !!store.get('timer', false);
   S.sound = store.get('sound', true) !== false;
   const snap = data && data.S;
-  if (snap && snap.v === 5 && snap.screen && Array.isArray(snap.qs)) {
+  if (snap && snap.v === 6 && snap.screen && Array.isArray(snap.qs)) {
     Object.assign(S, snap);
     S.cat = validCat(S.cat);
     if (!DIFFS[S.diff]) S.diff = 'normal';

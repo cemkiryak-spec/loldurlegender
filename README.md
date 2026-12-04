@@ -78,14 +78,23 @@ Her temanın dört renkli bir paleti vardır: şık harfleri (A, B, C, D) farkl�
 
 ## Soru bankası
 
-425 soru: 145'i zor, 93'ü hikâye kurdu seviyesinde. Soru türleri:
+485 soru: 163'ü zor, 97'si hikâye kurdu seviyesinde. Soru türleri:
 
 - **Klasik hikâye soruları:** karakterler, olaylar, dünyalar.
 - **Replik:** bir karakterin ünlü repliği orijinal İngilizcesiyle ve Türkçe çevirisiyle görünür, kime ait olduğunu bulursun (ör. *“Captain Teemo on duty!”*, *“Wind's howling.”*).
 - **Ben kimim?:** bir karakter kendini birinci ağızdan anlatır, sen kim olduğunu tahmin edersin.
 - **Boşluğu doldur:** bir replikteki eksik kelimeyi bulursun.
+- **Oyun tarihi ve genel kültür:** oyunların arkasındaki gerçek dünya: stüdyolar, yazarlar, espor, mitoloji ve bilim (ör. Crytek'i kuran Yerli kardeşler hangi ülke kökenli? Ahri'ye ilham veren dokuz kuyruklu tilkinin Korece adı ne?).
 - **Hangi oyun?:** yalnızca karışık modda; ekrandaki isim (Roach, Spike, Liberty Dome…) hangi oyunun dünyasına ait?
- Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction. Her cevaptan sonra iki kart açılır: **Bu soru hakkında** kısa bir not ve o oyundan **Rastgele bilgi**. Rastgele bilgiler “Perde arkası”, “Gizli detay”, “Hayran kültürü”, “Rekor”, “Sayılarla” ve “Ses ve müzik” başlıklarıyla gelir ve o oyunun bütün bilgileri gösterilmeden tekrar etmez.
+
+Sorular oyunların hikâyesine, karakterlerine ve dünyasına odaklanır: Runeterra ve Arcane, Valorant Protokolü ve Ayna Dünya, Geralt ve Ciri'nin yolculuğu, Nanosuit ve Ceph savaşı, Team Rainbow, operatörler ve Rainbow Six Extraction.
+
+Her cevaptan sonra, doğru da bilsen yanlış da, iki kart açılır:
+
+- **Cevabın açıklaması:** doğru cevabın ne olduğunu ve neden doğru olduğunu birkaç cümleyle anlatır.
+- **Bunu biliyor muydunuz?:** yalnızca o soruyla ya da cevabıyla ilgili ilginç bir bilgi. Toplam 798 bilgi var; aynı soru tekrar gelirse sıradaki bilgisi gösterilir.
+
+Açıklamalar ve bilgiler başka soruların cevaplarını ele vermeyecek şekilde yazılmıştır.
 
 - **Tekrar yok:** Oyun önce hiç görmediğin soruları, sonra en uzun süredir görmediklerini sorar. Bir oyunun bir zorluk seviyesindeki bütün sorular bitmeden aynı soru tekrar gelmez. Kategori kartları, seçili zorlukta kaç soru olduğunu ve kaçının yeni olduğunu gösterir.
 - **Hangi oyun?** Her sorunun üstünde, oyunun renginde bir etiket vardır: oyunun kısaltması, adı ve sorunun ilgili olduğu bölüm (ör. *TW3 · The Witcher 3 · Blood and Wine*, *LoL · League of Legends · Arcane*). Karışık modda oyun değiştiğinde etiket kısa bir animasyonla dikkat çeker.
@@ -103,7 +112,7 @@ Soru eklemek için `index.html` içindeki `RAW` dizisine satır ekle:
 - Son alan, sorunun üstündeki etikette görünen bağlamdır (ör. `Arcane`, `Crysis 2`, `Blood and Wine`).
 - Yanlış şıkları sorunun kendi oyunundan seç.
 - Replik, bilmece ve boşluk sorularında sonraki alanlar sırasıyla gösterilecek metin, Türkçe çevirisi (yoksa boş) ve metnin dilidir (`en` ya da `tr`). Boşluk `____` ile yazılır.
-- Rastgele bilgiler `FUN` nesnesinde, oyun başına `["etiket", "bilgi"]` satırları olarak durur.
+- Açıklamalar ve ek bilgiler `EXPLAIN` nesnesinde, soru kimliğine göre `["açıklama", "bilgi", ...]` olarak durur. Açıklaması olmayan yeni bir soruda cevaptan sonra yalnızca satırdaki bilgi notu gösterilir.
 - Şıklar oyun sırasında karıştırılır.
 
 Kategori ve zorluk başına rekorların ve ayarların tarayıcının yerel depolamasında saklanır.
